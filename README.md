@@ -101,7 +101,7 @@ Na barra superior, clique no ícone ou no nome do grupo para abrir as opções d
 | Menu | Opções |
 |---|---|
 | Cadastros | Clientes, fornecedores, peças e produtos, serviços e veículos |
-| Operacional | Ordens de serviço |
+| Operacional | Abertura de OS, consulta de OS, fechamento de OS e orçamentos |
 | Estoque | Saldos e movimentos, compras e recebimentos |
 | Relatórios | Compras recebidas e OS concluídas |
 | Suporte | Dados da oficina e usuários e perfis, para o administrador |

@@ -20,7 +20,7 @@
           </button>
           <ul class="menu-opcoes" [id]="'menu-' + grupo.id" [hidden]="menuAberto() !== grupo.id">
             @for(opcao of grupo.opcoes; track opcao.secao){
-              <li><a [routerLink]="['/oficina', opcao.secao]" (click)="menuAberto.set(null)"
+              <li><a [routerLink]="['/oficina', opcao.secao]" (click)="menuAberto.set(null); opcao.secao===secao && !documento && abrirRota()"
                 [attr.aria-current]="atual === opcao.secao ? 'page' : null">{{opcao.nome}}</a></li>
             }
           </ul>
@@ -28,16 +28,25 @@
       }
     </nav>
   </header>
-<main class="area">@if(aviso()){<p class="erro">{{aviso()}}</p>}
+<main class="mesa">@if(aviso()){<p class="erro">{{aviso()}}</p>}
 @if(!permitido){<h1>Acesso restrito</h1><p>Escolha uma área disponível no menu da oficina.</p>}
-@else{@for(rota of [atual + '/' + (documento ?? '')];track rota){@switch(atual){
+@else{
+@if(!frente){<div class="assinatura"><span class="icone-marca" aria-hidden="true"></span><h1>GaMa Garagem</h1></div>}
+@for(j of janelas;track j.id){
+<section #painel class="janela" [hidden]="j.minimizada" [class.ampla]="j.maximizada" [style.--x]="j.x+'px'" [style.--y]="j.y+'px'" [style.z-index]="j.camada" (pointerdown)="ativar(j)" (focusin)="ativar(j)" [attr.aria-label]="j.titulo">
+<header class="barra-janela" (pointerdown)="iniciarArrasto($event,j)" (pointermove)="mover($event,j,painel)" (pointerup)="soltar()" (pointercancel)="soltar()">
+<strong>{{j.titulo}}</strong><div><button aria-label="Minimizar" title="Minimizar" (click)="j.minimizada=true">−</button>
+<button [attr.aria-label]="j.maximizada?'Restaurar':'Maximizar'" [title]="j.maximizada?'Restaurar':'Maximizar'" (click)="j.maximizada=!j.maximizada">□</button>
+<button aria-label="Fechar janela" title="Fechar" (click)="fechar(j)">×</button></div></header>
+<div class="conteudo-janela">@switch(j.secao){
 @case('clientes'){<app-clientes (sessaoExpirada)="expirada()"/>}
-@case('ordens'){<app-ordens [documento]="documento" [perfil]="usuario.perfil"/>}
+@case('abrir-os') @case('fechar-os') @case('orcamentos') @case('ordens'){<app-ordens [modo]="j.secao" [documento]="j.documento" [perfil]="usuario.perfil"/>}
 @case('relatorio-os'){<app-relatorio-os/>}
-@case('estoque'){<app-compras [secao]="atual" [perfil]="usuario.perfil"/>}
-@case('compras'){<app-compras [documento]="documento" [secao]="atual" [perfil]="usuario.perfil"/>}
-@case('relatorio-compras'){<app-compras [secao]="atual" [perfil]="usuario.perfil"/>}
-@default{<app-cadastros [secao]="atual" [perfil]="usuario.perfil"/>}}}}</main></div>}}
+@case('estoque'){<app-compras [secao]="j.secao" [perfil]="usuario.perfil"/>}
+@case('compras'){<app-compras [documento]="j.documento" [secao]="j.secao" [perfil]="usuario.perfil"/>}
+@case('relatorio-compras'){<app-compras [secao]="j.secao" [perfil]="usuario.perfil"/>}
+@default{<app-cadastros [secao]="j.secao" [perfil]="usuario.perfil"/>}}</div></section>}
+<div class="bandeja">@for(j of janelas;track j.id){@if(j.minimizada){<button (click)="ativar(j)" [attr.aria-label]="'Restaurar '+j.titulo">{{j.titulo}} ↗</button>}}</div>}</main></div>}}
 @else{<main class="acesso">
     <section class="painel-marca" aria-label="GaMa Garagem">
       <div class="marca"><span class="icone-marca" aria-hidden="true"></span>GaMa Garagem</div>

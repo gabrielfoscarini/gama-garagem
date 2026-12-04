@@ -13,12 +13,20 @@ A interface em uso desde 04/12/2026 reúne as telas internas em cinco menus no t
 | Menu | Telas | Quem vê as opções |
 |---|---|---|
 | Cadastros | Clientes · Fornecedores · Peças e produtos · Serviços · Veículos | Administrador e atendente veem as cinco telas. O mecânico pode consultar fornecedores, peças e produtos e serviços. |
-| Operacional | Ordens de serviço | Administrador, atendente e mecânico. As ações dentro da OS dependem do perfil. |
+| Operacional | Abertura de OS · Consulta de OS · Fechamento de OS · Orçamentos | Administrador e atendente podem abrir uma OS. Os três perfis acessam consulta, fechamento e orçamentos, com ações conforme o perfil. |
 | Estoque | Saldos e movimentos · Compras e recebimentos | Os três perfis consultam saldos e movimentos. Administrador e atendente acessam compras e recebimentos. |
 | Relatórios | Compras recebidas · OS concluídas | Administrador e atendente. |
 | Suporte | Dados da oficina · Usuários e perfis | Administrador. |
 
 Grupos sem opções para o perfil ficam ocultos. A conta de exibição abre diretamente o painel da recepção. O cliente acessa sua proposta pelo link individual. As imagens a seguir documentam os fluxos da edição anterior dos protótipos.
+
+### Área de trabalho e janelas
+
+Após o login, a equipe vê o nome **GaMa Garagem** no centro da área de trabalho. Cada opção do menu abre uma janela interna. Arraste a barra de título para mover a janela ou o canto inferior direito para redimensioná-la. Os controles da barra permitem minimizar, maximizar, restaurar e fechar. Uma janela minimizada conserva o formulário e pode ser recuperada pelo botão na parte inferior.
+
+![[Anexos/Entrega/mesa-operacional.png|Janela de serviços e opções do menu Operacional]]
+
+Em **Abertura de OS**, registre a entrada do veículo. **Consulta de OS** abre a ficha do atendimento escolhido. Em **Fechamento de OS**, selecione a ordem para conferir a execução e registrar a conclusão ou entrega. Em **Orçamentos**, selecione a OS para consultar versões, preparar a proposta e acompanhar a decisão.
 
 ### Veículo e proprietários
 

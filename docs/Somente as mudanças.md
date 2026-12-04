@@ -4,6 +4,10 @@
 
 A navegação lateral deu lugar aos menus superiores **Cadastros**, **Operacional**, **Estoque**, **Relatórios** e **Suporte**. A seção [[08 - Protótipos#Navegação da oficina|Navegação da oficina]] mostra a interface implementada, os atalhos de teclado e as opções disponíveis para cada perfil.
 
+### Área de trabalho e orçamentos · 04/12/2026
+
+O login abre a área de trabalho com a marca ao centro. As telas abrem em janelas internas, e o menu Operacional reúne abertura, consulta, fechamento e orçamentos por OS. [[08 - Protótipos#Área de trabalho e janelas|Ver a área de trabalho]].
+
 ### Entrega e apresentação
 
 <span style="color:#ad283c">A edição única registra a entrega em 27/11/2026 e a apresentação em 01/12/2026.</span>  

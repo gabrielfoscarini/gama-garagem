@@ -7,6 +7,8 @@ import { Operacao, Ordem, ResumoOS, Veiculo, Peca, Servico, LinhaEntrada, Linha,
 interface Evidencias { fotos:{id:number;legenda:string;momento:string;data:string;autor:string}[]; itens:{id:number;momento:string;item:string;resposta:string;autor:string}[]; }
 @Component({selector:'app-ordens',imports:[FormsModule,RouterLink],templateUrl:'./ordens.html',styleUrl:'./telas.css'})
 export class OrdensTela implements OnInit {
+  @Input() modo='ordens';
+  get tituloConsulta(){return this.modo==='orcamentos'?'Orçamentos':this.modo==='fechar-os'?'Fechamento de OS':'Ordens de serviço';}
   @Input() documento?: string;
   @Input() perfil=''; private api=inject(OficinaApi); acao=new Operacao(); reais=reais; instante=instante; situacao=situacao;
   lista=signal<ResumoOS[]>([]); os=signal<Ordem|null>(null); veiculos=signal<Veiculo[]>([]); pecas=signal<Peca[]>([]); servicos=signal<Servico[]>([]);
@@ -17,14 +19,14 @@ export class OrdensTela implements OnInit {
   get atendimento(){return this.perfil!=='MECANICO';} get tecnico(){return this.perfil!=='ATENDENTE';}
   get momento(){return ({ABERTA:'ENTRADA',APROVADA:'EXECUCAO',EM_EXECUCAO:'EXECUCAO',CONCLUIDA:'ENTREGA'} as Record<string,string>)[this.os()?.situacao??''];}
   get registrarEvidencia(){return this.momento && (this.momento==='EXECUCAO'?this.tecnico:this.atendimento);}
-  ngOnInit(){return this.acao.executar(async()=>{
+  ngOnInit(){this.novo=this.modo==='abrir-os';return this.acao.executar(async()=>{
     if(this.documento) await this.carregarResumo(Number(this.documento));
     this.lista.set(await this.api.get('/os'));this.veiculos.set(await this.api.get('/veiculos'));this.pecas.set(await this.api.get('/pecas'));this.servicos.set(await this.api.get('/servicos'));});}
   async carregar(id:number){const o=await this.api.get<Ordem>('/os/'+id);this.os.set(o);this.diagnostico=o.diagnostico??'';this.negativo=null;
     this.evidencias.set(await this.api.get('/os/'+id+'/evidencias'));}
   atualizarAtendimento=()=>this.carregar(this.os()!.id);
   abrir(id:number){return this.acao.executar(()=>this.carregarResumo(id));}
-  private async carregarResumo(id:number){await this.carregar(id);this.aba.set('resumo');this.link.set('');this.linhas=[];const d=this.os()?.propostas.find(p=>p.situacao==='RASCUNHO');
+  private async carregarResumo(id:number){await this.carregar(id);this.aba.set(this.modo==='orcamentos'?'proposta':this.modo==='fechar-os'?'execucao':'resumo');this.link.set('');this.linhas=[];const d=this.os()?.propostas.find(p=>p.situacao==='RASCUNHO');
     if(d)this.linhas=d.linhas.map(l=>({tipo:l.tipo,catalogoId:l.catalogoId,quantidade:l.quantidade,precoUnitario:l.precoUnitario,substituiId:l.substituiId}));}
   voltar(){return this.acao.executar(async()=>{this.lista.set(await this.api.get('/os'));this.aba.set('lista');this.novo=false;this.os.set(null);});}
   criar(){return this.acao.executar(async()=>{const r=await this.api.post<{id:number}>('/os',{veiculoId:this.veiculoId,queixa:this.queixa,quilometragem:this.quilometragem});
