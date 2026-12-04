@@ -1,8 +1,33 @@
 @if(inicializando()){<main class="inicial">Abrindo GaMa Garagem…</main>}@else if(sessao();as usuario){
 @if(usuario.perfil==='EXIBICAO'){<app-painel-recepcao/><button class="sair-tv" (click)="sair()">Sair do painel</button>}
-@else{<div class="oficina"><aside class="lateral"><div class="marca"><span class="icone-marca" aria-hidden="true"></span>GaMa Garagem</div>
-<nav aria-label="Área de trabalho"><span class="rotulo">Gestão da oficina</span>@for(l of permitidos;track l[0]){<a [routerLink]="['/oficina',l[0]]" [class.nav-atual]="atual===l[0]" [attr.aria-current]="atual===l[0]?'page':null">{{l[1]}}</a>}</nav>
-<div class="conta"><strong>{{usuario.nome}}</strong><span>{{usuario.perfil}}</span><button class="sair" (click)="sair()">Sair da conta</button></div></aside>
+@else{<div class="oficina">
+  <header class="topo-oficina">
+    <div class="faixa-oficina">
+      <div class="marca"><span class="icone-marca" aria-hidden="true"></span>GaMa Garagem</div>
+      <div class="conta">
+        <span class="identidade"><strong>{{usuario.nome}}</strong><span>{{usuario.perfil}}</span></span>
+        <button class="sair" (click)="sair()">Sair da conta</button>
+      </div>
+    </div>
+    <nav class="menu-oficina" aria-label="Área de trabalho">
+      @for(grupo of grupos(); track grupo.id){
+        <div class="menu-grupo" (focusout)="aoSairDoGrupo($event, grupo.id)" (keydown.escape)="fecharComEscape($event, botao)">
+          <button #botao type="button" class="menu-botao" [class.grupo-atual]="grupoAtual === grupo.id"
+            [attr.aria-expanded]="menuAberto() === grupo.id" [attr.aria-controls]="'menu-' + grupo.id"
+            (click)="alternarMenu(grupo.id)">
+            <img [src]="'/icones-menu/' + grupo.id + '.png'" alt="" width="31" height="31">
+            <span>{{grupo.nome}}</span><i class="seta-menu" aria-hidden="true"></i>
+          </button>
+          <ul class="menu-opcoes" [id]="'menu-' + grupo.id" [hidden]="menuAberto() !== grupo.id">
+            @for(opcao of grupo.opcoes; track opcao.secao){
+              <li><a [routerLink]="['/oficina', opcao.secao]" (click)="menuAberto.set(null)"
+                [attr.aria-current]="atual === opcao.secao ? 'page' : null">{{opcao.nome}}</a></li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+  </header>
 <main class="area">@if(aviso()){<p class="erro">{{aviso()}}</p>}
 @if(!permitido){<h1>Acesso restrito</h1><p>Escolha uma área disponível no menu da oficina.</p>}
 @else{@for(rota of [atual + '/' + (documento ?? '')];track rota){@switch(atual){

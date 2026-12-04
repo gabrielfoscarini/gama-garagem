@@ -42,15 +42,30 @@ p { line-height: 1.55; }
 .login form { width: min(100%, 25rem); }
 .subtitulo { color: #4f6558; margin: 1rem 0 2.3rem; }
 .entrar { width: 100%; margin-top: 1.8rem; }
-.oficina { min-height: 100dvh; display: grid; grid-template-columns: 15rem 1fr; }
-.lateral { display: flex; flex-direction: column; gap: 3rem; color: white; background: var(--fundo); padding: 2rem 1.25rem; }
+.oficina { min-height: 100dvh; }
 .rotulo { display: block; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; font-weight: 700; }
-.lateral .rotulo { color: #bccebf; margin-bottom: .75rem; }
-.nav-atual { padding: .8rem .9rem; border-radius: .4rem; background: #d6ecd8; color: #163629; font-weight: 700; }
-.conta { margin-top: auto; border-top: 1px solid #486052; padding-top: 1.2rem; display: grid; gap: .35rem; }
-.conta span, .sair { color: #ccdbce; font-size: .9rem; }
-.sair { width: fit-content; background: transparent; border: none; text-decoration: underline; padding: .5rem 0; }
-.area { min-width: 0; width: 100%; max-width: 88rem; padding: clamp(1.25rem, 4.5vw, 5rem); }
+.topo-oficina { position: relative; z-index: 5; }
+.faixa-oficina { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 3.1rem; padding: .45rem clamp(.8rem, 3vw, 2.8rem); background: var(--fundo); color: #f2f6f0; }
+.faixa-oficina .marca { font-size: 1.05rem; white-space: nowrap; }
+.conta, .identidade { display: flex; align-items: center; gap: .7rem; }
+.identidade strong { font-size: .85rem; }
+.identidade span { font-size: .64rem; letter-spacing: .055em; color: #c4d2c6; }
+.sair { padding: .4rem .65rem; font-size: .78rem; color: #edf3ee; border: 1px solid #597065; background: transparent; }
+.sair:hover { background: #30483d; }
+.menu-oficina { display: flex; align-items: stretch; position: relative; padding: 0 clamp(.5rem, 2.8vw, 2.6rem); background: linear-gradient(#fff 42%, #f3f6f5); border-bottom: 1px solid #bac8bf; box-shadow: 0 2px 5px #172d2610; }
+.menu-grupo { position: relative; }
+.menu-botao { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .22rem; min-width: 5.8rem; min-height: 4.7rem; padding: .43rem .75rem .36rem; border: 0; border-radius: 0; color: #304638; background: transparent; font-size: .78rem; font-weight: 600; }
+.menu-botao img { object-fit: contain; }
+.menu-botao.grupo-atual::before { content: ''; position: absolute; inset: 0 .55rem auto; height: 3px; background: var(--verde); }
+.menu-botao.grupo-atual, .menu-botao:hover, .menu-botao[aria-expanded=true] { background: #e7f1ea; color: #173c2a; }
+.menu-botao:focus-visible { outline-offset: -3px; }
+.seta-menu { width: 0; height: 0; border: 3px solid transparent; border-top: 4px solid currentColor; border-bottom: 0; }
+.menu-botao[aria-expanded=true] .seta-menu { transform: rotate(180deg); }
+.menu-opcoes { position: absolute; z-index: 1; top: 100%; left: 0; min-width: 13.5rem; margin: 0; padding: .35rem; list-style: none; background: #fff; border: 1px solid #c5d1c9; border-radius: 0 0 .55rem .55rem; box-shadow: 0 .55rem 1.4rem #172d2626; }
+.menu-opcoes a { display: block; padding: .66rem .8rem; color: #233b2e; text-decoration: none; border-radius: .35rem; font-size: .9rem; }
+.menu-opcoes a:hover, .menu-opcoes a:focus-visible { background: #edf4ef; outline-offset: -2px; }
+.menu-opcoes a[aria-current=page] { background: #daebde; font-weight: 700; }
+.area { min-width: 0; width: 100%; max-width: 88rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 3rem); }
 .caminho { color: #495e51; font-size: .9rem; margin-bottom: 2.6rem; }
 .caminho span { margin: 0 .6rem; color: #738778; }
 .cabecalho, .busca, .acoes, .paginacao { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; }
@@ -70,7 +85,7 @@ dl { margin: 1.5rem 0; }
 dt { font-size: .9rem; font-weight: 600; color: #556a5c; }
 dd { margin: .3rem 0 1.4rem; font-size: 1.15rem; overflow-wrap: anywhere; }
 @media (max-width: 720px) {
-  .acesso, .oficina { grid-template-columns: 1fr; }
+  .acesso { grid-template-columns: 1fr; }
   .acesso { grid-template-rows: auto 1fr; }
   .painel-marca { min-height: 10rem; padding: 1.35rem; }
   .titulo-marca { font-size: 2.4rem; padding-top: 1rem; }
@@ -78,22 +93,18 @@ dd { margin: .3rem 0 1.4rem; font-size: 1.15rem; overflow-wrap: anywhere; }
   .titulo-marca em::before { content: ' '; }
   .gravura { width: 15rem; top: -45%; right: -1rem; }
   .login { align-items: start; padding: 2.5rem 1.4rem; }
-  .oficina { display: block; }
-  .lateral { flex-direction: row; align-items: center; justify-content: space-between; padding: .8rem 1rem; gap: .6rem; }
-  .lateral nav, .conta span, .conta strong { display: none; }
-  .conta { display: block; margin: 0; border: none; padding: 0; }
+  .identidade { display: none; }
+  .menu-oficina { padding: 0; }
+  .menu-grupo { position: static; flex: 0 1 5.8rem; min-width: 0; }
+  .menu-botao { width: 100%; min-width: 0; min-height: 4.3rem; padding-inline: .15rem; font-size: clamp(.64rem, 2.8vw, .78rem); }
+  .menu-botao img { width: 27px; height: 27px; }
+  .menu-opcoes { right: .4rem; left: .4rem; min-width: 0; }
   .caminho { margin-bottom: 1.6rem; }
 }
-.lateral { gap:1.5rem; background:#262e2a; }
-.lateral nav {display:grid; gap:.12rem}
-.lateral nav a {color:#edf2ef;text-decoration:none;padding:.52rem .7rem;border-radius:.3rem;font-size:.94rem}
-.lateral nav .nav-atual {background:#dbeede;color:#193a2a}
-.lateral nav a:hover {box-shadow:inset 0 0 0 1px #87a091}
 .cartao {margin:1rem 0;overflow:auto}
 h2 {font-size:1.22rem} h3{font-size:1.05rem}
 select,textarea {background:white;color:inherit;border:1px solid #9cafa3;border-radius:.4rem;width:100%;padding:.65rem;font:inherit}
 textarea{min-height:5rem} input[type=checkbox]{min-height:0;width:auto}
 .campos{display:flex;gap:.9rem;flex-wrap:wrap;align-items:end}.campos label{flex:1 1 12rem}
 .rolagem {overflow:auto} article{border-top:1px solid var(--borda);padding:1rem 0}
-button:not(.primario,.texto,.sair,.secundario){border:1px solid var(--borda);background:white;color:var(--verde)}
-@media(max-width:720px){.lateral{flex-wrap:wrap}.lateral nav{display:flex;order:3;overflow:auto;width:100%;white-space:nowrap}.lateral nav .rotulo{display:none}}
+button:not(.primario,.texto,.sair,.secundario,.menu-botao){border:1px solid var(--borda);background:white;color:var(--verde)}

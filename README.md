@@ -94,6 +94,18 @@ npm.cmd run build
 
 Os testes da API criam um esquema com identificador aleatório no banco de testes, aplicam as cinco migrations, sobem o servidor HTTP em porta livre e removem o esquema ao final. As contas e os documentos de teste são fictícios. Os testes do Angular executam localmente com a API simulada. O JAR executável é `backend/target/gama-garagem-0.1.0.jar`. Os arquivos do frontend compilado ficam em `frontend/dist/gama-garagem/browser`.
 
+## Menus da oficina
+
+Na barra superior, clique no ícone ou no nome do grupo para abrir as opções do seu perfil. Use Tab para percorrer as opções e Esc para fechar o menu.
+
+| Menu | Opções |
+|---|---|
+| Cadastros | Clientes, fornecedores, peças e produtos, serviços e veículos |
+| Operacional | Ordens de serviço |
+| Estoque | Saldos e movimentos, compras e recebimentos |
+| Relatórios | Compras recebidas e OS concluídas |
+| Suporte | Dados da oficina e usuários e perfis, para o administrador |
+
 ## Percorrer a oficina
 
 1. Em **Dados da oficina**, informe nome e CNPJ para conferir o destinatário dos XMLs. Crie clientes, veículos, fornecedores, peças e serviços. O histórico do veículo mostra as titularidades e o cliente de cada OS anterior.
@@ -107,7 +119,7 @@ As migrations V2 a V5 criam os cadastros, o estoque, as OS e suas evidências. O
 
 ## Validação e manutenção
 
-O Maven executou 20 testes de integração contra o PostgreSQL. O Angular executou oito testes de interface e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
+O Maven executou 20 testes de integração contra o PostgreSQL. O Angular executou nove testes de interface, incluindo a navegação pelos menus superiores, e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
 
 Para repetir a restauração local, inicie o PostgreSQL e execute o comando a seguir durante uma pausa nas gravações. O script gera uma cópia em formato custom, restaura em um banco temporário, compara tabelas e sequências e remove os recursos do ensaio. Para manter um backup, guarde uma cópia independente fora do repositório.
 

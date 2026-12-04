@@ -1,6 +1,8 @@
-import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { Component, Input, OnInit, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { menuOficina } from './menu-oficina';
+import { NavigationStart, Router, RouterLink } from '@angular/router';
 import { Cadastros } from './cadastros/cadastros';
 import { OrdensTela } from './ordens/ordens';
 import { RelatorioOS } from './ordens/relatorio';
@@ -13,24 +15,50 @@ import { OficinaApi, Sessao, mensagemErro } from './oficina-api';
 @Component({
   selector: 'app-root',
   imports: [FormsModule, RouterLink, ClientesTela, Cadastros, OrdensTela, RelatorioOS, ComprasTela, PainelRecepcao],
-  templateUrl: './app.html'
+  templateUrl: './app.html',
+  host: { '(document:click)': 'cliqueNaPagina($event)' }
 })
 export class App implements OnInit {
   @Input() documento?: string;
   @Input() secao = '';
-  readonly links = [
-    ['ordens','Ordens de serviço','ATM'],['clientes','Clientes','AT'],['veiculos','Veículos','AT'],
-    ['pecas','Peças e produtos','ATM'],['servicos','Serviços','ATM'],['fornecedores','Fornecedores','ATM'],
-    ['compras','Compras','AT'],['estoque','Estoque','ATM'],['relatorio-compras','Compras recebidas','AT'],
-    ['relatorio-os','OS concluídas','AT'],['oficina','Dados da oficina','A'],['usuarios','Usuários e perfis','A']
-  ];
-  get permitidos() {
-    const papel=this.sessao()?.perfil;
-    const letra=papel==='ADMINISTRADOR'?'A':papel==='ATENDENTE'?'T':papel==='MECANICO'?'M':'X';
-    return this.links.filter(l=>l[2].includes(letra));
+  readonly menuAberto = signal<string | null>(null);
+  readonly grupos = computed(() => {
+    const perfil = this.sessao()?.perfil;
+    if (!perfil) return [];
+    return menuOficina.map(grupo => ({
+      ...grupo, opcoes: grupo.opcoes.filter(opcao => opcao.perfis.includes(perfil))
+    })).filter(grupo => grupo.opcoes.length > 0);
+  });
+
+  constructor() {
+    inject(Router).events.pipe(takeUntilDestroyed()).subscribe(evento => {
+      if (evento instanceof NavigationStart) this.menuAberto.set(null);
+    });
   }
+
+  alternarMenu(id: string) {
+    this.menuAberto.update(aberto => aberto === id ? null : id);
+  }
+
+  cliqueNaPagina(evento: MouseEvent) {
+    if (evento.target instanceof Element && !evento.target.closest('.menu-grupo')) this.menuAberto.set(null);
+  }
+
+  aoSairDoGrupo(evento: FocusEvent, id: string) {
+    const grupo = evento.currentTarget as HTMLElement;
+    if (this.menuAberto() === id && !grupo.contains(evento.relatedTarget as Node | null)) this.menuAberto.set(null);
+  }
+
+  fecharComEscape(evento: Event, botao: HTMLButtonElement) {
+    if (!this.menuAberto()) return;
+    evento.preventDefault();
+    this.menuAberto.set(null);
+    botao.focus();
+  }
+
   get atual(){ return this.secao || (this.sessao()?.perfil==='MECANICO'?'ordens':'clientes'); }
-  get permitido(){return this.permitidos.some(l=>l[0]===this.atual);}
+  get grupoAtual(){return this.grupos().find(grupo => grupo.opcoes.some(opcao => opcao.secao === this.atual))?.id;}
+  get permitido(){return Boolean(this.grupoAtual);}
   private readonly api = inject(OficinaApi);
   readonly sessao = signal<Sessao | null>(null);
   readonly ocupado = signal(false);
