@@ -1,0 +1,81 @@
+.markdown-preview-view .markdown-embed {
+  max-height: none;
+  overflow: visible;
+}
+
+.markdown-preview-view .markdown-embed-content {
+  max-height: none;
+  overflow: visible;
+}
+
+@media print {
+  .markdown-embed { border: 0; padding: 0; margin: 0; max-height: none; overflow: visible; }
+  .markdown-embed-content { max-height: none; overflow: visible; }
+  h1,h2,h3,h4 { break-after: avoid; }
+  img { max-width: 100%; max-height: 220mm; object-fit: contain; }
+  .mermaid { break-inside: avoid; }
+  .mermaid svg { max-width: 100%; max-height: 220mm; }
+  tr { break-inside: avoid; }
+}
+
+/* CAPA EDITÁVEL — GaMa Garagem: cores e medidas podem ser alteradas aqui. */
+.markdown-preview-view .gama-capa,
+.markdown-preview-view .gama-folha-rosto {
+  --gama-azul: #19344e;
+  --gama-verde: #197d79;
+  --gama-cinza: #647d92;
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  min-height: 260mm;
+  overflow: hidden;
+  color: var(--gama-azul);
+  background: #fff;
+  font-family: Georgia, serif;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.markdown-preview-view .gama-capa {
+  display: flex;
+  flex-direction: column;
+  padding: 19mm 19mm 14mm 29mm;
+  background: linear-gradient(90deg, var(--gama-azul) 0 6mm, #fff 6mm 100%);
+}
+.markdown-preview-view .gama-capa::before {
+  content: ""; position: absolute; z-index: 0;
+  width: 46mm; height: 46mm; right: 7mm; top: 10mm;
+  border-radius: 50%; background: #fbf0f5;
+}
+.markdown-preview-view .gama-capa::after {
+  content: ""; position: absolute; z-index: 0;
+  left: 28%; right: -15%; bottom: -7mm; height: 75mm;
+  background: #f0f4f6; transform: skewY(-34deg); transform-origin: right bottom;
+}
+.markdown-preview-view .gama-capa > * { position: relative; z-index: 1; }
+.markdown-preview-view .gama-capa-instituicao { display: flex; gap: 13px; align-items: center; font: 9px/1.6 Arial, sans-serif; letter-spacing: .035em; }
+.markdown-preview-view .gama-capa-instituicao strong { font-size: 10px; letter-spacing: .08em; }
+.markdown-preview-view .gama-logo { flex: 0 0 24mm; width: 24mm; height: 25mm; background: url("../../Assets/logo-unipar.png") center / contain no-repeat; }
+.markdown-preview-view .gama-capa-centro { margin-top: 29mm; }
+.markdown-preview-view .gama-capa-selo { display: inline-block; padding: 8px 11px; border-radius: 3px; background: var(--gama-verde); color: #fff; font: bold 9px Arial, sans-serif; letter-spacing: .09em; }
+.markdown-preview-view .gama-capa-tema { margin-top: 20mm; color: #4d6983; font: bold 10px Arial, sans-serif; letter-spacing: .13em; }
+.markdown-preview-view .gama-capa h1 { margin: 7px 0 12px; padding: 0; border: 0; color: var(--gama-azul); font: bold 46px Georgia, serif; }
+.markdown-preview-view .gama-capa-traco { height: 2px; width: 30mm; background: var(--gama-verde); }
+.markdown-preview-view .gama-capa-subtitulo { max-width: 135mm; margin-top: 16px; font: 17px/1.4 Georgia, serif; }
+.markdown-preview-view .gama-capa-rodape { margin-top: auto; font: 11px/1.6 Arial, sans-serif; }
+.markdown-preview-view .gama-capa-equipe { margin-bottom: 10mm; }
+.markdown-preview-view .gama-capa-equipe span, .markdown-preview-view .gama-capa-local span { display: block; color: var(--gama-cinza); font-size: 9px; font-weight: bold; letter-spacing: .09em; }
+.markdown-preview-view .gama-capa-equipe strong { display: inline-block; margin-top: 5px; }
+.markdown-preview-view .gama-capa-local { border-top: 1px solid #ccd8df; padding-top: 4mm; }
+.markdown-preview-view .gama-capa-local strong { float: right; padding: 2px 8px; border: 1px solid #ccd8df; border-radius: 3px; }
+.markdown-preview-view .gama-folha-rosto { display: flex; flex-direction: column; align-items: center; padding: 15mm 23mm 17mm; text-align: center; }
+.markdown-preview-view .gama-rosto-autores { font: bold 11px/1.55 Arial, sans-serif; }
+.markdown-preview-view .gama-rosto-titulo { margin-top: 42mm; }
+.markdown-preview-view .gama-rosto-titulo h1 { margin: 0; padding: 0; border: 0; color: var(--gama-azul); font: bold 28px Arial, sans-serif; }
+.markdown-preview-view .gama-rosto-titulo p { margin-top: 7px; font: 13px/1.4 Georgia, serif; }
+.markdown-preview-view .gama-rosto-descricao { width: 52%; margin: 26mm 0 0 auto; padding-left: 4mm; border-left: 2px solid var(--gama-verde); text-align: left; font: 10px/1.55 Georgia, serif; }
+.markdown-preview-view .gama-rosto-local { margin-top: auto; font: bold 11px/1.55 Arial, sans-serif; }
+@media print {
+  .markdown-preview-view .gama-capa,
+  .markdown-preview-view .gama-folha-rosto { min-height: 260mm; border: 0; break-after: page; page-break-after: always; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .markdown-preview-view .gama-quebra { break-after: page; page-break-after: always; }
+}

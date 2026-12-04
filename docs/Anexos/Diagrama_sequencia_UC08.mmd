@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor M as Mecânico
+    participant A as Aplicação
+    participant D as Domínio
+    participant B as Banco
+    M->>A: Confirmar uso da linha
+    A->>A: Validar identidade e perfil
+    A->>B: Iniciar transação e serializar peça
+    A->>B: Consultar saída anterior da linha
+    alt Linha já consumida
+        A->>B: Encerrar sem nova saída
+        A-->>M: Mostrar confirmação anterior
+    else Primeira confirmação
+        A->>D: Verificar estado e aprovação vigente
+        A->>B: Recalcular saldo previsto
+        alt Estado inválido ou confirmação de negativo ausente ou desatualizada
+            A->>B: Desfazer transação
+            A-->>M: Exibir motivo ou novo saldo para confirmação
+        else Uso autorizado
+            A->>B: Registrar saída, consentimento se necessário e utilização
+            A->>B: Confirmar transação
+            A-->>M: Mostrar utilização e saldo
+        end
+    end

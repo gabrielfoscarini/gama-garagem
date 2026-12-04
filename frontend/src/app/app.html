@@ -1,0 +1,35 @@
+@if(inicializando()){<main class="inicial">Abrindo GaMa Garagem…</main>}@else if(sessao();as usuario){
+@if(usuario.perfil==='EXIBICAO'){<app-painel-recepcao/><button class="sair-tv" (click)="sair()">Sair do painel</button>}
+@else{<div class="oficina"><aside class="lateral"><div class="marca"><span class="icone-marca" aria-hidden="true"></span>GaMa Garagem</div>
+<nav aria-label="Área de trabalho"><span class="rotulo">Gestão da oficina</span>@for(l of permitidos;track l[0]){<a [routerLink]="['/oficina',l[0]]" [class.nav-atual]="atual===l[0]" [attr.aria-current]="atual===l[0]?'page':null">{{l[1]}}</a>}</nav>
+<div class="conta"><strong>{{usuario.nome}}</strong><span>{{usuario.perfil}}</span><button class="sair" (click)="sair()">Sair da conta</button></div></aside>
+<main class="area">@if(aviso()){<p class="erro">{{aviso()}}</p>}
+@if(!permitido){<h1>Acesso restrito</h1><p>Escolha uma área disponível no menu da oficina.</p>}
+@else{@for(rota of [atual + '/' + (documento ?? '')];track rota){@switch(atual){
+@case('clientes'){<app-clientes (sessaoExpirada)="expirada()"/>}
+@case('ordens'){<app-ordens [documento]="documento" [perfil]="usuario.perfil"/>}
+@case('relatorio-os'){<app-relatorio-os/>}
+@case('estoque'){<app-compras [secao]="atual" [perfil]="usuario.perfil"/>}
+@case('compras'){<app-compras [documento]="documento" [secao]="atual" [perfil]="usuario.perfil"/>}
+@case('relatorio-compras'){<app-compras [secao]="atual" [perfil]="usuario.perfil"/>}
+@default{<app-cadastros [secao]="atual" [perfil]="usuario.perfil"/>}}}}</main></div>}}
+@else{<main class="acesso">
+    <section class="painel-marca" aria-label="GaMa Garagem">
+      <div class="marca"><span class="icone-marca" aria-hidden="true"></span>GaMa Garagem</div>
+      <div class="gravura" aria-hidden="true"><div class="pneu"><div class="aro"><div class="cubo"></div></div></div></div>
+      <div class="titulo-marca">Gestão da<br><em>oficina.</em></div>
+    </section>
+    <section class="login">
+      <form (ngSubmit)="entrar()" #form="ngForm">
+        <h1>Acesse sua oficina</h1>
+        <p class="subtitulo">Entre com seu e-mail e senha para continuar.</p>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" name="email" autocomplete="username" required [(ngModel)]="email">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" name="senha" autocomplete="current-password" required [(ngModel)]="senha">
+        @if (aviso()) { <p class="erro" role="alert">{{ aviso() }}</p> }
+        <button class="primario entrar" [disabled]="form.invalid || ocupado()">{{ ocupado() ? 'Entrando…' : 'Entrar' }}</button>
+      </form>
+    </section>
+  </main>
+}

@@ -1,0 +1,57 @@
+classDiagram
+    class OrdemServico {
+        +id
+        +status
+        +clienteAtendimentoId
+        +registrarDiagnostico(texto)
+        +calcularOrcamento()
+        +registrarDecisao(decisao)
+        +incluirAdicionalPendente()
+        +decidirAdicional(item, decisao)
+        +concluir()
+        +registrarEntrega()
+        +registrarEvento()
+        +anexarEvidencia()
+    }
+    class ItemPecaOS {
+        +pecaId
+        +quantidade
+        +valorUnitario
+        +statusDecisao
+        +statusUso
+        +marcarUtilizada()
+    }
+    class ItemServicoOS {
+        +servicoId
+        +valor
+        +statusDecisao
+        +statusExecucao
+        +marcarExecutado()
+    }
+    class Veiculo {
+        +id
+        +placa
+        +consultarTitularAtual()
+        +registrarTitularidade()
+    }
+    VersaoOrcamento "1" *-- "0..*" ItemPecaOS
+    VersaoOrcamento "1" *-- "0..*" ItemServicoOS
+    Veiculo "1" <-- "0..*" OrdemServico
+
+    class VersaoOrcamento {
+        +numero
+        +totalProposto
+        +statusDecisao
+        +registrarDecisao()
+    }
+    class EvidenciaOS {
+        +momento
+        +arquivo
+        +data
+    }
+    OrdemServico "1" *-- "0..*" VersaoOrcamento
+    OrdemServico "1" *-- "0..*" EvidenciaOS
+    OrdemServico "1" *-- "0..*" ChecklistOS
+    OrdemServico "1" *-- "1..*" EventoOS
+    VersaoOrcamento "1" *-- "0..1" DecisaoOrcamento
+    Veiculo "1" *-- "1..*" TitularidadeVeiculo

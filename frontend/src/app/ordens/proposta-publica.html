@@ -1,0 +1,45 @@
+<header class="faixa"><span class="marca"><i class="icone-marca" aria-hidden="true"></i>{{ proposta()?.oficina || 'GaMa Garagem' }}</span></header>
+<main class="publica">
+  @if (vencido()) {
+    <section class="os-cartao"><h1>Link indisponível</h1><p>Este link venceu, foi substituído ou não está disponível. Solicite à oficina um novo link para esta proposta.</p></section>
+  } @else if (proposta(); as p) {
+    @if (p.decisao; as d) {
+      <section class="os-cartao">
+        <h1>{{ d.resposta === 'APROVADA' ? 'Aprovação registrada' : 'Recusa registrada' }}</h1>
+        <p class="sub">OS {{ numeroOS(p.numeroOs) }} · {{ p.modelo }} · Versão {{ p.versao }}</p>
+        <p class="caixa-aviso">Versão {{ p.versao }} {{ d.resposta === 'APROVADA' ? 'aprovada' : 'recusada' }} · {{ reais(p.totalProposto) }}</p>
+        <p>A oficina recebeu sua decisão em {{ instante(d.respondidaEm) }}.</p>
+      </section>
+    } @else {
+      <h1>{{ p.tipo === 'INICIAL' ? 'Orçamento inicial' : 'Revisão do orçamento' }}</h1>
+      <p class="sub">OS {{ numeroOS(p.numeroOs) }} · {{ p.modelo }} · Versão {{ p.versao }}</p>
+      <section class="os-cartao">
+        <h2>Peças e serviços</h2>
+        @for (item of p.linhas; track $index) {
+          <div class="linha-publica"><span><strong>{{ item.descricao }}</strong><small>{{ item.quantidade }} × {{ reais(item.precoUnitario) }}</small></span><strong>{{ reais(item.subtotal) }}</strong></div>
+        }
+        @if (p.tipo === 'REVISAO') {
+          <div class="linha-publica"><span>Total aprovado anteriormente</span><strong>{{ reais(p.totalAnterior) }}</strong></div>
+          <div class="linha-publica"><span>Alteração proposta</span><strong>{{ reais(p.totalProposto - p.totalAnterior) }}</strong></div>
+        }
+        <div class="linha-publica total"><strong>Total da proposta</strong><strong>{{ reais(p.totalProposto) }}</strong></div>
+      </section>
+      <form class="os-cartao" #formulario="ngForm" (ngSubmit)="$event.preventDefault()">
+        <h2>Identificação de quem responde</h2>
+        <label>Nome completo<input name="nome" autocomplete="name" [(ngModel)]="nome" required></label>
+        <label>E-mail<input name="email" type="email" email autocomplete="email" [(ngModel)]="email" required></label>
+        <label>CPF<input name="cpf" inputmode="numeric" [(ngModel)]="cpf" required></label>
+        <h3 class="termos">Condições do serviço</h3><p>{{ p.termos }}</p>
+        <label class="check"><input type="checkbox" name="aceitou" [(ngModel)]="aceitou"> Li as condições e autorizo a execução desta versão.</label>
+        <div class="botoes">
+          <button type="button" class="primario" [disabled]="ocupado() || formulario.invalid || !aceitou" (click)="decidir('APROVADA')">Aprovar orçamento</button>
+          <button type="button" class="secundario" [disabled]="ocupado() || formulario.invalid" (click)="decidir('RECUSADA')">Recusar orçamento</button>
+        </div>
+      </form>
+    }
+  } @else if (ocupado()) { <p role="status">Consultando a proposta…</p> }
+  @if (erro()) {
+    <p class="erro" role="alert">{{ erro() }}</p>
+    @if (!proposta() && !vencido()) { <button class="secundario" (click)="carregar()" [disabled]="ocupado()">Tentar novamente</button> }
+  }
+</main>

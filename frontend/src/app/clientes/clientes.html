@@ -1,0 +1,52 @@
+<div class="caminho">Oficina <span>/</span> Clientes</div>
+@if (erro()) { <p class="erro" role="alert">{{ erro() }}</p> }
+@if (aviso()) { <p class="sucesso" role="status">{{ aviso() }}</p> }
+@switch (tela()) {
+  @case ('lista') {
+    <header class="cabecalho"><h1>Clientes</h1><button class="primario" (click)="novo()" [disabled]="ocupado()">Novo cliente</button></header>
+    <section class="cartao">
+      <form class="busca" (ngSubmit)="carregar(busca, 0)">
+        <div><label for="busca">Buscar por nome</label><input type="search" id="busca" name="busca" [(ngModel)]="busca" [disabled]="ocupado()"></div>
+        <button class="secundario" [disabled]="ocupado()">Buscar</button>
+      </form>
+      @if (ocupado()) { <p role="status">Consultando…</p> }
+      @if (lista(); as dadosLista) {
+        @if (dadosLista.clientes.length) {
+          <table><caption>{{ dadosLista.total }} {{ dadosLista.total === 1 ? 'cliente encontrado' : 'clientes encontrados' }}</caption>
+            <thead><tr><th scope="col">Nome</th><th scope="col">Telefone</th><th scope="col">Cadastro</th></tr></thead>
+            <tbody>@for (c of dadosLista.clientes; track c.id) {
+              <tr><td>{{ c.nome || 'Nome não informado' }}</td><td>{{ c.telefone || '—' }}</td>
+                <td><button class="texto" (click)="consultar(c.id)" [disabled]="ocupado()" [attr.aria-label]="'Ver cadastro ' + c.id">Ver #{{ c.id }}</button></td></tr>
+            }</tbody>
+          </table>
+          @if (dadosLista.paginas > 1) {
+            <div class="paginacao"><button class="secundario" [disabled]="ocupado() || pagina() === 0" (click)="paginar(-1)">Anterior</button>
+              <span>Página {{ pagina() + 1 }} de {{ dadosLista.paginas }}</span>
+              <button class="secundario" [disabled]="ocupado() || pagina() + 1 >= dadosLista.paginas" (click)="paginar(1)">Próxima</button></div>
+          }
+        } @else { <p class="vazio">Nenhum cliente encontrado.</p> }
+      }
+    </section>
+  }
+  @case ('novo') {
+    <header class="cabecalho"><h1>{{ editandoId ? 'Editar cliente' : 'Novo cliente' }}</h1></header>
+    <form class="cartao ficha" (ngSubmit)="salvar()">
+      <label for="nome">Nome</label><input id="nome" name="nome" autocomplete="off" [(ngModel)]="dados.nome">
+      <label for="cpf">CPF</label><input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" [(ngModel)]="dados.cpf">
+      <label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" autocomplete="off" [(ngModel)]="dados.telefone">
+      <div class="acoes"><button class="primario" [disabled]="ocupado()">Salvar cliente</button>
+        <button class="secundario" type="button" [disabled]="ocupado()" (click)="voltar()">Cancelar</button></div>
+    </form>
+  }
+  @case ('detalhe') {
+    @if (detalhe(); as c) {
+      <header class="cabecalho"><h1>Ficha do cliente</h1></header>
+      <section class="cartao ficha"><span class="rotulo">Cadastro #{{ c.id }}</span>
+        <dl><dt>Nome</dt><dd>{{ c.nome || 'Não informado' }}</dd><dt>CPF</dt><dd>{{ c.cpf || 'Não informado' }}</dd>
+          <dt>Telefone</dt><dd>{{ c.telefone || 'Não informado' }}</dd></dl>
+        <button class="primario" [disabled]="ocupado()" (click)="editar(c)">Editar cliente</button>
+        <button class="secundario" [disabled]="ocupado()" (click)="voltar()">Voltar à lista</button>
+      </section>
+    }
+  }
+}

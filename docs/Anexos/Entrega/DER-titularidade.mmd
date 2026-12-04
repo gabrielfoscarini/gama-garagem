@@ -1,0 +1,46 @@
+erDiagram
+    direction TB
+    Veiculo {
+        int id PK
+        text placa UK
+    }
+    TitularidadeVeiculo {
+        int id PK
+        int veiculoId FK
+        int clienteId FK
+        int usuarioId FK
+    }
+    Cliente {
+        int id PK
+    }
+    OrdemServico {
+        int id PK
+        int veiculoId FK
+        int clienteAtendimentoId FK
+        text numero UK
+    }
+    EventoOS {
+        int id PK
+        int osId FK
+        int usuarioId FK
+        int versaoId FK
+        int osPecaId FK
+        int osServicoId FK
+    }
+    EvidenciaOS {
+        int id PK
+        int osId FK
+        int usuarioId FK
+    }
+    ChecklistOS {
+        int id PK
+        int osId FK
+        int usuarioId FK
+    }
+    Veiculo ||--|{ TitularidadeVeiculo : tem_periodos
+    Cliente ||--o{ TitularidadeVeiculo : foi_titular
+    Veiculo ||--o{ OrdemServico : recebe_atendimento
+    Cliente ||--o{ OrdemServico : cliente_historico
+    OrdemServico ||--|{ EventoOS : tem_historico
+    OrdemServico ||--o{ EvidenciaOS : tem_foto
+    OrdemServico ||--o{ ChecklistOS : tem_resposta

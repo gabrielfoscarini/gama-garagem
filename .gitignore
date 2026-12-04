@@ -1,0 +1,16 @@
+.local/
+.env
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+.idea/
+*.iml
+.env.*
+!.env.example
+*.dump
+*.backup
+banco.properties
+administracao.local
+*.pfx
+*.key

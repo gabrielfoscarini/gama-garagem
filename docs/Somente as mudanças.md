@@ -1,0 +1,50 @@
+# Somente as mudanças
+
+### Entrega e apresentação
+
+<span style="color:#ad283c">A edição única registra a entrega em 27/11/2026 e a apresentação em 01/12/2026.</span>  
+
+
+### OS e orçamento
+
+<span style="color:#ad283c">A OS registra o atendimento. O orçamento preserva cada proposta. O histórico distingue transições da OS e decisões sobre alterações de valor.</span>  
+
+
+### Titularidade do veículo
+
+<span style="color:#ad283c">Cada proprietário tem um período de vínculo. A OS conserva o cliente do atendimento original.</span>  
+
+
+### Compra, XML e estoque
+
+<span style="color:#ad283c">A prévia do XML e a compra aberta preservam o saldo. O recebimento integral gera uma entrada por item, uma única vez. A saída com saldo negativo exige aviso e confirmação identificada.</span>  
+
+
+### Arquitetura
+
+<span style="color:#ad283c">Angular, Spring Boot e PostgreSQL foram escolhidos por integrarem as disciplinas cursadas. A importação planejada lê o XML fornecido pelo usuário, sem consulta à SEFAZ.</span>  
+
+
+### Fotos e checklist
+
+<span style="color:#ad283c">Os protótipos vinculam os registros à OS, ao momento do atendimento, à data e ao responsável.</span>  
+
+
+### Aprovação por link
+
+<span style="color:#ad283c">Os protótipos mostram o envio, o orçamento inicial e sua revisão, a identificação do cliente, a aprovação ou recusa, o link vencido e o retorno à oficina. O DER registra a versão, a origem e o respondente.</span>  
+
+
+### TV da recepção
+
+<span style="color:#ad283c">As duas propostas visuais mostram o painel em operação e sem conexão. O acesso de exibição é restrito. A consulta do painel exibe apenas o número da OS, o modelo do veículo e a etapa do serviço.</span>  
+
+
+### Clareza da aprovação e modelo completo
+
+A identificação informada no link fica registrada sem comprovação automática da identidade civil. O DER integral consta no Anexo A, em página própria; a seção 9 mantém os três recortes.
+
+### Validação prevista
+
+<span style="color:#ad283c">Os 34 critérios de aceitação incluem a aprovação externa, a privacidade do painel e a perda de conexão.</span>  
+

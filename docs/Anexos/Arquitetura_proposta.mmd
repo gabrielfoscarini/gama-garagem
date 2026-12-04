@@ -1,0 +1,7 @@
+flowchart TD
+    U["Administrador, atendente e mecânico"] --> T["Angular e TypeScript"]
+    T --> A["API Java com Spring Boot e autorização por perfil"]
+    A --> S["Serviços de aplicação"]
+    S --> D["Domínio: compras, estoque e OS"]
+    S --> R["Repositórios"]
+    R --> B["PostgreSQL"]

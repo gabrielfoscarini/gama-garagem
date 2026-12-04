@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor C as Cliente
+    actor T as Atendente
+    participant S as Sistema
+    T->>S: Preparar revisão do serviço ainda não executado
+    S-->>T: v1 aprovada R$ 381 e v2 proposta R$ 411
+    T->>C: Comunicar proposta revisada
+    C-->>T: Informar decisão
+    T->>S: Registrar resposta, valor, meio e data
+    alt Aprovação da revisão
+        S-->>T: Liberar a linha pelo novo valor
+    else Recusa da revisão
+        S-->>T: Manter a condição anteriormente aprovada
+    end

@@ -1,0 +1,35 @@
+classDiagram
+    direction TB
+    class Compra {
+        +fornecedorId
+        +status
+        +adicionarItem()
+        +calcularTotal()
+        +confirmarRecebimento()
+    }
+    class ItemCompra {
+        +pecaId
+        +quantidade
+        +custoUnitario
+    }
+    class MovimentoEstoque {
+        +pecaId
+        +tipo
+        +quantidade
+        +origem
+        +origemId
+        +motivo
+        +chaveOperacao
+        +usuarioId
+    }
+    class ServicoEstoque {
+        +consultarSaldo()
+        +avisarSaldoNegativo()
+        +registrarEntrada()
+        +registrarSaida()
+        +registrarAjuste()
+        +registrarSaldoInicial()
+    }
+    Compra "1" *-- "1..*" ItemCompra
+    ServicoEstoque ..> MovimentoEstoque : registra
+    ServicoEstoque ..> ItemCompra : valida origem

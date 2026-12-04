@@ -1,0 +1,56 @@
+erDiagram
+    direction TB
+    ConfiguracaoOficina {
+        int id PK
+        text cnpj UK
+    }
+    Compra {
+        int id PK
+        int oficinaId FK
+        int fornecedorId FK
+        int usuarioId FK
+        text chaveAcessoNFe UK
+    }
+    Fornecedor {
+        int id PK
+        text documento UK
+    }
+    Peca {
+        int id PK
+        text codigo UK
+    }
+    ItemCompra {
+        int id PK
+        int compraId FK
+        int pecaId FK
+    }
+    OSPeca {
+        int id PK
+        int versaoId FK
+        int pecaId FK
+        int substituiId FK
+    }
+    MovimentoEstoque {
+        int id PK
+        int pecaId FK
+        int usuarioId FK
+        int confirmadorId FK
+        int itemCompraId FK
+        int osPecaId FK
+        text chaveOperacao UK
+    }
+    Recebimento {
+        int id PK
+        int compraId FK
+        int usuarioId FK
+    }
+    ConfiguracaoOficina ||--o{ Compra : recebe_nota
+    Fornecedor ||--o{ Compra : fornece
+    Peca ||--o{ ItemCompra : vincula
+    Peca ||--o{ OSPeca : identifica
+    Peca ||--o{ MovimentoEstoque : movimenta
+    Compra ||--|{ ItemCompra : contem
+    Compra ||--o| Recebimento : recebida_uma_vez
+    OSPeca |o--o{ OSPeca : reve_peca
+    ItemCompra |o--o| MovimentoEstoque : gera_entrada
+    OSPeca |o--o| MovimentoEstoque : gera_saida

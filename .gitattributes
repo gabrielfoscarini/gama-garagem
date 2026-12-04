@@ -1,0 +1,4 @@
+# Preserva os bytes do caderno importado, inclusive em checkouts no Windows.
+docs/** -text
+backend/mvnw text eol=lf
+*.cmd text eol=crlf

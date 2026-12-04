@@ -1,0 +1,54 @@
+erDiagram
+    direction TB
+    OrdemServico {
+        int id PK
+        int veiculoId FK
+        int clienteAtendimentoId FK
+        text numero UK
+    }
+    VersaoOrcamento {
+        int id PK
+        int osId FK
+        int usuarioId FK
+    }
+    OSPeca {
+        int id PK
+        int versaoId FK
+        int pecaId FK
+        int substituiId FK
+    }
+    Peca {
+        int id PK
+        text codigo UK
+    }
+    OSServico {
+        int id PK
+        int versaoId FK
+        int servicoId FK
+        int substituiId FK
+    }
+    Servico {
+        int id PK
+    }
+    LinkOrcamento {
+        int id PK
+        int versaoId FK
+        int emissorId FK
+        text tokenHash UK
+    }
+    DecisaoOrcamento {
+        int id PK
+        int versaoId FK
+        int usuarioId FK
+        int linkId FK
+    }
+    OrdemServico ||--o{ VersaoOrcamento : possui
+    VersaoOrcamento ||--o{ OSPeca : propoe_peca
+    Peca ||--o{ OSPeca : identifica
+    VersaoOrcamento ||--o{ OSServico : propoe_servico
+    Servico ||--o{ OSServico : identifica
+    VersaoOrcamento ||--o{ LinkOrcamento : autoriza
+    LinkOrcamento |o--o| DecisaoOrcamento : registra
+    VersaoOrcamento ||--o| DecisaoOrcamento : recebe_decisao
+    OSPeca |o--o{ OSPeca : reve_peca
+    OSServico |o--o{ OSServico : reve_servico

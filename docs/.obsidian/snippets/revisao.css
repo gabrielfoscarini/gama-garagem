@@ -1,0 +1,17 @@
+body { --gama-revisao: #ad283c; }
+.theme-dark { --gama-revisao: #ff949e; }
+@media print { body { --gama-revisao: #a12237; } }
+
+/* Diagramas do modelo de dados e das classes */
+.gama-modelos .mermaid svg {font-family:"DejaVu Sans",sans-serif!important;background:white;}
+.gama-modelos .mermaid svg .node rect,.gama-modelos .mermaid svg .entityBox,.gama-modelos .mermaid svg .classBox {fill:#f3f6f3!important;stroke:#263f33!important;rx:0;ry:0;}
+.gama-modelos .mermaid svg .nodeLabel,.gama-modelos .mermaid svg text {color:#263f33!important;fill:#263f33!important;}
+
+.gama-modelos .mermaid svg g.node .label-container,.gama-modelos .mermaid svg g.node .outer-path{fill:#eef3ef!important;stroke:#263f33!important;}
+.gama-modelos .mermaid svg g.node[id*="TitularidadeVeiculo"] .label-container,.gama-modelos .mermaid svg g.node[id*="TitularidadeVeiculo"] .outer-path{stroke:#a5303c!important;fill:#faf0f1!important;}
+.gama-modelos .mermaid svg g.node[id*="VersaoOrcamento"] .label-container,.gama-modelos .mermaid svg g.node[id*="VersaoOrcamento"] .outer-path{stroke:#a5303c!important;fill:#faf0f1!important;}
+.gama-modelos .mermaid svg g.node[id*="DecisaoOrcamento"] .label-container,.gama-modelos .mermaid svg g.node[id*="DecisaoOrcamento"] .outer-path{stroke:#a5303c!important;fill:#faf0f1!important;}
+.gama-modelos .mermaid svg g.node[id*="EventoOS"] .label-container,.gama-modelos .mermaid svg g.node[id*="EventoOS"] .outer-path{stroke:#a5303c!important;fill:#faf0f1!important;}
+.gama-modelos .mermaid svg g.node[id*="EvidenciaOS"] .label-container,.gama-modelos .mermaid svg g.node[id*="EvidenciaOS"] .outer-path{stroke:#a5303c!important;fill:#faf0f1!important;}
+.gama-modelos .mermaid svg g.node[id*="ChecklistOS"] .label-container,.gama-modelos .mermaid svg g.node[id*="ChecklistOS"] .outer-path{stroke:#a5303c!important;fill:#faf0f1!important;}
+.gama-modelos .mermaid svg g.node[id*="LinkOrcamento"] .label-container,.gama-modelos .mermaid svg g.node[id*="LinkOrcamento"] .outer-path{stroke:#a5303c!important;fill:#faf0f1!important;}

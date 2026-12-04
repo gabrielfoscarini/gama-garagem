@@ -1,0 +1,14 @@
+{$GAMA_DOMINIO} {
+	root * "{$GAMA_FRONTEND}"
+	encode zstd gzip
+	header Referrer-Policy no-referrer
+
+	handle /api/* {
+		reverse_proxy {$GAMA_API:127.0.0.1:8080}
+	}
+
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,194 @@
+## 8. Protótipos
+
+
+<span style="color:var(--gama-revisao, #ad283c)">As telas usam dados fictícios. Na OS #102, João Martins autorizou R$ 381,00. Uma alteração de serviço elevou a proposta para R$ 411,00. Na compra #428, acompanhe a quantidade de filtros desde a importação até o recebimento.</span>
+
+
+### Veículo e proprietários
+
+<span style="color:var(--gama-revisao, #ad283c)">**Histórico de proprietários**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">Bianca é a proprietária atual. A OS #102 continua vinculada a João, que era o cliente do atendimento. A troca encerra um período e abre o seguinte.</span>
+
+![[Anexos/Entrega/01-titularidade.png]]
+
+[[Anexos/Entrega/01-titularidade.svg|Fonte visual editável]]
+
+
+### Importação e recebimento
+
+<span style="color:var(--gama-revisao, #ad283c)">**Conferir XML de compra**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">A prévia identifica emitente, destinatário, chave e duas linhas de compra. O atendente associa cada item a uma peça antes de confirmar.</span>
+
+![[Anexos/Entrega/02-xml.png]]
+
+[[Anexos/Entrega/02-xml.svg|Fonte visual editável]]
+
+
+<span style="color:var(--gama-revisao, #ad283c)">**Recebimento da compra**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">A compra já registrada mantém o filtro em −1 un. Somente o recebimento físico das duas unidades leva o saldo a 1 un.</span>
+
+![[Anexos/Entrega/03-recebimento.png]]
+
+[[Anexos/Entrega/03-recebimento.svg|Fonte visual editável]]
+
+
+<span style="color:var(--gama-revisao, #ad283c)">**Revisar importação de XML**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">Cada recusa informa o que precisa ser corrigido. Uma chave já importada identifica a compra existente.</span>
+
+![[Anexos/Entrega/10-xml-validacao.png]]
+
+[[Anexos/Entrega/10-xml-validacao.svg|Fonte visual editável]]
+
+
+### Saldo negativo
+
+<span style="color:var(--gama-revisao, #ad283c)">**Confirmar saída de estoque**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">O administrador pode confirmar uma saída de 2 unidades quando há apenas 1. A tela mostra o saldo previsto de −1 e registra o motivo da confirmação.</span>
+
+![[Anexos/Entrega/04-estoque.png]]
+
+[[Anexos/Entrega/04-estoque.svg|Fonte visual editável]]
+
+
+### Entrada do veículo
+
+<span style="color:var(--gama-revisao, #ad283c)">**Entrada do veículo**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">A recepção vincula quilometragem, queixa, foto e respostas do checklist à abertura da OS.</span>
+
+![[Anexos/Entrega/05-entrada.png]]
+
+[[Anexos/Entrega/05-entrada.svg|Fonte visual editável]]
+
+
+### Orçamento e decisão
+
+<span style="color:var(--gama-revisao, #ad283c)">**Orçamento da OS #102**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">O serviço de R$ 120,00 passa a R$ 150,00 na proposta v2. As peças já utilizadas conservam seus valores. A linha alterada aguarda autorização.</span>
+
+![[Anexos/Entrega/06-orcamento.png]]
+
+[[Anexos/Entrega/06-orcamento.svg|Fonte visual editável]]
+
+
+<span style="color:var(--gama-revisao, #ad283c)">**Registrar decisão do cliente**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">A aprovação complementar, já prevista, aparece com versão, valor e resposta recebida. O atendente registra o meio, a data e o responsável antes da execução.</span>
+
+![[Anexos/Entrega/07-decisao.png]]
+
+[[Anexos/Entrega/07-decisao.svg|Fonte visual editável]]
+
+
+### Fotos, checklist e entrega
+
+<span style="color:var(--gama-revisao, #ad283c)">**Fotos e checklist da OS**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">A mesma OS reúne fotos e checklist da entrada, execução e entrega. As três fotografias são ilustrações geradas para o protótipo; os nomes e horários são exemplos.</span>
+
+![[Anexos/Entrega/08-evidencias.png]]
+
+[[Anexos/Entrega/08-evidencias.svg|Fonte visual editável]]
+
+
+<span style="color:var(--gama-revisao, #ad283c)">**Histórico e entrega da OS**  </span>
+<span style="color:var(--gama-revisao, #ad283c)">A conclusão técnica ocorreu em 24/11 e a entrega em 25/11. A linha do tempo mantém as decisões e o cliente original do atendimento.</span>
+
+![[Anexos/Entrega/09-historico.png]]
+
+[[Anexos/Entrega/09-historico.svg|Fonte visual editável]]
+
+
+### Telas já existentes
+
+O acesso, os catálogos, a montagem inicial da OS e os relatórios continuam disponíveis para consulta. A galeria acima detalha os fluxos revistos.
+
+
+**Acesso**
+
+![[Proto_01_login.png]]
+
+**Catálogo de peças**
+
+![[Proto_02_cadastro.png]]
+
+**Catálogo de serviços**
+
+![[Proto_13_servicos.png]]
+
+**Registro manual da compra**
+
+![[Proto_03_compra.png]]
+
+**Inclusão de peças e serviços na OS**
+
+![[Proto_14_os_item.png]]
+
+**Relatório de compras recebidas**
+
+![[Proto_11_relatorio_compras.png]]
+
+**Relatório de OS concluídas**
+
+![[Proto_12_relatorio_os.png]]
+
+### Telas da aprovação e da recepção
+
+<span style="color:var(--gama-revisao, #ad283c)">Na OS, a ação Gerar/copiar link aparece na versão enviada. A página externa mostra oficina, OS, veículo e tabela de peças e serviços com quantidades, preços e total. Para a revisão da OS #102, destacar total aprovado R$ 381,00, acréscimo R$ 30,00 e novo total R$ 411,00. Após a identificação, exibir as condições e os dois botões de decisão. A confirmação mostra versão, resultado e horário.</span>
+
+### Modo TV
+
+<span style="color:var(--gama-revisao, #ad283c)">A TV da recepção mostra o número da OS, o modelo do veículo e a etapa em linguagem simples. A tela é somente leitura e consulta a API a cada 15 segundos. Ao entregar o veículo, retirar a OS do painel. Nome, CPF, e-mail, telefone, placa, valores e links de decisão ficam restritos ao atendimento. Exemplo de linha em letras grandes: OS #102 · Civic · Serviço em execução. CONCLUIDA aparece como Pronto para retirada. Uma decisão complementar pendente pode ser indicada junto da etapa atual.</span>
+
+### Aprovação digital e TV — propostas visuais
+
+**Orçamento inicial**
+
+![[Anexos/Entrega/cliente-v1.png]]
+
+[[Anexos/Entrega/cliente-v1.svg|Arquivo visual editável]]
+
+**Revisão do orçamento**
+
+![[Anexos/Entrega/cliente-v2.png]]
+
+[[Anexos/Entrega/cliente-v2.svg|Arquivo visual editável]]
+
+**Aprovação registrada**
+
+![[Anexos/Entrega/cliente-aceite.png]]
+
+[[Anexos/Entrega/cliente-aceite.svg|Arquivo visual editável]]
+
+**Recusa registrada**
+
+![[Anexos/Entrega/cliente-recusa.png]]
+
+[[Anexos/Entrega/cliente-recusa.svg|Arquivo visual editável]]
+
+**Link vencido**
+
+![[Anexos/Entrega/cliente-vencido.png]]
+
+[[Anexos/Entrega/cliente-vencido.svg|Arquivo visual editável]]
+
+**Enviar orçamento**
+
+![[Anexos/Entrega/oficina-link.png]]
+
+[[Anexos/Entrega/oficina-link.svg|Arquivo visual editável]]
+
+**Resposta do cliente**
+
+![[Anexos/Entrega/oficina-resposta.png]]
+
+[[Anexos/Entrega/oficina-resposta.svg|Arquivo visual editável]]
+
+**Acompanhamento de veículos**
+
+![[Anexos/Entrega/tv.png]]
+
+[[Anexos/Entrega/tv.svg|Arquivo visual editável]]
+
+**Painel sem conexão**
+
+![[Anexos/Entrega/tv-offline.png]]
+
+[[Anexos/Entrega/tv-offline.svg|Arquivo visual editável]]
