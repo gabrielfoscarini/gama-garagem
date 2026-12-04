@@ -1,5 +1,9 @@
 # Somente as mudanças
 
+### Menus da oficina · 04/12/2026
+
+A navegação lateral deu lugar aos menus superiores **Cadastros**, **Operacional**, **Estoque**, **Relatórios** e **Suporte**. A seção [[08 - Protótipos#Navegação da oficina|Navegação da oficina]] mostra a interface implementada, os atalhos de teclado e as opções disponíveis para cada perfil.
+
 ### Entrega e apresentação
 
 <span style="color:#ad283c">A edição única registra a entrega em 27/11/2026 e a apresentação em 01/12/2026.</span>  

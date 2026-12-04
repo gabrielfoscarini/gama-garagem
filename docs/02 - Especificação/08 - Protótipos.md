@@ -4,6 +4,22 @@
 <span style="color:var(--gama-revisao, #ad283c)">As telas usam dados fictícios. Na OS #102, João Martins autorizou R$ 381,00. Uma alteração de serviço elevou a proposta para R$ 411,00. Na compra #428, acompanhe a quantidade de filtros desde a importação até o recebimento.</span>
 
 
+### Navegação da oficina
+
+A interface em uso desde 04/12/2026 reúne as telas internas em cinco menus no topo. Clique no ícone ou no nome do grupo para abrir a lista e selecione a tela desejada. A faixa verde acima do ícone identifica o grupo da tela atual. Pelo teclado, use **Tab** para percorrer os controles, **Enter** para abrir ou selecionar e **Esc** para fechar a lista.
+
+![[Anexos/Entrega/menu-superior.png|Barra superior da oficina com Cadastros aberto e Serviços selecionado]]
+
+| Menu | Telas | Quem vê as opções |
+|---|---|---|
+| Cadastros | Clientes · Fornecedores · Peças e produtos · Serviços · Veículos | Administrador e atendente veem as cinco telas. O mecânico pode consultar fornecedores, peças e produtos e serviços. |
+| Operacional | Ordens de serviço | Administrador, atendente e mecânico. As ações dentro da OS dependem do perfil. |
+| Estoque | Saldos e movimentos · Compras e recebimentos | Os três perfis consultam saldos e movimentos. Administrador e atendente acessam compras e recebimentos. |
+| Relatórios | Compras recebidas · OS concluídas | Administrador e atendente. |
+| Suporte | Dados da oficina · Usuários e perfis | Administrador. |
+
+Grupos sem opções para o perfil ficam ocultos. A conta de exibição abre diretamente o painel da recepção. O cliente acessa sua proposta pelo link individual. As imagens a seguir documentam os fluxos da edição anterior dos protótipos.
+
 ### Veículo e proprietários
 
 <span style="color:var(--gama-revisao, #ad283c)">**Histórico de proprietários**  </span>
