@@ -1,9 +1,10 @@
+import { VeiculosCliente } from './veiculos-cliente';
 import { Component, OnInit, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Cliente, ListaClientes, OficinaApi, mensagemErro } from '../oficina-api';
 
-@Component({ selector: 'app-clientes', imports: [FormsModule], templateUrl: './clientes.html' })
+@Component({ selector: 'app-clientes', imports: [FormsModule, VeiculosCliente], templateUrl: './clientes.html' })
 export class ClientesTela implements OnInit {
   private readonly api = inject(OficinaApi);
   readonly sessaoExpirada = output<void>();

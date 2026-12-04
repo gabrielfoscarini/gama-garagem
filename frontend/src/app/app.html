@@ -43,7 +43,7 @@
 @case('abrir-os') @case('fechar-os') @case('orcamentos') @case('ordens'){<app-ordens [modo]="j.secao" [documento]="j.documento" [perfil]="usuario.perfil"/>}
 @case('relatorio-os'){<app-relatorio-os/>}
 @case('estoque'){<app-compras [secao]="j.secao" [perfil]="usuario.perfil"/>}
-@case('compras'){<app-compras [documento]="j.documento" [secao]="j.secao" [perfil]="usuario.perfil"/>}
+@case('recebimentos') @case('compras'){<app-compras [documento]="j.documento" [secao]="j.secao" [perfil]="usuario.perfil"/>}
 @case('relatorio-compras'){<app-compras [secao]="j.secao" [perfil]="usuario.perfil"/>}
 @default{<app-cadastros [secao]="j.secao" [perfil]="usuario.perfil"/>}}</div></section>}
 <div class="bandeja">@for(j of janelas;track j.id){@if(j.minimizada){<button (click)="ativar(j)" [attr.aria-label]="'Restaurar '+j.titulo">{{j.titulo}} ↗</button>}}</div>}</main></div>}}

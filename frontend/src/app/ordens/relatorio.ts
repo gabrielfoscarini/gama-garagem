@@ -1,3 +1,4 @@
+import { exportarExcel } from '../exportar-excel';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OficinaApi } from '../oficina-api';
@@ -17,7 +18,7 @@ interface Relatorio { registros: { numero: string; cliente: string | null; model
     </form>
     @if (acao.erro()) { <p class="erro" role="alert">{{ acao.erro() }}</p> }
     @if (resultado(); as r) {
-      <section class="os-cartao"><div class="entre"><h2>Resultados · {{ periodo() }}</h2><strong>Total {{ reais(r.total) }}</strong></div>
+      <section class="os-cartao"><div class="entre"><h2>Resultados · {{ periodo() }}</h2><strong>Total {{ reais(r.total) }}</strong><button (click)="exportar(r)">Exportar para Excel</button></div>
         @if (r.registros.length) {
           <div class="rolagem"><table><thead><tr><th>OS</th><th>Conclusão</th><th>Cliente</th><th>Veículo</th><th>Peças</th><th>Serviços</th><th>Total</th></tr></thead>
             <tbody>@for (linha of r.registros; track linha.numero) {
@@ -36,6 +37,7 @@ export class RelatorioOS {
   inicio = dataLocal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   fim = dataLocal(new Date());
   readonly reais = reais; readonly instante = instante; readonly numeroOS = numeroOS;
+  exportar(r:Relatorio){return this.acao.executar(()=>exportarExcel('OS concluídas',['OS','Conclusão','Cliente','Veículo','Peças','Serviços','Total'],r.registros.map(l=>[l.numero,instante(l.conclusao),l.cliente??'',l.modelo,l.pecas,l.servicos,l.total]),r.total));}
   consultar() {
     if (!this.inicio || !this.fim || this.inicio > this.fim) { this.acao.erro.set('Informe um período válido.'); return; }
     const inicio = this.inicio, fim = this.fim;

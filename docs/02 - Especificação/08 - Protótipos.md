@@ -14,7 +14,7 @@ A interface em uso desde 04/12/2026 reúne as telas internas em cinco menus no t
 |---|---|---|
 | Cadastros | Clientes · Fornecedores · Peças e produtos · Serviços · Veículos | Administrador e atendente veem as cinco telas. O mecânico pode consultar fornecedores, peças e produtos e serviços. |
 | Operacional | Abertura de OS · Consulta de OS · Fechamento de OS · Orçamentos | Administrador e atendente podem abrir uma OS. Os três perfis acessam consulta, fechamento e orçamentos, com ações conforme o perfil. |
-| Estoque | Saldos e movimentos · Compras e recebimentos | Os três perfis consultam saldos e movimentos. Administrador e atendente acessam compras e recebimentos. |
+| Estoque | Saldos e movimentos · Compras · Recebimento de mercadorias | Os três perfis consultam saldos e movimentos. Administrador e atendente acessam compras e recebimentos. |
 | Relatórios | Compras recebidas · OS concluídas | Administrador e atendente. |
 | Suporte | Dados da oficina · Usuários e perfis | Administrador. |
 

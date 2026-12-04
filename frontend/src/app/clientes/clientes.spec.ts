@@ -5,7 +5,7 @@ import { ClientesTela } from './clientes';
 import { OficinaApi } from '../oficina-api';
 
 describe('Clientes', () => {
-  const api = { listar: vi.fn(), cadastrar: vi.fn(), consultar: vi.fn() };
+  const api = { get: vi.fn().mockResolvedValue([]), listar: vi.fn(), cadastrar: vi.fn(), consultar: vi.fn() };
   beforeEach(() => {
     vi.resetAllMocks();
     api.listar.mockResolvedValue({ clientes: [], total: 0, paginas: 0 });

@@ -23,8 +23,8 @@ public class ComprasController {
     @PostMapping("/compras") @ResponseStatus(HttpStatus.CREATED)
     public Object criar(@RequestBody CompraService.Formulario pedido){return Map.of("id",compras.criar(pedido));}
     @PutMapping("/compras/{id}") public void corrigir(@PathVariable int id,@RequestBody CompraService.Formulario pedido){compras.corrigir(id,pedido);}
-    public record Revisao(Integer revisao){}
-    @PostMapping("/compras/{id}/recebimento") public void receber(@PathVariable int id,@RequestBody Revisao pedido){compras.receber(id,pedido.revisao());}
+    public record Revisao(Integer revisao, Map<Integer,java.math.BigDecimal> quantidades){}
+    @PostMapping("/compras/{id}/recebimento") public void receber(@PathVariable int id,@RequestBody Revisao pedido){compras.receber(id,pedido.revisao(),pedido.quantidades());}
     @GetMapping("/estoque") public Object saldos(){return estoque.saldos();}
     @GetMapping("/estoque/{id}") public Object historico(@PathVariable int id){return estoque.historico(id);}
     @PostMapping("/estoque/ajustes") public void ajustar(@RequestBody EstoqueService.Ajuste pedido){estoque.ajustar(pedido);}

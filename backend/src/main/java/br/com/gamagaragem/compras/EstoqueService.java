@@ -77,7 +77,7 @@ public class EstoqueService {
         }
         BigDecimal anterior = saldo(dados.pecaId());
         validarPrevia(anterior,dados.saldoAnterior());
-        gravar(dados.pecaId(),acesso.id(),dados.origem(),dados.direcao(),dados.quantidade(),anterior,dados.confirmarNegativo(),motivo,dados.chaveOperacao(),null,null);
+        gravar(dados.pecaId(),acesso.id(),dados.origem(),dados.direcao(),dados.quantidade(),anterior,dados.confirmarNegativo(),motivo,dados.chaveOperacao(),null,null,null);
     }
 
     @Transactional(propagation=Propagation.MANDATORY)
@@ -91,11 +91,11 @@ public class EstoqueService {
         }
         BigDecimal anterior=saldo(pecaId);
         validarPrevia(anterior,saldoAnterior);
-        gravar(pecaId,usuarioId,"OS","SAIDA",qtd,anterior,confirmarNegativo,null,null,null,osPecaId);
+        gravar(pecaId,usuarioId,"OS","SAIDA",qtd,anterior,confirmarNegativo,null,null,null,osPecaId,null);
     }
 
-    void receberItem(int pecaId, int itemId, BigDecimal qtd, int usuarioId) {
-        gravar(pecaId,usuarioId,"COMPRA","ENTRADA",qtd,saldo(pecaId),false,null,null,itemId,null);
+    void receberItem(int pecaId, int itemId, BigDecimal qtd, int usuarioId, int recebimento) {
+        gravar(pecaId,usuarioId,"COMPRA","ENTRADA",qtd,saldo(pecaId),false,null,null,itemId,null,recebimento);
     }
 
     private void validarPrevia(BigDecimal atual, BigDecimal informado) {
@@ -103,15 +103,15 @@ public class EstoqueService {
     }
 
     private void gravar(int pecaId, int usuarioId, String origem, String direcao, BigDecimal qtd, BigDecimal anterior,
-                        boolean confirmado, String motivo, UUID chave, Integer item, Integer linhaOs) {
+                        boolean confirmado, String motivo, UUID chave, Integer item, Integer linhaOs,Integer recebimento) {
         boolean saida=direcao.equals("SAIDA");
         BigDecimal posterior=saida ? anterior.subtract(qtd) : anterior.add(qtd);
         boolean negativo=saida && posterior.signum()<0;
         if (negativo && !confirmado) throw conflito("É necessária confirmação explícita para registrar saldo negativo.");
         sql.update("""
             INSERT INTO movimento_estoque(peca_id,usuario_id,origem,direcao,quantidade,saldo_anterior,saldo_posterior,
-                confirmador_id,confirmado_negativo_em,motivo,chave_operacao,item_compra_id,os_peca_id)
-            VALUES (?,?,?,?,?,?,?,?,CASE WHEN ? THEN now() END,?,?,?,?)
-            """,pecaId,usuarioId,origem,direcao,qtd,anterior,posterior,negativo ? usuarioId : null,negativo,motivo,chave,item,linhaOs);
+                confirmador_id,confirmado_negativo_em,motivo,chave_operacao,item_compra_id,os_peca_id,recebimento_id)
+            VALUES (?,?,?,?,?,?,?,?,CASE WHEN ? THEN now() END,?,?,?,?,?)
+            """,pecaId,usuarioId,origem,direcao,qtd,anterior,posterior,negativo ? usuarioId : null,negativo,motivo,chave,item,linhaOs,recebimento);
     }
 }

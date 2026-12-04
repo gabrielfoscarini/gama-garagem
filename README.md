@@ -56,7 +56,7 @@ Abra **[GaMa Garagem local](http://127.0.0.1:4200)** e entre com a conta criada.
 |---|---|
 | `backend/src/main/java/br/com/gamagaragem/cliente` | Controller REST, DTOs, serviço transacional, entidade e repositório JPA. |
 | `backend/src/main/java/br/com/gamagaragem/acesso` | Login, sessão, verificação do perfil atual e primeiro administrador. |
-| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. As versões V1 a V5 estão implementadas. A próxima alteração de esquema deve usar V6. |
+| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. As versões V1 a V5 estão implementadas. A V6 habilita recebimentos parciais. A próxima alteração de esquema deve usar V7. |
 | `frontend/src/app/clientes` | Tela de cadastro, busca e ficha individual. As chamadas HTTP ficam em `frontend/src/app/oficina-api.ts`. |
 | `banco` | Preparação, parada e ensaio de restauração do PostgreSQL local. |
 | `docs` | Caderno original do projeto e seus anexos. |
@@ -92,7 +92,7 @@ npm.cmd test
 npm.cmd run build
 ```
 
-Os testes da API criam um esquema com identificador aleatório no banco de testes, aplicam as cinco migrations, sobem o servidor HTTP em porta livre e removem o esquema ao final. As contas e os documentos de teste são fictícios. Os testes do Angular executam localmente com a API simulada. O JAR executável é `backend/target/gama-garagem-0.1.0.jar`. Os arquivos do frontend compilado ficam em `frontend/dist/gama-garagem/browser`.
+Os testes da API criam um esquema com identificador aleatório no banco de testes, aplicam as migrations, sobem o servidor HTTP em porta livre e removem o esquema ao final. As contas e os documentos de teste são fictícios. Os testes do Angular executam localmente com a API simulada. O JAR executável é `backend/target/gama-garagem-0.1.0.jar`. Os arquivos do frontend compilado ficam em `frontend/dist/gama-garagem/browser`.
 
 ## Menus da oficina
 
@@ -102,14 +102,14 @@ Na barra superior, clique no ícone ou no nome do grupo para abrir as opções d
 |---|---|
 | Cadastros | Clientes, fornecedores, peças e produtos, serviços e veículos |
 | Operacional | Abertura de OS, consulta de OS, fechamento de OS e orçamentos |
-| Estoque | Saldos e movimentos, compras e recebimentos |
+| Estoque | Saldos e movimentos, compras e recebimento de mercadorias |
 | Relatórios | Compras recebidas e OS concluídas |
 | Suporte | Dados da oficina e usuários e perfis, para o administrador |
 
 ## Percorrer a oficina
 
 1. Em **Dados da oficina**, informe nome e CNPJ para conferir o destinatário dos XMLs. Crie clientes, veículos, fornecedores, peças e serviços. O histórico do veículo mostra as titularidades e o cliente de cada OS anterior.
-2. Em **Compras**, registre uma compra aberta ou importe um XML de NF-e de até 2 MB. Confira os itens e suas associações. Na ficha da compra, confirmar o recebimento integral gera as entradas. Em **Estoque**, abra o histórico de uma peça. Cada entrada de compra ou saída de OS identifica o documento de origem. O clique abre a ficha conforme o perfil. O administrador também pode registrar um ajuste identificado.
+2. Em **Compras**, registre uma compra aberta ou importe um XML de NF-e de até 2 MB. Confira os itens e suas associações. Na ficha da compra, confirme as quantidades entregues ou todo o restante em **Estoque → Recebimento de mercadorias**. Em **Estoque**, abra o histórico de uma peça. Cada entrada de compra ou saída de OS identifica o documento de origem. O clique abre a ficha conforme o perfil. O administrador também pode registrar um ajuste identificado.
 3. Abra uma **Ordem de serviço** para o veículo. Registre quilometragem, queixa, diagnóstico e evidências. Prepare a proposta, confira as linhas e envie para decisão. Uma alteração de valor pode referenciar a linha vigente que será substituída.
 4. Gere o link da versão ou registre a resposta recebida no atendimento. A aprovação pelo link guarda a identificação declarada. A página externa abre em `/orcamento/{token}`. O endereço local só é acessível no mesmo computador; para uso em outros dispositivos é necessária uma implantação HTTPS acessível a eles, servindo Angular e API na mesma origem.
 5. Em **Execução e entrega**, confirme peça por peça e serviço por serviço. A saída que gera saldo negativo exige confirmação explícita. Conclua o serviço e registre a entrega. A aba **Fotos e checklist** permite salvar JPEG ou PNG de até 5 MB e 20 megapixels, com momento, data e responsável. O banco armazena a imagem regravada sem os metadados originais.

@@ -22,15 +22,16 @@ public class VeiculosController {
     public record Alteracao(@NotBlank String placa, @NotBlank String tipo, @NotBlank String modelo) {}
     public record Titular(@NotNull Integer clienteId) {}
 
-    @GetMapping public List<Map<String,Object>> listar() {
+    @GetMapping public List<Map<String,Object>> listar(@RequestParam(required=false) Integer clienteId) {
         acesso.exigirEquipe();
+        if(clienteId!=null) acesso.exigirAtendimento();
         if (acesso.perfil().equals("MECANICO"))
             return sql.queryForList("select id,modelo,tipo from veiculo order by modelo,id");
         return sql.queryForList("""
             select v.id,v.tipo,v.modelo,v.placa,t.cliente_id as "clienteId",c.nome as "nomeCliente"
               from veiculo v join titularidade_veiculo t on t.veiculo_id=v.id and t.fim is null
-              join cliente c on c.id=t.cliente_id order by v.modelo,v.placa
-            """);
+              join cliente c on c.id=t.cliente_id where (?::int is null or t.cliente_id=?) order by v.modelo,v.placa
+            """,clienteId,clienteId);
     }
 
     @PostMapping @Transactional @ResponseStatus(HttpStatus.CREATED)

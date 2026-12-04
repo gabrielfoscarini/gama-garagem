@@ -79,6 +79,27 @@ class AceitacaoOficinaTest extends ApiTestBase {
         enviar(API+"compras/"+c+"/recebimento",Map.of("revisao",revisao),status);
     }
     @Test
+    void recebimentosParciaisUsamApenasAQuantidadeEntregue() throws Exception {
+        login(ADMIN);
+        int p=peca(), c=compra(p,10);
+        String rota=API+"compras/"+c;
+        var detalhe=ler(rota);
+        int item=detalhe.get("itens").get(0).get("id").asInt();
+        int revisao=detalhe.get("compra").get("revisao").asInt();
+        var parcial=Map.of("revisao",revisao,"quantidades",Map.of(item,4));
+        enviar(rota+"/recebimento",parcial,200);
+        enviar(rota+"/recebimento",parcial,409);
+        detalhe=ler(rota);
+        assertThat(detalhe.get("compra").get("situacao").asString()).isEqualTo("PARCIAL");
+        assertThat(detalhe.get("itens").get(0).get("recebida").asInt()).isEqualTo(4);
+        enviar(rota+"/recebimento",Map.of("revisao",revisao+1,"quantidades",Map.of(item,7)),409);
+        receber(c,200);
+        assertThat(historico(p).size()).isEqualTo(2);
+        assertThat(historico(p).get(0).get("saldoPosterior").asInt()).isEqualTo(10);
+        assertThat(ler(rota).get("compra").get("situacao").asString()).isEqualTo("RECEBIDA");
+    }
+
+    @Test
     void recebimentoUsoERastreio() throws Exception {
         login(ADMIN);
         int p=peca(), c=compra(p,10);

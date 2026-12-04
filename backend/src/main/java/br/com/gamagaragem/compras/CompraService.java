@@ -29,7 +29,7 @@ public class CompraService {
         SELECT c.id,c.fornecedor_id AS "fornecedorId", f.nome AS fornecedor, c.data_compra AS data,c.situacao,c.origem,
             c.numero_nota AS "numeroNota", c.serie, c.chave_acesso_nfe AS chave,c.revisao, r.data_recebimento AS recebimento,
             u.nome AS responsavel, coalesce((SELECT sum(round(quantidade*custo_unitario,2)) FROM item_compra WHERE compra_id=c.id),0) AS total
-        FROM compra c JOIN fornecedor f ON f.id=c.fornecedor_id LEFT JOIN recebimento r ON r.compra_id=c.id
+        FROM compra c JOIN fornecedor f ON f.id=c.fornecedor_id LEFT JOIN LATERAL (SELECT * FROM recebimento WHERE compra_id=c.id ORDER BY id DESC LIMIT 1) r ON true
         LEFT JOIN usuario u ON u.id=r.usuario_id
         """;
 
@@ -44,7 +44,7 @@ public class CompraService {
         if (registro.isEmpty()) throw ausente("Compra não encontrada.");
         var itens=sql.queryForList("""
             SELECT i.id,i.peca_id AS "pecaId",p.codigo,i.descricao_historica AS descricao,i.unidade,
-                i.quantidade, i.custo_unitario AS custo, i.codigo_xml AS "codigoXml", i.descricao_xml AS "descricaoXml",
+                i.quantidade, coalesce((select sum(m.quantidade) from movimento_estoque m where m.item_compra_id=i.id),0) as recebida, i.custo_unitario AS custo, i.codigo_xml AS "codigoXml", i.descricao_xml AS "descricaoXml",
                 coalesce((SELECT sum(CASE m.direcao WHEN 'ENTRADA' THEN m.quantidade ELSE -m.quantidade END)
                   FROM movimento_estoque m WHERE m.peca_id=p.id),0) AS saldo
             FROM item_compra i JOIN peca p ON p.id=i.peca_id WHERE i.compra_id=? ORDER BY i.id
@@ -68,6 +68,7 @@ public class CompraService {
     public void corrigir(int id, Formulario dados) {
         acesso.exigirAtendimento();
         var compra=aberta(id,dados.revisao());
+        if (!"ABERTA".equals(compra.get("situacao"))) throw conflito("Compra com recebimento parcial não permite alteração.");
         validarFormulario(dados);
         if ("XML".equals(compra.get("origem"))) {
             var anteriores=sql.queryForList("SELECT id,quantidade,custo_unitario,unidade FROM item_compra WHERE compra_id=? ORDER BY id",id);
@@ -105,7 +106,7 @@ public class CompraService {
         var dados=sql.queryForList("SELECT * FROM compra WHERE id=? FOR UPDATE",id);
         if (dados.isEmpty()) throw ausente("Compra não encontrada.");
         var compra=dados.getFirst();
-        if (!"ABERTA".equals(compra.get("situacao"))) throw conflito("Esta compra já foi recebida.");
+        if ("RECEBIDA".equals(compra.get("situacao"))) throw conflito("Esta compra já foi recebida.");
         if (!Objects.equals(revisao,compra.get("revisao"))) throw conflito("A compra foi alterada. Abra novamente para conferir os itens.");
         return compra;
     }
@@ -136,20 +137,33 @@ public class CompraService {
     }
 
     @Transactional
-    public void receber(int id,Integer revisao) {
+    public void receber(int id,Integer revisao,Map<Integer,BigDecimal> quantidades) {
         acesso.exigirAtendimento();
         aberta(id,revisao);
         int usuario=acesso.id();
-        var itens=sql.queryForList("SELECT id,peca_id,quantidade FROM item_compra WHERE compra_id=? ORDER BY peca_id,id",id);
+        var itens=sql.queryForList("""
+            SELECT i.id,i.peca_id,i.quantidade-coalesce(sum(m.quantidade),0) AS pendente FROM item_compra i
+            LEFT JOIN movimento_estoque m ON m.item_compra_id=i.id WHERE i.compra_id=? GROUP BY i.id ORDER BY i.peca_id,i.id
+            """,id);
+        if (quantidades!=null && (quantidades.isEmpty() || !itens.stream().map(i->i.get("id")).toList().containsAll(quantidades.keySet())))
+            throw invalido("Selecione itens desta compra para receber.");
         if (itens.isEmpty()) throw conflito("Esta compra não possui itens para receber.");
-        sql.update("INSERT INTO recebimento(compra_id,usuario_id) VALUES(?,?)",id,usuario);
+        int recebimento=sql.queryForObject("INSERT INTO recebimento(compra_id,usuario_id) VALUES(?,?) RETURNING id",Integer.class,id,usuario);
+        boolean integral=true;
         // Uma ordem comum de bloqueio evita impasses entre recebimentos com as mesmas peças.
         for (var item:itens) {
             int pecaId=(int)item.get("peca_id");
+            int itemId=(int)item.get("id");
+            BigDecimal pendente=(BigDecimal)item.get("pendente");
+            BigDecimal qtd=quantidades==null ? pendente : quantidades.getOrDefault(itemId,BigDecimal.ZERO);
+            if(quantidades!=null && quantidades.containsKey(itemId)) quantidade(qtd);
+            if(qtd.compareTo(pendente)>0) throw conflito("A quantidade excede o restante do item.");
+            if(qtd.compareTo(pendente)<0) integral=false;
+            if(qtd.signum()==0) continue;
             estoque.bloquearPeca(pecaId);
-            estoque.receberItem(pecaId,(int)item.get("id"),(BigDecimal)item.get("quantidade"),usuario);
+            estoque.receberItem(pecaId,itemId,qtd,usuario,recebimento);
         }
-        sql.update("UPDATE compra SET situacao='RECEBIDA' WHERE id=?",id);
+        sql.update("UPDATE compra SET situacao=?, revisao=revisao+1 WHERE id=?",integral?"RECEBIDA":"PARCIAL",id);
     }
 
     private static String digitos(String s) { return Objects.toString(s,"").replaceAll("[^0-9]",""); }
@@ -200,9 +214,9 @@ public class CompraService {
         if(inicio==null || fim==null || inicio.isAfter(fim)) throw invalido("Informe um período válido, com as duas datas em ordem.");
         var linhas=sql.queryForList("""
             SELECT c.id AS "compraId", f.nome AS fornecedor, r.data_recebimento AS recebimento, i.descricao_historica AS descricao,
-                i.unidade,i.quantidade,i.custo_unitario AS custo,round(i.quantidade*i.custo_unitario,2) AS subtotal
+                i.unidade,m.quantidade,i.custo_unitario AS custo,round(m.quantidade*i.custo_unitario,2) AS subtotal
             FROM recebimento r JOIN compra c ON c.id=r.compra_id JOIN fornecedor f ON f.id=c.fornecedor_id
-            JOIN item_compra i ON i.compra_id=c.id WHERE (r.data_recebimento AT TIME ZONE 'America/Sao_Paulo')::date BETWEEN ? AND ?
+            JOIN movimento_estoque m ON m.recebimento_id=r.id JOIN item_compra i ON i.id=m.item_compra_id WHERE (r.data_recebimento AT TIME ZONE 'America/Sao_Paulo')::date BETWEEN ? AND ?
             ORDER BY r.data_recebimento,c.id,i.id
             """,inicio,fim);
         return new Relatorio(linhas,linhas.stream().map(i -> (BigDecimal)i.get("subtotal")).reduce(BigDecimal.ZERO,BigDecimal::add));

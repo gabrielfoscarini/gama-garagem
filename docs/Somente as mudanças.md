@@ -1,5 +1,13 @@
 # Somente as mudanças
 
+### Recebimentos, relatórios e veículos do cliente · 04/12/2026
+
+Em **Estoque → Recebimento de mercadorias**, selecione uma compra pendente e informe a quantidade entregue de cada item. Cada confirmação registra a entrada efetiva e sua data. A compra passa a **Parcial** quando ainda falta mercadoria e a **Recebida** quando a entrega está completa. Esta evolução amplia o recebimento integral previsto na primeira edição. O relatório de compras considera cada entrega dentro do período consultado.
+
+Os dois relatórios oferecem **Exportar para Excel** após a consulta. A ficha do cliente lista os veículos atuais e permite cadastrar um veículo já vinculado ao titular. A transferência de um veículo existente continua no cadastro de veículos.
+
+No orçamento, **Adicionar item ao orçamento** acrescenta uma peça ou serviço. Selecionar **Substituir** propõe a troca de uma linha aprovada e ainda não executada. A nova versão precisa de aprovação para efetivar a troca.
+
 ### Menus da oficina · 04/12/2026
 
 A navegação lateral deu lugar aos menus superiores **Cadastros**, **Operacional**, **Estoque**, **Relatórios** e **Suporte**. A seção [[08 - Protótipos#Navegação da oficina|Navegação da oficina]] mostra a interface implementada, os atalhos de teclado e as opções disponíveis para cada perfil.
@@ -54,5 +62,4 @@ A identificação informada no link fica registrada sem comprovação automátic
 
 ### Validação prevista
 
-<span style="color:#ad283c">Os 34 critérios de aceitação incluem a aprovação externa, a privacidade do painel e a perda de conexão.</span>  
-
+<span style="color:#ad283c">Os 34 critérios de aceitação incluem a aprovação externa, a privacidade do painel e a perda de conexão.</span>

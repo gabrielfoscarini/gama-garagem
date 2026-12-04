@@ -47,6 +47,7 @@
         <button class="primario" [disabled]="ocupado()" (click)="editar(c)">Editar cliente</button>
         <button class="secundario" [disabled]="ocupado()" (click)="voltar()">Voltar à lista</button>
       </section>
+      <app-veiculos-cliente [clienteId]="c.id"/>
     }
   }
 }

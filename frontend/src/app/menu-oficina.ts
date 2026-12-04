@@ -32,7 +32,8 @@ export const menuOficina: Grupo[] = [
   ] },
   { id: 'estoque', nome: 'Estoque', opcoes: [
     { secao: 'estoque', nome: 'Saldos e movimentos', perfis: equipe },
-    { secao: 'compras', nome: 'Compras e recebimentos', perfis: atendimento }
+    { secao: 'compras', nome: 'Compras', perfis: atendimento },
+    { secao: 'recebimentos', nome: 'Recebimento de mercadorias', perfis: atendimento }
   ] },
   { id: 'relatorios', nome: 'Relatórios', opcoes: [
     { secao: 'relatorio-compras', nome: 'Compras recebidas', perfis: atendimento },
