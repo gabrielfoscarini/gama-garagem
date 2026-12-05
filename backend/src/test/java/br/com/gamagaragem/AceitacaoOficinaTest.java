@@ -47,6 +47,26 @@ class AceitacaoOficinaTest extends ApiTestBase {
     Map<String,Object> linha(String tipo,int id,int preco) {
         return Map.of("tipo",tipo,"catalogoId",id,"quantidade",1,"precoUnitario",preco);
     }
+    @Test
+    void rascunhoPersisteCadaInclusaoEBloqueiaEdicaoDesatualizada() throws Exception {
+        login(ADMIN);
+        String os=abrirOs();
+        var itens=new ArrayList<Map<String,Object>>();
+        var anteriores=new ArrayList<String>();
+        for(int i=0;i<6;i++){
+            itens.add(i<3?linha("PECA",peca(),7):linha("SERVICO",servico(),5));
+            enviar(os+"/propostas",Map.of("enviar",false,"linhas",itens,"linhasAnteriores",anteriores),201);
+            var proposta=ler(os).get("propostas").get(0);
+            assertThat(proposta.get("situacao").asString()).isEqualTo("RASCUNHO");
+            assertThat(proposta.get("linhas").size()).isEqualTo(i+1);
+            anteriores.clear();
+            for(var l:proposta.get("linhas")) anteriores.add(l.get("tipo").asString()+":"+l.get("id").asInt());
+        }
+        enviar(os+"/propostas",Map.of("enviar",false,"linhas",List.of(),"linhasAnteriores",List.of()),409);
+        assertThat(ler(os).get("propostas").get(0).get("totalProposto").asInt()).isEqualTo(36);
+        enviar(os+"/propostas",Map.of("enviar",false,"linhas",List.of(),"linhasAnteriores",anteriores),201);
+        assertThat(ler(os).get("propostas").size()).isZero();
+    }
     int propor(String os,List<Map<String,Object>> linhas) throws Exception {
         return enviar(os+"/propostas",Map.of("enviar",true,"linhas",linhas),201).get("id").asInt();
     }

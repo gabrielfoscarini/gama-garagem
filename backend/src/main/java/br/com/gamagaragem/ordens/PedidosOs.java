@@ -19,7 +19,7 @@ public final class PedidosOs {
                         @NotNull @Positive @Digits(integer=7, fraction=3) BigDecimal quantidade,
                         @NotNull @PositiveOrZero @Digits(integer=10, fraction=2) BigDecimal precoUnitario,
                         @Positive Integer substituiId) {}
-    public record Proposta(@NotNull Boolean enviar, @NotNull List<@NotNull @Valid Linha> linhas) {}
+    public record Proposta(@NotNull Boolean enviar, List<String> linhasAnteriores, @NotNull List<@NotNull @Valid Linha> linhas) {}
     public record Manual(@NotNull Resposta resposta, @NotBlank String meio, @NotBlank String respondente,
                          @NotNull OffsetDateTime respondidaEm) {}
     public record Externa(@NotNull Resposta resposta, @NotBlank String respondente, @NotBlank String cpf,

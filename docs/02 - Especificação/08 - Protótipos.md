@@ -28,6 +28,12 @@ Após o login, a equipe vê o nome **GaMa Garagem** no centro da área de trabal
 
 Em **Abertura de OS**, registre a entrada do veículo. **Consulta de OS** abre a ficha do atendimento escolhido. Em **Fechamento de OS**, selecione a ordem para conferir a execução e registrar a conclusão ou entrega. Em **Orçamentos**, selecione a OS para consultar versões, preparar a proposta e acompanhar a decisão.
 
+### Abertura de orçamento
+
+Em **Operacional → Orçamentos**, selecione a OS. A primeira seção, **Dados do cliente**, apresenta o titular do atendimento, a placa, o veículo e a queixa, conforme o perfil. Em **Produto**, pesquise pelo nome ou código, selecione a peça e informe quantidade e preço. Em **Serviço**, pesquise pela descrição e informe o valor do serviço.
+
+Cada inclusão ou remoção atualiza o rascunho da OS no banco. Ao trocar de aba ou reabrir a janela, os itens continuam separados por categoria. O botão **Enviar para decisão** encaminha a proposta completa, com produtos e serviços, para aprovação.
+
 ### Veículo e proprietários
 
 <span style="color:var(--gama-revisao, #ad283c)">**Histórico de proprietários**  </span>

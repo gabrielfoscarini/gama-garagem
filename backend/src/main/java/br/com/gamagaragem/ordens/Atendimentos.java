@@ -49,11 +49,20 @@ public class Atendimentos {
     public Object proposta(@PathVariable int id,@Valid @RequestBody PedidosOs.Proposta p){
         acesso.exigirAtendimento(); String estado=dados.bloquear(id);
         if(!Set.of("ABERTA","APROVADA","EM_EXECUCAO").contains(estado)) throw conflito("A OS não admite nova proposta.");
-        if(p.linhas().isEmpty()) throw invalido("Inclua uma peça ou um serviço.");
+        if(p.enviar() && p.linhas().isEmpty()) throw invalido("Inclua uma peça ou um serviço.");
         if(existe("select exists(select from versao_orcamento where os_id=? and situacao='ENVIADA')",id))
             throw conflito("Já existe uma proposta aguardando decisão.");
         BigDecimal anterior=dados.totalAprovado(id);
         var rascunho=sql.queryForList("select id from versao_orcamento where os_id=? and situacao='RASCUNHO'",Integer.class,id);
+        if(p.linhasAnteriores()!=null){
+            var atuais=sql.queryForList("""
+                select l.tipo||':'||l.id from linha_orcamento l join versao_orcamento v on v.id=l.versao_id
+                where v.os_id=? and v.situacao='RASCUNHO'
+                """,String.class,id);
+            if(!new java.util.HashSet<>(atuais).equals(new java.util.HashSet<>(p.linhasAnteriores())))
+                throw conflito("O orçamento mudou. Confira os itens atualizados e repita a alteração.");
+        }
+        if(p.linhas().isEmpty() && rascunho.isEmpty()) throw invalido("Inclua uma peça ou um serviço.");
         int versao;
         if(rascunho.isEmpty()){
             versao=sql.queryForObject("""
@@ -63,6 +72,10 @@ public class Atendimentos {
         } else {
             versao=rascunho.getFirst(); sql.update("delete from os_peca where versao_id=?",versao);
             sql.update("delete from os_servico where versao_id=?",versao);
+        }
+        if(p.linhas().isEmpty()){
+            sql.update("delete from versao_orcamento where id=?",versao);
+            return Map.of("id",versao);
         }
         for(var linha:p.linhas()){
             boolean peca=linha.tipo()==PedidosOs.Tipo.PECA;

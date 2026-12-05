@@ -1,5 +1,9 @@
 # Somente as mudanças
 
+### Orçamento por abas · 05/12/2026
+
+A abertura começa em Dados do cliente. Produto e Serviço têm pesquisa e listas separadas. Cada inclusão atualiza o rascunho automaticamente. [[08 - Protótipos#Abertura de orçamento|Ver o fluxo]].
+
 ### Recebimentos, relatórios e veículos do cliente · 04/12/2026
 
 Em **Estoque → Recebimento de mercadorias**, selecione uma compra pendente e informe a quantidade entregue de cada item. Cada confirmação registra a entrada efetiva e sua data. A compra passa a **Parcial** quando ainda falta mercadoria e a **Recebida** quando a entrega está completa. Esta evolução amplia o recebimento integral previsto na primeira edição. O relatório de compras considera cada entrega dentro do período consultado.
