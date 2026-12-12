@@ -35,19 +35,19 @@ Vitest com jsdom, Spring Boot 4.1.3 com JdbcTemplate e JPA.
 ## Foco da revisão
 
 1. Cliente sem nome: a lista já trata com "Nome não informado"; a linha de
-   contexto nova não pode reintroduzir `null` na tela. Testado na Tarefa 4.
+   contexto nova não pode reintroduzir `null` na tela. Testado na Task 4.
 2. Cliente sem veículo e sem atendimento: a linha de contexto não pode
-   render­izar separadores soltos (" · · "). Testado na Tarefa 4.
+   render­izar separadores soltos (" · · "). Testado na Task 4.
 3. Digitação rápida no filtro instantâneo: respostas fora de ordem podem
-   sobrescrever a lista com um resultado antigo. Testado na Tarefa 4.
+   sobrescrever a lista com um resultado antigo. Testado na Task 4.
 4. Filtro aplicado estando numa página maior que zero: a consulta precisa
-   voltar à página 0, senão a lista vem vazia. Testado na Tarefa 4.
+   voltar à página 0, senão a lista vem vazia. Testado na Task 4.
 5. Perfil sem permissão: os campos novos de `GET /clientes` seguem a regra do
-   recurso; mecânico continua recebendo 403. Testado na Tarefa 3.
+   recurso; mecânico continua recebendo 403. Testado na Task 3.
 
 ---
 
-### Tarefa 1: Camada de variáveis e primitivos
+### Task 1: Camada de variáveis e primitivos
 
 **Arquivos:**
 - Modificar: `frontend/src/styles.css`
@@ -96,7 +96,7 @@ git commit -m "Cria camada de variaveis visuais e converte as folhas de estilo"
 
 ---
 
-### Tarefa 2: Ícones do menu em SVG
+### Task 2: Ícones do menu em SVG
 
 **Arquivos:**
 - Criar: `frontend/src/app/icones.ts`
@@ -140,7 +140,7 @@ git commit -m "Substitui os icones do menu por desenhos vetoriais"
 
 ---
 
-### Tarefa 3: Contexto do cliente na API
+### Task 3: Contexto do cliente na API
 
 **Arquivos:**
 - Modificar: `backend/src/main/java/br/com/gamagaragem/cliente/controller/ClienteController.java`
@@ -187,7 +187,7 @@ git commit -m "Inclui contagens de veiculos e atendimentos na lista de clientes"
 
 ---
 
-### Tarefa 4: Lista de clientes redesenhada
+### Task 4: Lista de clientes redesenhada
 
 **Arquivos:**
 - Modificar: `frontend/src/app/clientes/clientes.html`
@@ -198,7 +198,7 @@ git commit -m "Inclui contagens de veiculos e atendimentos na lista de clientes"
 - Teste: `frontend/src/app/clientes/veiculos-cliente.spec.ts`
 
 **Interfaces:**
-- Consome: os campos da Tarefa 3.
+- Consome: os campos da Task 3.
 - Produz: `ListaClientes.clientes` passa a
   `{ id, nome, telefone, veiculos, ordensAbertas, ultimaVisita }[]`.
   `ClientesTela.contexto(c)` devolve a segunda linha já montada, sem
@@ -246,7 +246,7 @@ git commit -m "Redesenha a lista de clientes com contexto e busca instantanea"
 
 ---
 
-### Tarefa 5: Cadastros, compras e estoque
+### Task 5: Cadastros, compras e estoque
 
 **Arquivos:**
 - Modificar: `frontend/src/app/cadastros/cadastros.html`
@@ -285,7 +285,7 @@ git commit -m "Aplica o padrao visual a cadastros, compras, estoque e relatorios
 
 ---
 
-### Tarefa 6: Ordem de serviço
+### Task 6: Ordem de serviço
 
 **Arquivos:**
 - Modificar: `frontend/src/app/ordens/ordens.html`
@@ -319,7 +319,7 @@ git commit -m "Mantem versao, situacao e total visiveis no orcamento"
 
 ---
 
-### Tarefa 7: Proposta pública e painel da recepção
+### Task 7: Proposta pública e painel da recepção
 
 **Arquivos:**
 - Modificar: `frontend/src/app/ordens/proposta-publica.html`
@@ -349,7 +349,7 @@ git commit -m "Aplica o padrao visual a proposta publica e ao painel"
 
 ---
 
-### Tarefa 8: Fechamento
+### Task 8: Fechamento
 
 - [ ] **Passo 1: Rodar tudo** — `.\mvnw.cmd verify` em `backend`,
   `npm.cmd test` e `npm.cmd run build` em `frontend`. Anotar as contagens
