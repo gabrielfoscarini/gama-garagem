@@ -32,6 +32,17 @@ describe('Acesso à oficina', () => {
     expect(api.listar).not.toHaveBeenCalled();
   });
 
+  it('desenha o ícone de cada grupo em SVG, sem imagem externa', async () => {
+    api.get.mockResolvedValue([]);
+    api.sessao.mockResolvedValue({ nome: 'Admin', perfil: 'ADMINISTRADOR' });
+    const tela = TestBed.createComponent(App);
+    await tela.whenStable();
+    const botoes = [...tela.nativeElement.querySelectorAll('.menu-botao')];
+    expect(botoes.length).toBe(5);
+    for (const botao of botoes) expect(botao.querySelector('svg')).not.toBeNull();
+    expect(tela.nativeElement.querySelector('.menu-oficina img')).toBeNull();
+  });
+
   it('agrupa as telas e fecha o menu por troca, clique fora e Escape', async () => {
     api.get.mockResolvedValue([]);
     api.sessao.mockResolvedValue({ nome: 'Admin', perfil: 'ADMINISTRADOR' });
