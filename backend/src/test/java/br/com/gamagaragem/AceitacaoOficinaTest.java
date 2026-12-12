@@ -454,4 +454,25 @@ class AceitacaoOficinaTest extends ApiTestBase {
         assertThat(criar("veiculos",carro)).isNotEqualTo(id);
     }
 
+
+    @Test void administracaoExigePerfilEPreservaUltimoAdministrador() throws Exception {
+        int id=sql.queryForObject("select id from usuario where email=?",Integer.class,ADMIN);
+        String rota=API+"usuarios";
+        var dados=new HashMap<String,Object>(Map.of("nome","Administrador","email",ADMIN,"perfil","ADMINISTRADOR","ativo",false));
+        for(String perfil:List.of("mecanico","atendente")){
+            login(perfil+"@example.invalid");
+            enviar(rota,dados,403);
+            assertThat(alterar("PUT",rota+"/"+id,dados).statusCode()).isEqualTo(403);
+        }
+        login(ADMIN);
+        assertThat(alterar("PUT",rota+"/"+id,dados).statusCode()).isEqualTo(409);
+        dados.put("ativo",true); dados.put("perfil","ATENDENTE");
+        assertThat(alterar("PUT",rota+"/"+id,dados).statusCode()).isEqualTo(409);
+        var segundo=new HashMap<>(dados);
+        segundo.put("perfil","ADMINISTRADOR"); segundo.put("email","segundo@example.invalid"); segundo.put("senha",SENHA);
+        int outro=criar("usuarios",segundo);
+        segundo.put("ativo",false);
+        assertThat(alterar("PUT",rota+"/"+outro,segundo).statusCode()).isEqualTo(204);
+    }
+
 }

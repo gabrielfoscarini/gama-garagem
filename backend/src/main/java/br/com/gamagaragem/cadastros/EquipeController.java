@@ -44,6 +44,7 @@ public class EquipeController {
     @PutMapping("/{id}") @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
     public void atualizar(@PathVariable int id, @Valid @RequestBody Dados d) {
         // Serializa alterações de perfil para proteger o último administrador inclusive sob concorrência.
+        acesso.exigirAdministrador();
         sql.execute("lock table usuario in share row exclusive mode");
         acesso.exigirAdministrador();
         if ((!d.ativo || !d.perfil.equals("ADMINISTRADOR")) && Boolean.TRUE.equals(sql.queryForObject("""
