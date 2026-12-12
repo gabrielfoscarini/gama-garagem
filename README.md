@@ -115,11 +115,11 @@ Na barra superior, clique no ícone ou no nome do grupo para abrir as opções d
 5. Em **Execução e entrega**, confirme peça por peça e serviço por serviço. A saída que gera saldo negativo exige confirmação explícita. Conclua o serviço e registre a entrega. A aba **Fotos e checklist** permite salvar JPEG ou PNG de até 5 MB e 20 megapixels, com momento, data e responsável. O banco armazena a imagem regravada sem os metadados originais.
 6. **Compras recebidas** usa a data do recebimento. **OS concluídas** usa a data de conclusão. A TV em `/recepcao` exige login com a conta de exibição e atualiza número da OS, modelo e etapa a cada 15 segundos.
 
-As migrations V2 a V5 criam os cadastros, o estoque, as OS e suas evidências. O perfil de exibição materializa o acesso restrito da TV previsto no caderno. Angular Router permite abrir as áreas internas, links e painel por endereço direto. Os dados nos testes são gravados em esquemas separados no banco de testes.
+O esquema atual abrange as migrations V1 a V8. As migrations V2 a V5 criam os cadastros, o estoque, as OS e suas evidências. O perfil de exibição materializa o acesso restrito da TV previsto no caderno. Angular Router permite abrir as áreas internas, links e painel por endereço direto. Os dados nos testes são gravados em esquemas separados no banco de testes.
 
 ## Validação e manutenção
 
-O Maven executou 29 testes de integração contra o PostgreSQL. O Angular executou 16 testes de interface, incluindo a navegação pelos menus superiores, e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
+O Maven executou 29 testes de integração contra o PostgreSQL. O Angular executou 18 casos de interface em 17 blocos de teste (um bloco parametrizado tem duas variantes), incluindo a navegação pelos menus superiores, e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
 
 Para repetir a restauração local, inicie o PostgreSQL e execute o comando a seguir durante uma pausa nas gravações. O script gera uma cópia em formato custom, restaura em um banco temporário, compara tabelas e sequências e remove os recursos do ensaio. Para manter um backup, guarde uma cópia independente fora do repositório.
 

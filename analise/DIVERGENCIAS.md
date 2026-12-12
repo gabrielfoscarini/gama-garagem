@@ -14,4 +14,12 @@ A coleta de campos obrigatórios e a projeção operacional do mecânico podem s
 
 ## Decisões da oficina em 12/12/2026
 
-O CPF do cliente é opcional e pode se repetir por decisão da oficina. Na consulta de peças, o perfil MECANICO recebe id, código, descrição e unidade. Custo e preço ficam disponíveis ao administrador e ao atendente. A decisão de manter essa restrição aguarda Gabriel.
+- Manter a restrição de custo e preço das peças para MECANICO — aguarda decisão do Gabriel. Hoje esse perfil recebe id, código, descrição e unidade.
+- Bloqueio do login após tentativas consecutivas — aguarda decisão do Gabriel.
+- Confirmar CPF opcional e repetível no cadastro de clientes — aguarda decisão do Gabriel. Esse é o comportamento atual.
+
+### Pendências operacionais
+
+- Gabriel deve recapturar o menu superior de Cadastros após a retirada de Veículos.
+- Homologar o painel em uma TV física na oficina.
+- Publicar a aplicação por HTTPS no domínio de operação.
