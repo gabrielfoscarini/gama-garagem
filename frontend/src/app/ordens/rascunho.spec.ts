@@ -22,6 +22,31 @@ it('abre uma OS com o veículo, a queixa e a quilometragem e mostra o resumo', a
   expect(tela.novo).toBe(false);
 });
 
+it('mantém versão, situação e total visíveis ao trocar entre Produto e Serviço', async () => {
+  const linha = {id:12,tipo:'PECA',catalogoId:3,quantidade:1,precoUnitario:4,subtotal:4,substituiId:null,
+    vigente:false,bloqueada:false,executadoEm:null,versaoId:1,descricao:'Filtro de óleo',saldo:0};
+  const os = {id:5,numero:'5',situacao:'ABERTA',modelo:'Gol',placa:'ABC-1234',cliente:'Ana',queixa:'Ruído',
+    quilometragem:100,diagnostico:null,totalAprovado:0,linhas:[linha],eventos:[],
+    propostas:[{id:1,numero:2,tipo:'INICIAL',situacao:'RASCUNHO',totalAnterior:0,totalProposto:4,
+      criacao:'',envio:null,decisao:null,linhas:[linha]}]};
+  const api = {get: vi.fn(async (path: string) => path === '/os/5' ? os : []), post: vi.fn()};
+  TestBed.configureTestingModule({providers:[{provide:OficinaApi,useValue:api}]});
+  const fixture = TestBed.createComponent(OrdensTela);
+  const tela = fixture.componentInstance;
+  tela.perfil = 'ATENDENTE';
+  await tela.carregar(5);
+  tela.aba.set('proposta');
+  await fixture.whenStable();
+
+  const faixa = () => fixture.nativeElement.querySelector('.faixa-orcamento') as HTMLElement | null;
+  expect(faixa(), 'a faixa do orçamento precisa existir').not.toBeNull();
+  for (const texto of ['Versão 2', 'Rascunho', '4,00']) expect(faixa()!.textContent).toContain(texto);
+
+  tela.trocarPainel('SERVICO');
+  await fixture.whenStable();
+  for (const texto of ['Versão 2', 'Rascunho', '4,00']) expect(faixa()!.textContent).toContain(texto);
+});
+
 it('adiciona ao rascunho, substitui linha e envia para decisão',async()=>{
   const linha={id:12,tipo:'PECA',catalogoId:3,quantidade:1,precoUnitario:4,substituiId:null};
   const os={id:5,propostas:[{situacao:'RASCUNHO',linhas:[linha]}]};

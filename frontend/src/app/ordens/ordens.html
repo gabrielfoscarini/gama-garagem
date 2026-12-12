@@ -11,10 +11,13 @@
 @case('resumo'){<section class="cartao"><h2>Entrada do veículo</h2><p>{{o.quilometragem}} km · {{o.queixa}}</p><h2>Diagnóstico</h2>@if(tecnico&&o.situacao==='ABERTA'){<textarea aria-label="Diagnóstico" [(ngModel)]="diagnostico"></textarea><button (click)="gravar('/diagnostico',{diagnostico},true)">Salvar diagnóstico</button>}@else{<p>{{o.diagnostico || 'Aguardando diagnóstico.'}}</p>}</section>}
 @case('proposta'){
 <section class="cartao"><h2>Orçamento da OS #{{o.numero}}</h2>
-<div class="acoes" aria-label="Seções do orçamento">
-<button [class.primario]="painel==='DADOS'" (click)="trocarPainel('DADOS')">Dados do cliente</button>
-<button [class.primario]="painel==='PECA'" (click)="trocarPainel('PECA')">Produto</button>
-<button [class.primario]="painel==='SERVICO'" (click)="trocarPainel('SERVICO')">Serviço</button></div>
+@if(rascunho;as r){<p class="faixa-orcamento"><span>Versão {{r.numero}}</span>
+<span class="estado">{{situacao(r.situacao)}}</span>
+<strong class="mono">{{reais(r.totalProposto)}}</strong></p>}
+<div class="abas" aria-label="Seções do orçamento">
+<button [attr.aria-current]="painel==='DADOS' ? 'page' : null" (click)="trocarPainel('DADOS')">Dados do cliente</button>
+<button [attr.aria-current]="painel==='PECA' ? 'page' : null" (click)="trocarPainel('PECA')">Produto</button>
+<button [attr.aria-current]="painel==='SERVICO' ? 'page' : null" (click)="trocarPainel('SERVICO')">Serviço</button></div>
 @if(painel==='DADOS'){
 <dl>@if(atendimento){<dt>Cliente do atendimento</dt><dd>{{o.cliente || 'Nome não informado'}}</dd><dt>Placa</dt><dd>{{o.placa}}</dd>}
 <dt>Veículo</dt><dd>{{o.modelo}}</dd><dt>Queixa</dt><dd>{{o.queixa}}</dd></dl>
