@@ -11,3 +11,7 @@ As referências seguem as seções do caderno Obsidian. As páginas correspondem
 | Identidade na aprovação por link | UC07 trata do registro pelo atendente. UC12, RN35–RN37 e a seção 9 distinguem a resposta externa do lançamento interno. Nome, CPF e e-mail são declarados por quem acessou a versão. | Os dois canais pertencem ao orçamento versionado. Na futura etapa, preservar origem, versão, resposta, identificação declarada e vínculo com o usuário interno quando aplicável. |
 
 A coleta de campos obrigatórios e a projeção operacional do mecânico podem ser retomadas quando a oficina definir esses detalhes. O documento de origem e seus protótipos permanecem como referência da edição revisada.
+
+## Decisões da oficina em 12/12/2026
+
+O CPF do cliente é opcional e pode se repetir por decisão da oficina. Na consulta de peças, o perfil MECANICO recebe id, código, descrição e unidade. Custo e preço ficam disponíveis ao administrador e ao atendente. A decisão de manter essa restrição aguarda Gabriel.
