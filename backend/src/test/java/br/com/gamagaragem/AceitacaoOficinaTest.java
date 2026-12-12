@@ -475,4 +475,18 @@ class AceitacaoOficinaTest extends ApiTestBase {
         assertThat(alterar("PUT",rota+"/"+outro,segundo).statusCode()).isEqualTo(204);
     }
 
+
+    @Test void limitaValidadeEHorarioDaDecisao() throws Exception {
+        login(ADMIN);
+        String os=abrirOs();
+        String proposta=os+"/propostas/"+propor(os,List.of(linha("SERVICO",servico(),5)));
+        enviar(proposta+"/links",Map.of("validadeHoras",721),422);
+        enviar(proposta+"/links",Map.of("validadeHoras",720),200);
+        var resposta=new HashMap<>(manual("APROVADA"));
+        resposta.put("respondidaEm",java.time.OffsetDateTime.now().plusMinutes(10).toString());
+        enviar(proposta+"/decisao",resposta,422);
+        resposta.put("respondidaEm",java.time.OffsetDateTime.now().plusMinutes(4).toString());
+        enviar(proposta+"/decisao",resposta,200);
+    }
+
 }

@@ -40,7 +40,10 @@ public class Decisoes {
     }
     @PostMapping("/os/{os}/propostas/{versao}/decisao")
     public void manual(@PathVariable int os,@PathVariable int versao,@Valid @RequestBody PedidosOs.Manual p){
-        acesso.exigirAtendimento(); String estado=dados.bloquear(os); enviada(os,versao);
+        acesso.exigirAtendimento();
+        if (p.respondidaEm().isAfter(OffsetDateTime.now().plusMinutes(5)))
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "A data da resposta excede a tolerância de cinco minutos no futuro.");
+        String estado=dados.bloquear(os); enviada(os,versao);
         sql.update("""
             insert into decisao_orcamento(versao_id,usuario_id,resposta,origem,meio,respondente,valor_apresentado,respondida_em)
             select id,?,?,'INTERNA',?,?,total_proposto,? from versao_orcamento where id=?
