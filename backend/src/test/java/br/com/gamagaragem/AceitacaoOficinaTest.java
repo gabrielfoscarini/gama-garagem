@@ -114,6 +114,10 @@ class AceitacaoOficinaTest extends ApiTestBase {
         assertThat(detalhe.get("itens").get(0).get("recebida").asInt()).isEqualTo(4);
         enviar(rota+"/recebimento",Map.of("revisao",revisao+1,"quantidades",Map.of(item,7)),409);
         receber(c,200);
+        sql.update("update recebimento set data_recebimento=timestamptz '2040-01-01 12:00:00-03' where compra_id=?",c);
+        var relatorio=ler(API+"relatorios/compras?inicio=2040-01-01&fim=2040-01-01");
+        assertThat(relatorio.get("itens").size()).isEqualTo(2);
+        assertThat(relatorio.get("total").asInt()).isEqualTo(20);
         assertThat(historico(p).size()).isEqualTo(2);
         assertThat(historico(p).get(0).get("saldoPosterior").asInt()).isEqualTo(10);
         assertThat(ler(rota).get("compra").get("situacao").asString()).isEqualTo("RECEBIDA");
@@ -498,6 +502,39 @@ class AceitacaoOficinaTest extends ApiTestBase {
             var campos=ler(API+"pecas").get(0).propertyNames();
             if(email.startsWith("mecanico")) assertThat(campos).containsExactlyInAnyOrder("id","codigo","descricao","unidade");
             else assertThat(campos).contains("custoCadastro","precoVenda");
+        }
+    }
+
+
+    @Test void exclusaoPreservaOsETitularidade() throws Exception {
+        login(ADMIN);
+        String os=abrirOs();
+        int id=ler(os).get("veiculoId").asInt();
+        String rota=API+"veiculos/"+id;
+        assertThat(alterar("PUT",rota,Map.of("placa","HIS9080","modelo","Novo modelo","tipo","Carro")).statusCode()).isEqualTo(204);
+        assertThat(ler(os).get("modelo").asString()).isEqualTo("Novo modelo");
+        assertThat(alterar("DELETE",rota,null).statusCode()).isEqualTo(204);
+        for(var carro:ler(API+"veiculos")) assertThat(carro.get("id").asInt()).isNotEqualTo(id);
+        enviar(API+"os",Map.of("veiculoId",id,"queixa","Nova","quilometragem",1),404);
+        var historico=ler(rota+"/historico");
+        assertThat(historico.get("titulares").size()).isOne();
+        assertThat(historico.get("ordens").get(0).get("id").asInt()).isEqualTo(ler(os).get("id").asInt());
+    }
+
+    @Test void editarClienteValidaDadosEIdentificador() throws Exception {
+        login(ADMIN);
+        String rota=CLIENTES+"/"+criar("clientes",Map.of("nome","Antes"));
+        assertThat(alterar("PUT",rota,Map.of("nome","Depois")).statusCode()).isEqualTo(200);
+        assertThat(ler(rota).get("nome").asString()).isEqualTo("Depois");
+        assertThat(alterar("PUT",rota,Map.of()).statusCode()).isEqualTo(422);
+        assertThat(alterar("PUT",CLIENTES+"/-1",Map.of("nome","Ausente")).statusCode()).isEqualTo(404);
+    }
+
+    @Test void atualizarOficinaExigeAdministrador() throws Exception {
+        var dados=Map.of("nome","Oficina de teste","cnpj","12345678000190");
+        for(String email:List.of("atendente@example.invalid","mecanico@example.invalid",ADMIN)){
+            login(email);
+            assertThat(alterar("PUT",API+"oficina",dados).statusCode()).isEqualTo(email.equals(ADMIN)?204:403);
         }
     }
 

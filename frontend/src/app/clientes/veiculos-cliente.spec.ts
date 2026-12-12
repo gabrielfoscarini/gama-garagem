@@ -5,7 +5,7 @@ import { OficinaApi } from '../oficina-api';
 
 it('abre o histórico e exibe titulares atual e anterior', async () => {
   const get = vi.fn().mockResolvedValueOnce([{id:7, placa:'ABC1234'}]).mockResolvedValueOnce({
-    titulares:[{id:2,nomeCliente:'Ana',fim:null},{id:1,nomeCliente:'Beto',fim:'2026-01-01'}], ordens:[]
+    titulares:[{id:2,nomeCliente:'Ana',inicio:'2026-01-01',fim:null},{id:1,nomeCliente:'Beto',inicio:'2025-01-01',fim:'2026-01-01'}], ordens:[]
   });
   TestBed.configureTestingModule({providers:[{provide:OficinaApi,useValue:{get}}]});
   const tela = TestBed.createComponent(VeiculosCliente);
