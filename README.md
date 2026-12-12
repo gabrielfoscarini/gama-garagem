@@ -130,3 +130,5 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\banco\verificar-
 O guia de implantação descreve como servir o Angular e a API por HTTPS na mesma origem. [Implantação com domínio próprio](implantacao/README.md)
 
 Para as próximas mudanças, registre no mesmo commit o código, os testes e a documentação afetada. A matriz em `analise/` registra o estado da implementação. Uma decisão da oficina sobre uma divergência pode então orientar a revisão do caderno em `docs/`.
+
+O limite temporário de tentativas de login está pendente de decisão da oficina sobre bloqueio por e-mail e recuperação de acesso.
