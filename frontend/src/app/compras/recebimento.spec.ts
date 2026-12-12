@@ -3,6 +3,22 @@ import { expect, it, vi } from 'vitest';
 import { OficinaApi } from '../oficina-api';
 import { ComprasTela } from './compras';
 
+it('separa comprado, já recebido, chegou agora e pendente na ficha da compra', async () => {
+  const detalhe = {
+    compra: { id: 8, revisao: 2, fornecedor: 'Autopeças', situacao: 'ABERTA', total: 100 },
+    itens: [{ id: 3, pecaId: 1, descricao: 'Filtro de óleo', quantidade: 10, recebida: 4, custo: 5, saldo: 0 }]
+  };
+  const api = { get: vi.fn(async (path: string) => path === '/compras/8' ? detalhe : []), post: vi.fn() };
+  TestBed.configureTestingModule({ providers: [{ provide: OficinaApi, useValue: api }] });
+  const fixture = TestBed.createComponent(ComprasTela);
+  fixture.componentInstance.secao = 'recebimentos';
+  await fixture.componentInstance.abrir(8);
+  await fixture.whenStable();
+  const cabecalhos = [...fixture.nativeElement.querySelectorAll('th')].map((t: HTMLElement) => t.textContent?.trim());
+  for (const titulo of ['Comprado', 'Já recebido', 'Chegou agora', 'Pendente']) expect(cabecalhos).toContain(titulo);
+  expect(fixture.nativeElement.querySelectorAll('td.numero').length).toBeGreaterThan(0);
+});
+
 it.each([true,false])('recebe quantidades informadas ou todo o restante (parcial=%s)', async parcial=>{
   const detalhe={compra:{id:8,revisao:2},itens:[]};
   const api={get:vi.fn(async(path:string)=>path==='/compras/8'?detalhe:[]),post:vi.fn()};

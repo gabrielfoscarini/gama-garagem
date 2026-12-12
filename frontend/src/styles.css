@@ -102,6 +102,11 @@ caption { text-align: left; padding-bottom: .6rem; color: var(--tinta-fraca); fo
 .vazio { border-top: 1px solid var(--linha); padding: 2rem 0; text-align: center; color: var(--tinta-fraca); }
 .paginacao, .acoes { margin-top: 1rem; }
 .rodape-lista { padding: .45rem .1rem 0; border-top: 1px solid var(--linha); font-size: .8rem; color: var(--tinta-fraca); }
+th.numero { text-align: right; }
+.total-relatorio { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; margin: 0 0 .6rem; padding: .5rem .6rem; background: var(--tinta-clara); border-left: 3px solid var(--grafite); font-size: .9rem; color: var(--tinta-fraca); }
+.total-relatorio strong { font-size: 1.15rem; color: var(--tinta); }
+.coluna-entrada { border-left: 2px solid var(--linha-forte); }
+.tabela-recebimento input { min-height: 2.1rem; padding: .3rem .4rem; text-align: right; font-family: var(--mono); }
 .abas { display: flex; flex-wrap: wrap; gap: .2rem; margin: .8rem 0 1rem; border-bottom: 1px solid var(--linha-forte); }
 .abas button, .abas button:not(.primario,.texto,.sair,.secundario,.menu-botao) { color: var(--tinta-fraca); border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: .5rem .7rem; }
 .abas button[aria-current=page] { border-bottom-color: var(--grafite); color: var(--tinta); }

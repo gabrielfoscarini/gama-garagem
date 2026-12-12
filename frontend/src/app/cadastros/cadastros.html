@@ -2,9 +2,10 @@
 @if(acao.erro()){<p role="alert" class="erro">{{acao.erro()}}</p>}
 @if(acao.aviso()){<p role="status" class="sucesso">{{acao.aviso()}}</p>}
 <header class="cabecalho"><h1>{{config.titulo}}</h1>@if(perfil!=='MECANICO' && secao!=='oficina'){<button class="primario" (click)="editar()">{{config.novo}}</button>}</header>
-<section class="cartao">@if(secao!=='oficina'){<label>Pesquisar no cadastro<input type="search" [(ngModel)]="busca"></label>}
-<div class="rolagem"><table><thead><tr>@for(c of camposVisiveis;track c.chave){<th>{{c.titulo}}</th>}@if(perfil!=='MECANICO'){<th>Ações</th>}</tr></thead><tbody>
-@for(r of linhas;track r['id']){<tr>@for(c of camposVisiveis;track c.chave){<td>{{c.tipo==='checkbox'?(r[c.chave]?'Sim':'Não'):r[c.chave]??'—'}}</td>}
+<section class="cartao">@if(secao!=='oficina'){<div class="filtro"><label class="rotulo" for="busca-cadastro">Buscar</label>
+<input type="search" id="busca-cadastro" [placeholder]="'Filtrar ' + config.titulo.toLocaleLowerCase()" [(ngModel)]="busca"></div>}
+<div class="rolagem"><table><thead><tr>@for(c of camposVisiveis;track c.chave){<th [class.numero]="c.tipo==='number'">{{c.titulo}}</th>}@if(perfil!=='MECANICO'){<th>Ações</th>}</tr></thead><tbody>
+@for(r of linhas;track r['id']){<tr>@for(c of camposVisiveis;track c.chave){<td [class.mono]="c.chave==='codigo'" [class.numero]="c.tipo==='number'">{{c.tipo==='checkbox'?(r[c.chave]?'Sim':'Não'):r[c.chave]??'—'}}</td>}
 @if(perfil!=='MECANICO'){<td><button class="texto" (click)="editar(r)">Editar</button></td>}</tr>}
 @empty{<tr><td [attr.colspan]="camposVisiveis.length+1">Nenhum registro encontrado.</td></tr>}</tbody></table></div></section>
 @if(editando()){<form class="cartao" (ngSubmit)="salvar()"><h2>{{id?'Editar cadastro':config.novo}}</h2><div class="campos">
