@@ -432,4 +432,26 @@ class AceitacaoOficinaTest extends ApiTestBase {
         login("painel@example.invalid");
         for(var ativo:ler(API+"recepcao/painel"))assertThat(ativo.get("numero").asString()).isNotEqualTo(numero);
     }
+
+    java.net.http.HttpResponse<String> alterar(String metodo,String caminho,Object corpo) throws Exception {
+        var token=ler(SESSAO+"/csrf").get("token").asString();
+        return navegador.send(rota(caminho).header("X-CSRF-TOKEN",token).header("Content-Type","application/json")
+            .method(metodo,HttpRequest.BodyPublishers.ofString(json.writeValueAsString(corpo))).build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test void placaUnicaSomenteEntreAtivos() throws Exception {
+        login(ADMIN);
+        int c=criar("clientes",Map.of("nome","Cliente placa"));
+        var carro=new HashMap<String,Object>(Map.of("clienteId",c,"placa","ABC-9090","tipo","Carro","modelo","Teste"));
+        int id=criar("veiculos",carro);
+        carro.put("placa","abc9090");
+        assertThat(enviar(API+"veiculos",carro,409).get("mensagem").asString()).isEqualTo("Já existe um veículo ativo com esta placa.");
+        carro.put("placa","XYZ9090");
+        int outro=criar("veiculos",carro);
+        assertThat(alterar("PUT",API+"veiculos/"+outro,Map.of("placa","ABC9090","tipo","Carro","modelo","Teste")).statusCode()).isEqualTo(409);
+        assertThat(alterar("DELETE",API+"veiculos/"+id,null).statusCode()).isEqualTo(204);
+        carro.put("placa","ABC9090");
+        assertThat(criar("veiculos",carro)).isNotEqualTo(id);
+    }
+
 }

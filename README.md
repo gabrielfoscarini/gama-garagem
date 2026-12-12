@@ -56,7 +56,7 @@ Abra **[GaMa Garagem local](http://127.0.0.1:4200)** e entre com a conta criada.
 |---|---|
 | `backend/src/main/java/br/com/gamagaragem/cliente` | Controller REST, DTOs, serviço transacional, entidade e repositório JPA. |
 | `backend/src/main/java/br/com/gamagaragem/acesso` | Login, sessão, verificação do perfil atual e primeiro administrador. |
-| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. A V6 habilita recebimentos parciais e a V7, exclusão lógica de veículos. A próxima alteração de esquema deve usar V8. |
+| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. A V6 habilita recebimentos parciais e a V7, exclusão lógica de veículos. A próxima alteração de esquema deve usar V9. |
 | `frontend/src/app/clientes` | Tela de cadastro, busca e ficha individual. As chamadas HTTP ficam em `frontend/src/app/oficina-api.ts`. |
 | `banco` | Preparação, parada e ensaio de restauração do PostgreSQL local. |
 | `docs` | Caderno original do projeto e seus anexos. |
