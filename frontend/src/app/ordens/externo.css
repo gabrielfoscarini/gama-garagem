@@ -1,15 +1,15 @@
-.faixa { color: #fff; background: #203e32; padding: 1.25rem clamp(1rem, 4vw, 4rem); }
+.faixa { color: #f2f6f0; background: #172d26; padding: 1rem clamp(1rem, 4vw, 4rem); }
 .publica { max-width: 43rem; margin: 0 auto; padding: clamp(1.3rem, 4vw, 3rem) 1rem; }
-.publica h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); }
-.linha-publica { display: flex; gap: .8rem; align-items: center; justify-content: space-between; border-top: 1px solid #dce5df; padding: .7rem .3rem; }
+.publica h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.linha-publica { display: flex; gap: .8rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--linha); padding: .6rem .2rem; }
 .linha-publica strong { overflow-wrap: anywhere; }
-.linha-publica small { display: block; font-size: .94rem; color: #4b6557; margin-top: .25rem; }
-.total { background: #e1eee3; padding: .8rem .65rem; }
-.termos, .botoes { margin-top: 1.5rem; }
-.botoes { display: grid; gap: .55rem; }
+.linha-publica strong:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.linha-publica small { display: block; font-size: .85rem; color: var(--tinta-fraca); margin-top: .2rem; font-family: var(--mono); }
+.total { background: var(--tinta-clara); padding: .7rem .6rem; border-top: 2px solid var(--grafite); }
+.termos, .botoes { margin-top: 1.2rem; }
+.botoes { display: grid; gap: .5rem; }
 .painel { max-width: 100rem; margin: 0 auto; padding: clamp(1rem, 3vw, 3rem); }
-.painel table { border-collapse: separate; border-spacing: 0 .35rem; }
-.painel th, .painel td { font-size: clamp(1rem, 2.7vw, 2.75rem); font-weight: 650; padding: clamp(.65rem, 1.7vw, 1.75rem); background: white; border: 0; }
-.painel th { color: #365942; background: #dfebe0; }
-.painel :is(th,td):first-child { border-radius: .5rem 0 0 .5rem; }
-.painel :is(th,td):last-child { border-radius: 0 .5rem .5rem 0; }
+.painel table { border-collapse: collapse; }
+.painel th, .painel td { font-size: clamp(1rem, 2.7vw, 2.75rem); font-weight: 600; padding: clamp(.6rem, 1.6vw, 1.6rem); background: #fff; border: 0; border-bottom: 1px solid var(--linha); text-transform: none; letter-spacing: normal; }
+.painel th { color: #f2f6f0; background: var(--grafite); }
+.painel td:first-child { font-family: var(--mono); }
