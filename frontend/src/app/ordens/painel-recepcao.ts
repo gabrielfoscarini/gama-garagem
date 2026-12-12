@@ -22,7 +22,8 @@ interface AtendimentoTV { numero: string; modelo: string; etapa: string; }
         @if (linhas().length) {
           <table><thead><tr><th scope="col">OS</th><th scope="col">Veículo</th><th scope="col">Etapa</th></tr></thead>
             <tbody>@for (l of linhas(); track l.numero) {
-              <tr><td>{{ numeroOS(l.numero) }}</td><td>{{ l.modelo }}</td><td>{{ l.etapa }}</td></tr>
+              <tr><td>{{ numeroOS(l.numero) }}</td><td>{{ l.modelo }}</td>
+                <td [attr.data-etapa]="l.etapa">{{ l.etapa }}</td></tr>
             }</tbody>
           </table>
         } @else if (atualizado() && !offline()) { <p class="os-cartao">Nenhum veículo em atendimento.</p> }

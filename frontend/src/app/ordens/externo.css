@@ -13,3 +13,8 @@
 .painel th, .painel td { font-size: clamp(1rem, 2.7vw, 2.75rem); font-weight: 600; padding: clamp(.6rem, 1.6vw, 1.6rem); background: #fff; border: 0; border-bottom: 1px solid var(--linha); text-transform: none; letter-spacing: normal; }
 .painel th { color: #f2f6f0; background: var(--grafite); }
 .painel td:first-child { font-family: var(--mono); }
+/* A etapa se distingue pelo texto; a faixa à esquerda é reforço, nunca a única pista. */
+.painel td[data-etapa] { border-left: 8px solid var(--linha-forte); }
+.painel td[data-etapa='Pronto para retirada'] { border-left-color: var(--verde); }
+.painel td[data-etapa='Serviço em execução'] { border-left-color: var(--ambar); }
+.painel td[data-etapa='Aguardando aprovação'] { border-left-color: var(--grafite); }
