@@ -7,7 +7,7 @@
 | OS | Registro do atendimento com veículo, cliente histórico, estados, execução e entrega. |
 | Orçamento | Proposta versionada de peças, serviços e valores vinculada à OS. |
 | Compra | Registro da aquisição de peças, sem alteração imediata do saldo. |
-| Recebimento | Confirmação integral de compra que gera entradas. |
+| Recebimento | Confirmação das quantidades entregues que gera entradas por item. |
 | Movimento | Entrada ou saída de peça com origem, data e responsável. |
 | Baixa | Saída lançada ao confirmar a utilização da peça em uma OS aprovada; pode gerar saldo negativo confirmado. |
 | Ajuste | Movimento manual justificado que corrige quantidade sem alterar compras ou OS. |

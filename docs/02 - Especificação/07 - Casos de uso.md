@@ -27,7 +27,7 @@
 | Pós-condição | Registro disponível na oficina. |
 | Rastreabilidade | <span style="color:var(--gama-revisao, #ad283c)">RF01–RF02, RF04–RF08 / RN01–RN04, RN18, RN33</span> |
 
-Abrange clientes, veículos, fornecedores, peças, serviços, configuração da oficina e usuários. Somente o administrador mantém configuração e usuários. Impedir a desativação ou redução de perfil do último administrador ativo sem substituição.
+Na aba Veículos do cliente, consulte titulares e OS ou exclua logicamente o veículo. A exclusão conserva os registros anteriores. Abrange clientes, veículos, fornecedores, peças, serviços, configuração da oficina e usuários. Somente o administrador mantém configuração e usuários. Impedir a desativação ou redução de perfil do último administrador ativo sem substituição.
 
 ![[Anexos/Proto_02_cadastro.png]]
 
@@ -57,10 +57,10 @@ Abrange clientes, veículos, fornecedores, peças, serviços, configuração da 
 | Campo | Especificação |
 |---|---|
 | Ator | Administrador ou atendente |
-| Pré-condição | Compra aberta, com recebimento integral conferido |
-| Fluxo principal | Abrir compra; conferir itens; confirmar; gravar recebimento e entradas na mesma transação; marcar recebida. |
+| Pré-condição | Compra aberta ou parcial, com quantidades entregues conferidas |
+| Fluxo principal | Abrir compra; conferir itens; confirmar; gravar recebimento e entradas na mesma transação; marcar PARCIAL ou RECEBIDA conforme o saldo pendente. |
 | Alternativas e exceções | Repetição não cria entrada; divergência impede confirmação até corrigir compra aberta; erro desfaz toda a operação. |
-| Pós-condição | Saldo incrementado uma vez, com origem e responsável. |
+| Pós-condição | Saldo incrementado pelas quantidades de cada entrega, com origem e responsável. |
 | Rastreabilidade | RF10–RF11 / RN07–RN08, RN15, RN21–RN22 |
 
 ![[Anexos/Entrega/03-recebimento.png]]
@@ -162,17 +162,17 @@ Abrange clientes, veículos, fornecedores, peças, serviços, configuração da 
 | Fluxo | Selecionar compras recebidas ou OS concluídas; informar período; consultar; sistema filtra pela data correspondente e exibe registros e totais. |
 | Alternativas | Compras: itens com custos registrados. OS: subtotais de peças e serviços e valor total, incluindo as já entregues. |
 | Exceções | Bloquear período inválido e acesso do mecânico; sem resultados, mostrar lista vazia e total zero. |
-| Pós-condição | Consulta apresentada, sem movimentar estoque ou registrar pagamento. |
+| Pós-condição | Consulta apresentada com opção de exportar o resultado para Excel. |
 | Rastreabilidade | RF20–RF21 / RN17–RN18, RN27–RN29 |
 
 ![[Anexos/Proto_11_relatorio_compras.png]]
 
 ![[Anexos/Proto_12_relatorio_os.png]]
 
-### UC11 — Importar XML de compra (fluxo documentado e prototipado)
+### UC11 — Importar XML de compra
 
 
-O atendente ou administrador envia um arquivo XML da NF-e que já possui; a API verifica estrutura, chave, destinatário e itens, associa os itens às peças (com correção manual quando necessário), mostra prévia para conferência e só então cria uma compra aberta. XML inválido ou chave já importada gera mensagem específica. O recebimento posterior gera a entrada no estoque. Nesta etapa são entregues a documentação e o protótipo desse fluxo. A importação funcional está planejada e usará o arquivo fornecido pelo usuário, sem consulta à SEFAZ ou serviço de terceiros.
+O atendente ou administrador envia um arquivo XML da NF-e que já possui; a API verifica estrutura, chave, destinatário e itens, associa os itens às peças (com correção manual quando necessário), mostra prévia para conferência e só então cria uma compra aberta. XML inválido ou chave já importada gera mensagem específica. O recebimento posterior gera a entrada no estoque. A importação utiliza o arquivo fornecido pelo usuário, sem consulta à SEFAZ ou serviço de terceiros.
 
 | <span style="color:var(--gama-revisao, #ad283c)">Ator</span> | <span style="color:var(--gama-revisao, #ad283c)">Pré-condição</span> | <span style="color:var(--gama-revisao, #ad283c)">Resultado</span> | <span style="color:var(--gama-revisao, #ad283c)">Rastreabilidade</span> |
 |---|---|---|---|

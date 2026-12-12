@@ -9,7 +9,7 @@
 | RN05 | Compra confirmada contém fornecedor e pelo menos um item com quantidade positiva. |
 | RN06 | Registrar compra não altera estoque. |
 | RN07 | Recebimento integral confirmado gera entrada para cada item comprado. |
-| RN08 | Uma compra não pode gerar novo recebimento após confirmação. |
+| RN08 | Uma compra ABERTA ou PARCIAL pode receber até a quantidade pendente por item. A compra RECEBIDA e o reenvio com revisão desatualizada bloqueiam nova entrada. |
 | RN09 | Saldo corresponde à soma das entradas menos a soma das saídas da peça na oficina. |
 | RN10 | Inserir peça no orçamento não dá baixa nem reserva saldo. |
 | RN11 | Execução e utilização dependem de aprovação do orçamento inicial e, para linhas adicionadas depois, de aprovação específica antes de cada uso/execução. |

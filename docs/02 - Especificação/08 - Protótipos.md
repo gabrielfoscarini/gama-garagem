@@ -8,6 +8,7 @@
 
 A interface em uso desde 04/12/2026 reúne as telas internas em cinco menus no topo. Clique no ícone ou no nome do grupo para abrir a lista e selecione a tela desejada. A faixa verde acima do ícone identifica o grupo da tela atual. Pelo teclado, use **Tab** para percorrer os controles, **Enter** para abrir ou selecionar e **Esc** para fechar a lista.
 
+<!-- Recapturar o menu Cadastros após a mudança de Veículos para a ficha do cliente. -->
 ![[Anexos/Entrega/menu-superior.png|Barra superior da oficina com Cadastros aberto e Serviços selecionado]]
 
 | Menu | Telas | Quem vê as opções |

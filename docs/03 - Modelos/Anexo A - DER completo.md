@@ -17,7 +17,8 @@ erDiagram
     }
     Veiculo {
         int id PK
-        text placa UK
+        text placa "Única entre ativos"
+        bool ativo
         text tipo
         text modelo
     }
@@ -167,7 +168,8 @@ erDiagram
         int osId FK
         int usuarioId FK
         text momento
-        text chaveArquivo
+        bytea arquivo
+        text tipo
         text legenda
         timestamp data
     }
@@ -186,6 +188,7 @@ erDiagram
         int usuarioId FK
         int confirmadorId FK
         int itemCompraId FK
+        int recebimentoId FK
         int osPecaId FK
         text chaveOperacao UK
         text origem
@@ -236,7 +239,7 @@ erDiagram
     Usuario ||--o{ LinkOrcamento : emite
     LinkOrcamento |o--o| DecisaoOrcamento : registra
     Compra ||--|{ ItemCompra : contem
-    Compra ||--o| Recebimento : recebida_uma_vez
+    Compra ||--o{ Recebimento : recebe_entregas
     VersaoOrcamento ||--o| DecisaoOrcamento : recebe_decisao
     OSPeca |o--o{ OSPeca : reve_peca
     OSServico |o--o{ OSServico : reve_servico
@@ -244,7 +247,8 @@ erDiagram
     OSPeca |o--o{ EventoOS : detalha_uso
     OSServico |o--o{ EventoOS : detalha_execucao
     Usuario |o--o{ MovimentoEstoque : confirma_negativo
-    ItemCompra |o--o| MovimentoEstoque : gera_entrada
+    Recebimento |o--o{ MovimentoEstoque : gera_entradas
+    ItemCompra |o--o{ MovimentoEstoque : gera_entrada
     OSPeca |o--o| MovimentoEstoque : gera_saida
 ```
 
