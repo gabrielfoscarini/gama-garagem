@@ -20,6 +20,7 @@ export class OficinaApi {
   get<T>(caminho: string) { return firstValueFrom(this.http.get<T>(this.base + caminho)); }
   post<T>(caminho: string, corpo: unknown) { return this.enviar<T>(caminho, corpo); }
   put<T>(caminho: string, corpo: unknown) { return this.enviar<T>(caminho, corpo, 'PUT'); }
+  delete<T>(caminho: string) { return this.enviar<T>(caminho, null, 'DELETE'); }
 
   private async enviar<T>(caminho: string, corpo: unknown, metodo = 'POST'): Promise<T> {
     const { token } = await firstValueFrom(this.http.get<{ token: string }>(this.base + '/sessao/csrf'));

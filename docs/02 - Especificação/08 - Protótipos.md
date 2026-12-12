@@ -12,13 +12,15 @@ A interface em uso desde 04/12/2026 reúne as telas internas em cinco menus no t
 
 | Menu | Telas | Quem vê as opções |
 |---|---|---|
-| Cadastros | Clientes · Fornecedores · Peças e produtos · Serviços · Veículos | Administrador e atendente veem as cinco telas. O mecânico pode consultar fornecedores, peças e produtos e serviços. |
+| Cadastros | Clientes · Fornecedores · Peças e produtos · Serviços | Administrador e atendente veem clientes e os demais cadastros. O mecânico pode consultar fornecedores, peças e produtos e serviços. |
 | Operacional | Abertura de OS · Consulta de OS · Fechamento de OS · Orçamentos | Administrador e atendente podem abrir uma OS. Os três perfis acessam consulta, fechamento e orçamentos, com ações conforme o perfil. |
 | Estoque | Saldos e movimentos · Compras · Recebimento de mercadorias | Os três perfis consultam saldos e movimentos. Administrador e atendente acessam compras e recebimentos. |
 | Relatórios | Compras recebidas · OS concluídas | Administrador e atendente. |
 | Suporte | Dados da oficina · Usuários e perfis | Administrador. |
 
 Grupos sem opções para o perfil ficam ocultos. A conta de exibição abre diretamente o painel da recepção. O cliente acessa sua proposta pelo link individual. As imagens a seguir documentam os fluxos da edição anterior dos protótipos.
+
+Na ficha de **Clientes**, a aba **Veículos** reúne os veículos vinculados. Nela, o atendente pode cadastrar e editar placa, modelo e tipo; buscar outro cliente para transferir a titularidade; e excluir um veículo do cadastro. A exclusão preserva o histórico de titulares e ordens de serviço, mas retira o veículo das listas de seleção.
 
 ### Área de trabalho e janelas
 

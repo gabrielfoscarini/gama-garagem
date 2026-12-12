@@ -32,7 +32,7 @@ public class Atendimentos {
     @PostMapping("/os") @ResponseStatus(HttpStatus.CREATED)
     public Object abrir(@Valid @RequestBody PedidosOs.Abertura p){
         acesso.exigirAtendimento();
-        if(sql.queryForList("select id from veiculo where id=? for update",Integer.class,p.veiculoId()).isEmpty()) throw ausente("Veículo");
+        if(sql.queryForList("select id from veiculo where id=? and ativo for update",Integer.class,p.veiculoId()).isEmpty()) throw ausente("Veículo");
         int id=sql.queryForObject("""
             insert into ordem_servico(veiculo_id,cliente_atendimento_id,situacao,quilometragem,queixa)
             select veiculo_id,cliente_id,'ABERTA',?,? from titularidade_veiculo where veiculo_id=? and fim is null returning id

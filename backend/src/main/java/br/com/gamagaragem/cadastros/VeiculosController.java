@@ -26,11 +26,11 @@ public class VeiculosController {
         acesso.exigirEquipe();
         if(clienteId!=null) acesso.exigirAtendimento();
         if (acesso.perfil().equals("MECANICO"))
-            return sql.queryForList("select id,modelo,tipo from veiculo order by modelo,id");
+            return sql.queryForList("select id,modelo,tipo from veiculo where ativo order by modelo,id");
         return sql.queryForList("""
             select v.id,v.tipo,v.modelo,v.placa,t.cliente_id as "clienteId",c.nome as "nomeCliente"
               from veiculo v join titularidade_veiculo t on t.veiculo_id=v.id and t.fim is null
-              join cliente c on c.id=t.cliente_id where (?::int is null or t.cliente_id=?) order by v.modelo,v.placa
+              join cliente c on c.id=t.cliente_id where v.ativo and (?::int is null or t.cliente_id=?) order by v.modelo,v.placa
             """,clienteId,clienteId);
     }
 
@@ -47,14 +47,14 @@ public class VeiculosController {
     @PutMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void editar(@PathVariable int id, @Valid @RequestBody Alteracao d) {
         acesso.exigirAtendimento();
-        CatalogosController.encontrado(sql.update("update veiculo set placa=?,tipo=?,modelo=? where id=?",
+        CatalogosController.encontrado(sql.update("update veiculo set placa=?,tipo=?,modelo=? where id=? and ativo",
             placa(d.placa),d.tipo.strip(),d.modelo.strip(),id));
     }
 
     @PostMapping("/{id}/titularidades") @Transactional @ResponseStatus(HttpStatus.CREATED)
     public Map<String,Integer> transferir(@PathVariable int id, @Valid @RequestBody Titular d) {
         acesso.exigirAtendimento();
-        var veiculo = sql.queryForList("select id from veiculo where id=? for update", Integer.class,id);
+        var veiculo = sql.queryForList("select id from veiculo where id=? and ativo for update", Integer.class,id);
         CatalogosController.encontrado(veiculo.size());
         verificarCliente(d.clienteId);
         int atual = sql.queryForObject("select cliente_id from titularidade_veiculo where veiculo_id=? and fim is null", Integer.class,id);
@@ -65,6 +65,12 @@ public class VeiculosController {
             insert into titularidade_veiculo(veiculo_id,cliente_id,usuario_id,inicio) values (?,?,?,?) returning id
             """, Integer.class, id,d.clienteId,acesso.id(),instante);
         return Map.of("id",periodo);
+    }
+
+    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(@PathVariable int id) {
+        acesso.exigirAtendimento();
+        CatalogosController.encontrado(sql.update("update veiculo set ativo=false where id=? and ativo", id));
     }
 
     @GetMapping("/{id}/historico")

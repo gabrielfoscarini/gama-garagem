@@ -21,8 +21,7 @@ export const menuOficina: Grupo[] = [
     { secao: 'clientes', nome: 'Clientes', perfis: atendimento },
     { secao: 'fornecedores', nome: 'Fornecedores', perfis: equipe },
     { secao: 'pecas', nome: 'Peças e produtos', perfis: equipe },
-    { secao: 'servicos', nome: 'Serviços', perfis: equipe },
-    { secao: 'veiculos', nome: 'Veículos', perfis: atendimento }
+    { secao: 'servicos', nome: 'Serviços', perfis: equipe }
   ] },
   { id: 'operacional', nome: 'Operacional', opcoes: [
     { secao: 'abrir-os', nome: 'Abertura de OS', perfis: atendimento },

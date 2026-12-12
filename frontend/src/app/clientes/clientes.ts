@@ -11,6 +11,7 @@ export class ClientesTela implements OnInit {
   readonly tela = signal<'lista' | 'novo' | 'detalhe'>('lista');
   readonly lista = signal<ListaClientes | null>(null);
   readonly detalhe = signal<Cliente | null>(null);
+  readonly abaDetalhe = signal<'dados' | 'veiculos'>('dados');
   readonly pagina = signal(0);
   readonly ocupado = signal(false);
   readonly erro = signal('');
@@ -57,7 +58,7 @@ export class ClientesTela implements OnInit {
   }
 
   consultar(id: number) {
-    return this.executar(async () => { this.detalhe.set(await this.api.consultar(id)); this.tela.set('detalhe'); });
+    return this.executar(async () => { this.detalhe.set(await this.api.consultar(id)); this.abaDetalhe.set('dados'); this.tela.set('detalhe'); });
   }
 
   salvar() {
@@ -71,6 +72,7 @@ export class ClientesTela implements OnInit {
       this.filtroAplicado = '';
       this.pagina.set(0);
       this.tela.set('detalhe');
+      this.abaDetalhe.set('dados');
       this.aviso.set(this.editandoId ? 'Cliente atualizado.' : 'Cliente cadastrado.');
     });
   }
