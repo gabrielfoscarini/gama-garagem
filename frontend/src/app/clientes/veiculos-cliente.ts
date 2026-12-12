@@ -1,19 +1,26 @@
+import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OficinaApi } from '../oficina-api';
 import { Operacao } from '../ordens/modelos';
 
 interface Veiculo { id: number; placa: string; modelo: string; tipo: string; }
+interface Historico { titulares: Record<string,string|null>[]; ordens: Record<string,string|null>[]; }
 interface ClienteBusca { id: number; nome: string | null; }
-@Component({selector:'app-veiculos-cliente', imports:[FormsModule],template:`
+@Component({selector:'app-veiculos-cliente', imports:[FormsModule, DatePipe],template:`
   <section class="cartao ficha"><h2>Veículos do cliente</h2>
     @if(acao.erro()){<p role="alert" class="erro">{{acao.erro()}}</p>}
     @if(acao.aviso()){<p role="status" class="sucesso">{{acao.aviso()}}</p>}
     @for(v of veiculos();track v.id){<div class="cartao ficha"><strong>{{v.placa}} · {{v.modelo}}</strong><span>{{v.tipo}}</span>
-      <div class="acoes"><button type="button" (click)="editar(v)">Editar</button>
+      <div class="acoes"><button type="button" (click)="abrirHistorico(v)" [disabled]="acao.ocupado()">Histórico</button>
+      <button type="button" (click)="editar(v)">Editar</button>
       <button type="button" (click)="iniciarTransferencia(v)">Transferir</button>
       <button type="button" (click)="exclusao=v">Excluir</button></div></div>}
     @empty{@if(!acao.ocupado() && !acao.erro()){<p>Nenhum veículo vinculado.</p>}}
+    @if(historico(); as h){<h3>Histórico · {{h.placa}}</h3><section class="cartao"><h2>Titularidades do veículo</h2><table><tr><th>Titular</th><th>Desde</th><th>Até</th><th>Registrado por</th></tr>
+@for(r of h.titulares;track r['id']){<tr><td>{{r['nomeCliente'] || 'Cliente #'+r['clienteId']}}</td><td>{{''+r['inicio']|date:'dd/MM/yyyy HH:mm'}}</td><td>{{r['fim']?(''+r['fim']|date:'dd/MM/yyyy HH:mm'):'Em aberto'}}</td><td>{{r['responsavel']}}</td></tr>}</table></section>
+<section class="cartao"><h2>Atendimentos deste veículo</h2>@for(r of h.ordens;track r['id']){<p>OS #{{r['numero']}} · {{r['nomeCliente']}} · {{r['situacao']}}</p>}@empty{<p>Nenhum atendimento registrado.</p>}</section>
+<button (click)="historico.set(null)">Fechar histórico</button>}
     @if(exclusao; as v){<div class="cartao ficha"><p>Excluir {{v.placa}} do cadastro? O histórico de atendimentos será preservado.</p>
       <div class="acoes"><button type="button" class="primario" (click)="excluir(v)">Confirmar exclusão</button><button type="button" (click)="exclusao=null">Cancelar</button></div></div>}
     @if(transferencia; as v){<form class="cartao ficha" (ngSubmit)="transferir(v)">
@@ -38,8 +45,16 @@ export class VeiculosCliente implements OnInit {
   buscaCliente=''; novoTitular:number|null=null;
   dados={placa:'',modelo:'',tipo:''};
   veiculos=signal<Veiculo[]>([]); clientes=signal<ClienteBusca[]>([]);
+  historico = signal<(Historico & {placa:string}) | null>(null);
+  abrirHistorico(v:Veiculo) {
+    return this.acao.executar(async () => {
+      this.historico.set(null);
+      const dados = await this.api.get<Historico>('/veiculos/'+v.id+'/historico');
+      this.historico.set({...dados, placa:v.placa});
+    });
+  }
   ngOnInit(){return this.acao.executar(()=>this.carregar());}
-  private async carregar(){this.veiculos.set(await this.api.get('/veiculos?clienteId='+this.clienteId));}
+  private async carregar(){this.historico.set(null);this.veiculos.set(await this.api.get('/veiculos?clienteId='+this.clienteId));}
   novo(){this.editandoId=null;this.dados={placa:'',modelo:'',tipo:''};this.formulario=true;}
   editar(v:Veiculo){this.editandoId=v.id;this.dados={placa:v.placa,modelo:v.modelo,tipo:v.tipo};this.formulario=true;}
   salvar(){return this.acao.executar(async()=>{

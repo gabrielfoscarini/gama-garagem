@@ -1,5 +1,17 @@
 # Somente as mudanças
 
+### Revisão de 12/12/2026
+
+- Histórico do veículo — na ficha do cliente, o botão Histórico mostra titulares, períodos, responsável e OS.
+- Placas — a V8 permite reutilizar a placa após exclusão e recusa duplicidade entre veículos ativos.
+- Usuários — a API verifica o perfil antes do bloqueio que protege o último administrador.
+- Orçamentos — o link vale até 720 horas e a decisão manual admite tolerância de cinco minutos no futuro.
+- Catálogo — o mecânico consulta identificação, descrição e unidade das peças. A decisão sobre valores está em revisão pela oficina.
+- Login — o bloqueio temporário por e-mail segue pendente de decisão.
+- Testes — novos cenários cobrem cadastros, recebimentos, rascunhos, histórico e decisões públicas.
+- Modelos — o DER representa entregas parciais, veículo ativo e conteúdo das fotos.
+- Verificação — as contagens e a matriz de testes acompanham a execução de 12/12/2026.
+
 ### Veículos na ficha do cliente · 11/12/2026
 
 Em **Cadastros → Clientes**, abra a ficha e selecione a aba **Veículos**. Nela é possível cadastrar, editar, transferir para outro cliente e excluir um veículo do cadastro. A transferência mantém o histórico de titularidade. A exclusão retira o veículo das listas de seleção e preserva o histórico de atendimentos e ordens de serviço. [[08 - Protótipos#Navegação da oficina|Ver navegação]].

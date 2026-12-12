@@ -38,6 +38,7 @@ public class VeiculosController {
     public Map<String,Integer> criar(@Valid @RequestBody Novo d) {
         acesso.exigirAtendimento();
         verificarCliente(d.clienteId);
+        verificarPlaca(d.placa, 0);
         int id = sql.queryForObject("insert into veiculo(placa,tipo,modelo) values (?,?,?) returning id",
             Integer.class, placa(d.placa), d.tipo.strip(), d.modelo.strip());
         sql.update("insert into titularidade_veiculo(veiculo_id,cliente_id,usuario_id) values (?,?,?)",id,d.clienteId,acesso.id());
@@ -47,6 +48,7 @@ public class VeiculosController {
     @PutMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void editar(@PathVariable int id, @Valid @RequestBody Alteracao d) {
         acesso.exigirAtendimento();
+        verificarPlaca(d.placa, id);
         CatalogosController.encontrado(sql.update("update veiculo set placa=?,tipo=?,modelo=? where id=? and ativo",
             placa(d.placa),d.tipo.strip(),d.modelo.strip(),id));
     }
@@ -93,6 +95,12 @@ public class VeiculosController {
         if (!Boolean.TRUE.equals(sql.queryForObject("select exists(select from cliente where id=?)",Boolean.class,id)))
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado.");
     }
+    private void verificarPlaca(String texto, int ignorar) {
+        if (Boolean.TRUE.equals(sql.queryForObject("select exists(select from veiculo where ativo and placa=? and id<>?)",
+                Boolean.class, placa(texto), ignorar)))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um veículo ativo com esta placa.");
+    }
+
     private String placa(String texto) {
         String normalizada = texto.toUpperCase(Locale.ROOT).replaceAll("[\\s-]", "");
         if (normalizada.isBlank()) throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "Informe a placa.");

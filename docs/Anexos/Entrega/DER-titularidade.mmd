@@ -2,7 +2,8 @@ erDiagram
     direction TB
     Veiculo {
         int id PK
-        text placa UK
+        text placa "Única entre ativos"
+        bool ativo
     }
     TitularidadeVeiculo {
         int id PK

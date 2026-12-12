@@ -18,7 +18,8 @@ erDiagram
     direction TB
     Veiculo {
         int id PK
-        text placa UK
+        text placa "Única entre ativos"
+        bool ativo
     }
     TitularidadeVeiculo {
         int id PK
@@ -166,6 +167,7 @@ erDiagram
         int usuarioId FK
         int confirmadorId FK
         int itemCompraId FK
+        int recebimentoId FK
         int osPecaId FK
         text chaveOperacao UK
     }
@@ -180,9 +182,10 @@ erDiagram
     Peca ||--o{ OSPeca : identifica
     Peca ||--o{ MovimentoEstoque : movimenta
     Compra ||--|{ ItemCompra : contem
-    Compra ||--o| Recebimento : recebida_uma_vez
+    Compra ||--o{ Recebimento : recebe_entregas
     OSPeca |o--o{ OSPeca : reve_peca
-    ItemCompra |o--o| MovimentoEstoque : gera_entrada
+    Recebimento |o--o{ MovimentoEstoque : gera_entradas
+    ItemCompra |o--o{ MovimentoEstoque : gera_entrada
     OSPeca |o--o| MovimentoEstoque : gera_saida
 ```
 
@@ -193,8 +196,8 @@ erDiagram
 | <span style="color:var(--gama-revisao, #ad283c)">Proprietário do veículo</span> | <span style="color:var(--gama-revisao, #ad283c)">Cada intervalo usa início inclusivo e fim exclusivo. Uma restrição de exclusão por veículo evita sobreposição e um índice único parcial limita a um período aberto. Na troca, fechar o anterior e abrir o seguinte na mesma transação.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Propostas</span> | <span style="color:var(--gama-revisao, #ad283c)">Número único por OS. No máximo uma versão enviada sem resposta. A versão inicial e cada revisão enviada preservam preços e quantidades. Cada versão recebe no máximo uma decisão, com valor apresentado, resposta, autor, canal e horários.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Substituição de linha</span> | <span style="color:var(--gama-revisao, #ad283c)">A referência substituiId é opcional e do mesmo tipo de linha. A linha referenciada deve pertencer à mesma OS, estar vigente e ainda não ter sido executada. Recusas de revisão sucessivas podem apontar para a mesma linha; somente uma substituição aprovada pode vigorar.</span> |
-| <span style="color:var(--gama-revisao, #ad283c)">Eventos e evidências</span> | <span style="color:var(--gama-revisao, #ad283c)">Cada evento identifica a OS, a data e o tipo. No registro manual, usuarioId identifica o usuário interno. Na resposta pelo link, esse campo pode ficar vazio. A versão do orçamento vincula o evento à decisão, que registra a origem LINK, o link utilizado e a identificação informada pelo cliente. Transições guardam estado anterior e novo. Decisões e usos também apontam para a versão ou linha da mesma OS. Foto e resposta de checklist exigem momento, data e autor.</span> |
-| <span style="color:var(--gama-revisao, #ad283c)">Compra e recebimento</span> | <span style="color:var(--gama-revisao, #ad283c)">Chave de NF-e única quando presente. Compra manual dispensa chave. Recebimento.compraId é único. Cada ItemCompra pode gerar no máximo uma entrada de recebimento e cada OSPeca no máximo uma saída de uso.</span> |
+| <span style="color:var(--gama-revisao, #ad283c)">Eventos e evidências</span> | <span style="color:var(--gama-revisao, #ad283c)">Cada evento identifica a OS, a data e o tipo. No registro manual, usuarioId identifica o usuário interno. Na resposta pelo link, esse campo pode ficar vazio. A versão do orçamento vincula o evento à decisão, que registra a origem LINK, o link utilizado e a identificação informada pelo cliente. Transições guardam estado anterior e novo. Decisões e usos também apontam para a versão ou linha da mesma OS. EvidenciaOS armazena arquivo (bytea) e tipo. Foto e resposta de checklist exigem momento, data e autor.</span> |
+| <span style="color:var(--gama-revisao, #ad283c)">Compra e recebimento</span> | <span style="color:var(--gama-revisao, #ad283c)">Chave de NF-e única quando presente. Compra manual dispensa chave. Compra.situacao admite ABERTA, PARCIAL e RECEBIDA. Uma compra admite vários recebimentos. Cada ItemCompra pode gerar uma entrada por recebimento e cada OSPeca no máximo uma saída de uso.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Movimentação</span> | <span style="color:var(--gama-revisao, #ad283c)">A origem define a referência obrigatória. COMPRA usa itemCompraId; OS usa osPecaId. AJUSTE e SALDO_INICIAL exigem motivo. Confirmar uma saída negativa grava confirmador, instante e saldos anterior/posterior.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Unicidade e concorrência</span> | <span style="color:var(--gama-revisao, #ad283c)">Placa normalizada, número da OS, código de peça, e-mail e chave de operação são únicos. Bloquear a peça e revalidar o saldo dentro da transação. Prévia vencida exige nova confirmação.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Tipos e relatórios</span> | <span style="color:var(--gama-revisao, #ad283c)">PostgreSQL usa NUMERIC(12,2) para valores finais em reais, precisão adicional para o custo unitário do XML e NUMERIC(10,3) para quantidades de estoque. Tratar precisão incompatível antes de receber. Datas de eventos têm fuso horário. Relatórios usam valores históricos e não criam movimentos.</span> |

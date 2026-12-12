@@ -21,7 +21,7 @@ flowchart TD
 | Aplicação web responsiva | Acesso pelo navegador em computador ou celular. |
 | <span style="color:var(--gama-revisao, #ad283c)">Angular com TypeScript</span> | <span style="color:var(--gama-revisao, #ad283c)">Componentes e formulários estudados em aula permitem reutilizar os campos de peças, serviços e aprovações.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Java com Spring Boot</span> | <span style="color:var(--gama-revisao, #ad283c)">Controllers recebem as requisições. Serviços aplicam regras de aprovação e recebimento. Repositórios fazem a persistência.</span> |
-| <span style="color:var(--gama-revisao, #ad283c)">PostgreSQL</span> | <span style="color:var(--gama-revisao, #ad283c)">As tabelas relacionam veículos, clientes e OS. Transações e chaves únicas permitem receber uma compra com todas as suas entradas uma única vez.</span> |
+| <span style="color:var(--gama-revisao, #ad283c)">PostgreSQL</span> | <span style="color:var(--gama-revisao, #ad283c)">As tabelas relacionam veículos, clientes e OS. Transações e chaves únicas permitem registrar cada entrega com suas entradas uma única vez.</span> |
 
 
 [[Anexos/Arquitetura_proposta.png|Ampliar o desenho da arquitetura]]
@@ -34,7 +34,7 @@ flowchart TD
 |---|---|---|
 | <span style="color:var(--gama-revisao, #ad283c)">Ler o XML local</span> | <span style="color:var(--gama-revisao, #ad283c)">POST /compras/importacoes-xml</span> | <span style="color:var(--gama-revisao, #ad283c)">200 com identificador de prévia, cabeçalho e itens. O cliente envia os bytes do arquivo.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Confirmar associações</span> | <span style="color:var(--gama-revisao, #ad283c)">POST /compras/importacoes-xml/confirmar</span> | <span style="color:var(--gama-revisao, #ad283c)">201 com a compra aguardando recebimento. Conferir destinatário, chave, vínculos e unidades novamente.</span> |
-| <span style="color:var(--gama-revisao, #ad283c)">Receber a compra</span> | <span style="color:var(--gama-revisao, #ad283c)">POST /compras/{id}/recebimento</span> | <span style="color:var(--gama-revisao, #ad283c)">200 com situação recebida. Um segundo recebimento retorna 409.</span> |
+| <span style="color:var(--gama-revisao, #ad283c)">Receber a compra</span> | <span style="color:var(--gama-revisao, #ad283c)">POST /compras/{id}/recebimento</span> | <span style="color:var(--gama-revisao, #ad283c)">200 sem corpo. Consulte a compra para ver PARCIAL ou RECEBIDA. Repetir a revisão já confirmada retorna 409.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Registrar titularidade</span> | <span style="color:var(--gama-revisao, #ad283c)">POST /veiculos/{id}/titularidades</span> | <span style="color:var(--gama-revisao, #ad283c)">201 com o novo período e o encerramento do anterior.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Enviar proposta ou registrar resposta</span> | <span style="color:var(--gama-revisao, #ad283c)">POST /os/{id}/propostas e POST /os/{id}/propostas/{versao}/decisao</span> | <span style="color:var(--gama-revisao, #ad283c)">201 com a versão ou decisão. A resposta do cliente fica ligada ao valor apresentado.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">Registrar evidências</span> | <span style="color:var(--gama-revisao, #ad283c)">POST /os/{id}/fotos e POST /os/{id}/checklists</span> | <span style="color:var(--gama-revisao, #ad283c)">201 com OS, etapa, autor e horário. O servidor controla também a consulta dos anexos.</span> |
@@ -54,9 +54,9 @@ flowchart TD
 | <span style="color:var(--gama-revisao, #ad283c)">Credenciais e trilhas</span> | <span style="color:var(--gama-revisao, #ad283c)">Autenticar usuários e identificar ações</span> | <span style="color:var(--gama-revisao, #ad283c)">Hash de senha, permissões no servidor e logs sem senha, CPF completo ou conteúdo bruto do XML.</span> |
 | <span style="color:var(--gama-revisao, #ad283c)">XML e cópias de segurança</span> | <span style="color:var(--gama-revisao, #ad283c)">Conferir a compra e recuperar dados</span> | <span style="color:var(--gama-revisao, #ad283c)">Guardar os dados necessários da compra. Restringir acesso às cópias; definir com a oficina prazos de retenção e descarte antes de operar com dados reais.</span> |
 
-### Importação prevista de XML
+### Importação de XML
 
-O projeto prevê prévia, associação de peças, confirmação da compra e recebimento integral. A seção 8 apresenta as telas e CT28 especifica o resultado esperado.
+A aplicação oferece prévia, associação de peças, confirmação da compra e recebimentos parciais ou integrais. A seção 8 apresenta as telas e CT28 especifica o resultado esperado.
 
 ### Rotas para aprovação e painel
 

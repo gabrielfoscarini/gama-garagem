@@ -36,6 +36,7 @@ erDiagram
         int usuarioId FK
         int confirmadorId FK
         int itemCompraId FK
+        int recebimentoId FK
         int osPecaId FK
         text chaveOperacao UK
     }
@@ -50,7 +51,8 @@ erDiagram
     Peca ||--o{ OSPeca : identifica
     Peca ||--o{ MovimentoEstoque : movimenta
     Compra ||--|{ ItemCompra : contem
-    Compra ||--o| Recebimento : recebida_uma_vez
+    Compra ||--o{ Recebimento : recebe_entregas
     OSPeca |o--o{ OSPeca : reve_peca
-    ItemCompra |o--o| MovimentoEstoque : gera_entrada
+    Recebimento |o--o{ MovimentoEstoque : gera_entradas
+    ItemCompra |o--o{ MovimentoEstoque : gera_entrada
     OSPeca |o--o| MovimentoEstoque : gera_saida

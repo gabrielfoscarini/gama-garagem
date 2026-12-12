@@ -11,7 +11,7 @@
 | Acesso e configuração | Usuário e senha, perfis administrador/atendente/mecânico e identificação da única oficina. |
 | Cadastros | Clientes, veículos, fornecedores, peças/produtos, serviços e usuários. Peças terão código, descrição, unidade, custo e preço de venda; serviços terão descrição e valor padrão. Ambos podem ser selecionados ao montar ou complementar uma OS. Apenas peças/produtos possuem saldo e movimentação de estoque. |
 | Compras | Lista das compras e situações; cadastro de fornecedor, itens, quantidades e custos; consulta e edição antes do recebimento; importação manual de XML de NF-e de compra com prévia e conferência. |
-| Recebimento | Conferência e confirmação integral nos detalhes da própria compra, gerando uma entrada por item. A compra passa de aguardando recebimento para recebida. |
+| Recebimento | Cada entrega gera entradas pelas quantidades conferidas. A compra passa de ABERTA para PARCIAL ou RECEBIDA. |
 | Estoque | Saldo e histórico por peça, com origem, data e responsável; saldo negativo é permitido e exibido como pendência de reposição. |
 | Ajuste manual | Administrador acrescenta ou retira quantidade mediante motivo obrigatório. Tela mostra saldo atual e saldo previsto. Também permite registrar peças já existentes como saldo inicial. |
 | OS e orçamento | A OS é o registro persistente do atendimento; o orçamento é a proposta de peças, serviços e valores vinculada à OS. Guarda cliente do atendimento, veículo, km, queixa, diagnóstico, revisões da proposta e decisões. Adicionais ou alteração de valor exigem nova aprovação antes da execução afetada. |
@@ -22,7 +22,7 @@
 ### Limites e regras do funcionamento
 
 1. Uma oficina e um único estoque; acesso web pelo navegador. Cliente e fornecedor não terão login.
-2. Compra e recebimento são duas etapas da mesma compra. Registrar a compra não altera saldo. Receber confirma todos os itens juntos uma única vez, sem redigitação.
+2. Compra e recebimento são duas etapas da mesma compra. Registrar a compra não altera saldo. Cada confirmação registra as quantidades entregues ou todo o restante.
 3. Compra recebida não pode ser editada ou excluída. Conferir quantidades e valores antes de confirmar.
 4. O orçamento não reserva nem baixa peças. A utilização exige aprovação e confirma a quantidade integral da linha uma única vez.
 5. <span style="color:var(--gama-revisao, #ad283c)">A proposta pode ser editada enquanto estiver em rascunho. A versão enviada ao cliente preserva os valores apresentados.</span> Após aprovação, linhas já aprovadas ou utilizadas não podem ter descrição, quantidade nem preço substituídos; peças e serviços descobertos depois são adicionados à mesma OS como pendentes de autorização, com valor próprio. Somente linhas aprovadas podem ser executadas; linhas recusadas permanecem registradas e não entram no valor da OS concluída. Conclusão exige todas as linhas aprovadas vigentes executadas/utilizadas e nenhuma autorização complementar pendente.
@@ -50,11 +50,11 @@ Neste caderno, **“OS aberta”** significa que ainda pode avançar em aprovaç
 - Contas a pagar/receber, caixa, cobrança, parcelas, registro de pagamentos e integração bancária.
 - Apuração de lucro, valorização contábil do estoque, gráficos e relatórios avançados.
 - Venda avulsa de peças fora de OS.
-- Recebimento parcial, cancelamento/estorno de recebimento e correção de quantidades ou valores de compras já recebidas.
+- Cancelamento/estorno de recebimento e correção de quantidades ou valores de compras já recebidas.
 - Fluxos de devolução ao fornecedor ou de devolução de peça da OS. Ajuste de quantidade não modifica esses documentos nem registra reembolso.
 - Reserva de peças, múltiplos depósitos, transferências e várias oficinas.
 - Sobrescrever ou excluir itens já aprovados/utilizados, executar adicionais sem aprovação, reabrir ou estornar OS concluída. Itens adicionais são registrados em linhas novas na mesma OS antes da conclusão.
-- Agendamento, aplicativo móvel instalado, operação sem internet, busca automática de XML na SEFAZ e integrações com terceiros. Esta etapa inclui a documentação e o protótipo do fluxo de leitura do XML enviado pelo usuário. A importação funcional está planejada para a implementação do sistema.
+- Agendamento, aplicativo móvel instalado, operação sem internet, busca automática de XML na SEFAZ e integrações com terceiros. A aplicação importa o XML local após conferência.
 
 
 ### Revisão de orçamento e histórico de proprietários
@@ -79,7 +79,7 @@ Neste caderno, **“OS aberta”** significa que ainda pode avançar em aprovaç
 
 <span style="color:var(--gama-revisao, #ad283c)">RECUSADA e ENTREGUE são terminais na v1; CONCLUIDA só permite entrega e consulta. O estado da OS não substitui o estado de cada versão/linha. Cada transição gera EventoOS com situação anterior/nova, data e identificação do responsável conforme a origem da decisão (usuário interno no registro manual ou respondente na decisão vinculada à versão pelo link).</span>
 
-<span style="color:var(--gama-revisao, #ad283c)">**Fluxo de importação de XML documentado e prototipado.** No fluxo proposto, o atendente ou administrador envia o arquivo de NF-e de compra que já possui. O sistema valida formato, chave, destinatário e duplicidade, mostra prévia dos itens, permite associar cada item à peça cadastrada e cria a compra aberta após confirmação humana. O saldo permanece igual até o recebimento.</span>
+<span style="color:var(--gama-revisao, #ad283c)">**Importação local de XML.** No fluxo implementado, o atendente ou administrador envia o arquivo de NF-e de compra que já possui. O sistema valida formato, chave, destinatário e duplicidade, mostra prévia dos itens, permite associar cada item à peça cadastrada e cria a compra aberta após confirmação humana. O saldo permanece igual até o recebimento.</span>
 
 Ver os valores de duas versões da mesma OS · Ver os vínculos no DER
 

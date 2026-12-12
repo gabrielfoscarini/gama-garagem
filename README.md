@@ -56,7 +56,7 @@ Abra **[GaMa Garagem local](http://127.0.0.1:4200)** e entre com a conta criada.
 |---|---|
 | `backend/src/main/java/br/com/gamagaragem/cliente` | Controller REST, DTOs, serviço transacional, entidade e repositório JPA. |
 | `backend/src/main/java/br/com/gamagaragem/acesso` | Login, sessão, verificação do perfil atual e primeiro administrador. |
-| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. A V6 habilita recebimentos parciais e a V7, exclusão lógica de veículos. A próxima alteração de esquema deve usar V8. |
+| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. A V6 habilita recebimentos parciais e a V7, exclusão lógica de veículos. A V8 restringe a unicidade da placa aos veículos ativos. A próxima alteração de esquema deve usar V9. |
 | `frontend/src/app/clientes` | Tela de cadastro, busca e ficha individual. As chamadas HTTP ficam em `frontend/src/app/oficina-api.ts`. |
 | `banco` | Preparação, parada e ensaio de restauração do PostgreSQL local. |
 | `docs` | Caderno original do projeto e seus anexos. |
@@ -64,7 +64,7 @@ Abra **[GaMa Garagem local](http://127.0.0.1:4200)** e entre com a conta criada.
 
 **Versões usadas na verificação** — JDK Temurin 21.0.13.1, Maven 3.9.16, Spring Boot 4.1.3, PostgreSQL 18.3, Node.js 24.22.0, npm 11.19.1, Angular e CLI 22.2.4, TypeScript 6.0.3.
 
-Spring MVC fornece o servidor REST. Spring Data JPA e o driver JDBC acessam o PostgreSQL. Flyway registra a versão do esquema. Bean Validation trata campos incompatíveis. Spring Security controla acesso, sessão, CSRF e hash das senhas. O Angular usa formulários, HttpClient e o proxy local. JUnit e Spring Boot Test exercitam a API com PostgreSQL real. Vitest e jsdom testam a interface. As versões transitivas ficam no gerenciamento do Spring Boot e no `frontend/package-lock.json`.
+Spring MVC fornece o servidor REST. O cadastro de clientes usa Spring Data JPA. Os demais módulos usam JdbcTemplate com SQL direto no PostgreSQL. Flyway registra a versão do esquema. Bean Validation trata campos incompatíveis. Spring Security controla acesso, sessão, CSRF e hash das senhas. O Angular usa formulários, HttpClient e o proxy local. JUnit e Spring Boot Test exercitam a API com PostgreSQL real. Vitest e jsdom testam a interface. As versões transitivas ficam no gerenciamento do Spring Boot e no `frontend/package-lock.json`.
 
 ## Contratos de acesso e clientes
 
@@ -115,11 +115,11 @@ Na barra superior, clique no ícone ou no nome do grupo para abrir as opções d
 5. Em **Execução e entrega**, confirme peça por peça e serviço por serviço. A saída que gera saldo negativo exige confirmação explícita. Conclua o serviço e registre a entrega. A aba **Fotos e checklist** permite salvar JPEG ou PNG de até 5 MB e 20 megapixels, com momento, data e responsável. O banco armazena a imagem regravada sem os metadados originais.
 6. **Compras recebidas** usa a data do recebimento. **OS concluídas** usa a data de conclusão. A TV em `/recepcao` exige login com a conta de exibição e atualiza número da OS, modelo e etapa a cada 15 segundos.
 
-As migrations V2 a V5 criam os cadastros, o estoque, as OS e suas evidências. O perfil de exibição materializa o acesso restrito da TV previsto no caderno. Angular Router permite abrir as áreas internas, links e painel por endereço direto. Os dados nos testes são gravados em esquemas separados no banco de testes.
+O esquema atual abrange as migrations V1 a V8. As migrations V2 a V5 criam os cadastros, o estoque, as OS e suas evidências. O perfil de exibição materializa o acesso restrito da TV previsto no caderno. Angular Router permite abrir as áreas internas, links e painel por endereço direto. Os dados nos testes são gravados em esquemas separados no banco de testes.
 
 ## Validação e manutenção
 
-O Maven executou 20 testes de integração contra o PostgreSQL. O Angular executou nove testes de interface, incluindo a navegação pelos menus superiores, e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
+O Maven executou 29 testes de integração contra o PostgreSQL. O Angular executou 18 casos de interface em 17 blocos de teste (um bloco parametrizado tem duas variantes), incluindo a navegação pelos menus superiores, e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
 
 Para repetir a restauração local, inicie o PostgreSQL e execute o comando a seguir durante uma pausa nas gravações. O script gera uma cópia em formato custom, restaura em um banco temporário, compara tabelas e sequências e remove os recursos do ensaio. Para manter um backup, guarde uma cópia independente fora do repositório.
 
@@ -130,3 +130,5 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\banco\verificar-
 O guia de implantação descreve como servir o Angular e a API por HTTPS na mesma origem. [Implantação com domínio próprio](implantacao/README.md)
 
 Para as próximas mudanças, registre no mesmo commit o código, os testes e a documentação afetada. A matriz em `analise/` registra o estado da implementação. Uma decisão da oficina sobre uma divergência pode então orientar a revisão do caderno em `docs/`.
+
+O limite temporário de tentativas de login está pendente de decisão da oficina sobre bloqueio por e-mail e recuperação de acesso.

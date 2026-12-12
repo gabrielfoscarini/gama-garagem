@@ -24,6 +24,6 @@ public final class PedidosOs {
                          @NotNull OffsetDateTime respondidaEm) {}
     public record Externa(@NotNull Resposta resposta, @NotBlank String respondente, @NotBlank String cpf,
                           @NotBlank @Email String email, boolean aceitouTermos) {}
-    public record Validade(@NotNull @Positive Integer validadeHoras) {}
+    public record Validade(@NotNull @Positive @Max(value=720,message="A validade máxima é de 720 horas.") Integer validadeHoras) {}
     public record Uso(@NotNull BigDecimal saldoAnterior, boolean confirmarNegativo) {}
 }

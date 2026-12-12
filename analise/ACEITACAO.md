@@ -1,6 +1,6 @@
 # Validação do GaMa Garagem
 
-Em 4 de dezembro de 2026, os testes percorreram os 34 critérios da seção 13 do caderno revisado. Os cenários do backend usam HTTP, sessões com CSRF e PostgreSQL 18 com as migrations V1 a V5 em esquemas temporários. Os testes Angular usam API simulada. A matriz identifica as verificações que podem ser repetidas no repositório.
+Em 12 de dezembro de 2026, os testes percorreram os 34 critérios da seção 13 do caderno revisado. Os cenários do backend usam HTTP, sessões com CSRF e PostgreSQL 18 com as migrations V1 a V8 em esquemas temporários. Os testes Angular usam API simulada. A matriz identifica as verificações que podem ser repetidas no repositório.
 
 | Critério | Resultado observado | Teste |
 |---|---|---|
@@ -39,10 +39,28 @@ Em 4 de dezembro de 2026, os testes percorreram os 34 critérios da seção 13 d
 | CT33 | Aprovação exigiu aceite. Recusa exigiu identificação e aceitou termos desmarcados. Nome, CPF e e-mail declarados ficaram vinculados à versão. | `recusaSemAceitePreservaHistoricoEBloqueiaExecucao` |
 | CT34 | A conta da TV recebeu apenas número, modelo e etapa. A OS entregue saiu da consulta. Na interface, o relógio simulado verificou o intervalo de 15 s, a última leitura durante a queda, a recuperação e o encerramento da atualização. | `adicionaisEvidenciasRelatorioEPainelAposEntrega`, `painel-recepcao.spec.ts` |
 
+## Cenários complementares verificados em 12/12/2026
+
+| Fluxo | Teste de integração ou cenário Vitest |
+|---|---|
+| Placa normalizada, conflito na edição e reutilização após exclusão | `placaUnicaSomenteEntreAtivos` |
+| Permissões e último administrador ativo | `administracaoExigePerfilEPreservaUltimoAdministrador` |
+| Validade de 720 horas e tolerância de cinco minutos | `limitaValidadeEHorarioDaDecisao` |
+| Projeção de peças por perfil | `catalogoDePecasRespeitaPerfil` |
+| Edição e exclusão de veículo, preservação de OS e histórico | `exclusaoPreservaOsETitularidade` |
+| Atualização de cliente e de oficina | `editarClienteValidaDadosEIdentificador`, `atualizarOficinaExigeAdministrador` |
+| Entregas parciais e total por recebimento | `recebimentosParciaisUsamApenasAQuantidadeEntregue` |
+| Abertura de OS | “abre uma OS com o veículo, a queixa e a quilometragem e mostra o resumo” |
+| Edição de cliente | “edita o cliente e abre a ficha atualizada” |
+| Ficha de veículo | “abre o histórico e exibe titulares atual e anterior” |
+| Quantidades por item e restante integral | “recebe quantidades informadas ou todo o restante” (duas variantes) |
+| Orçamento | “adiciona ao rascunho, substitui linha e envia para decisão” |
+| Proposta pública | “exige aceite para aprovar”, “mostra link vencido ao receber 410”, “recarrega a decisão já registrada ao receber 409” |
+
 ## Reproduzir a verificação
 
-- Na pasta `backend`, com o PostgreSQL local iniciado, execute `.\mvnw.cmd verify`. Os 20 testes passaram e o Maven gerou o JAR. [Cenários da oficina](../backend/src/test/java/br/com/gamagaragem/AceitacaoOficinaTest.java) e [testes de acesso e fluxos integrados](../backend/src/test/java/br/com/gamagaragem/ClientesApiTest.java).
-- Na pasta `frontend`, execute `npm.cmd test` e `npm.cmd run build`. Os oito testes passaram e a compilação de produção terminou. Dois cenários verificam a navegação do histórico para compra e OS e a restrição do mecânico. [Testes do histórico](../frontend/src/app/compras/historico.spec.ts) e [teste da TV](../frontend/src/app/ordens/painel-recepcao.spec.ts).
+- Na pasta `backend`, com o PostgreSQL local iniciado, execute `.\mvnw.cmd verify`. Os 29 testes passaram e o Maven gerou o JAR. [Cenários da oficina](../backend/src/test/java/br/com/gamagaragem/AceitacaoOficinaTest.java) e [testes de acesso e fluxos integrados](../backend/src/test/java/br/com/gamagaragem/ClientesApiTest.java).
+- Na pasta `frontend`, execute `npm.cmd test` e `npm.cmd run build`. Os 17 blocos de teste cobrem 18 casos, incluindo as duas variantes de recebimento. Todos passaram e a compilação de produção terminou. Dois cenários verificam a navegação do histórico para compra e OS e a restrição do mecânico. [Testes do histórico](../frontend/src/app/compras/historico.spec.ts) e [teste da TV](../frontend/src/app/ordens/painel-recepcao.spec.ts).
 - Na raiz, execute `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\banco\verificar-restauracao.ps1`. O ensaio com PostgreSQL 18 restaurou a cópia em um banco novo. Os 42 resumos de tabelas e sequências coincidiram.
 - O ensaio HTTPS local usou o Caddyfile de implantação, o JAR e os arquivos compilados. Foram verificadas a cadeia do certificado local, a entrega de quatro rotas Angular, a integridade do JavaScript, o token CSRF, o atributo `Secure` do cookie e a resposta 401 a uma consulta de clientes sem sessão. A publicação em domínio público depende de hospedagem e DNS.
 
