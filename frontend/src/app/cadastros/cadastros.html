@@ -1,21 +1,11 @@
 <div class="caminho">Oficina / {{config.titulo}}</div>
 @if(acao.erro()){<p role="alert" class="erro">{{acao.erro()}}</p>}
 @if(acao.aviso()){<p role="status" class="sucesso">{{acao.aviso()}}</p>}
-@if(historico();as h){
-<header class="cabecalho"><div><h1>Histórico de proprietários</h1><p>{{carro['modelo']}} · {{carro['placa']}}</p></div><button (click)="historico.set(null)">Voltar</button></header>
-<section class="cartao"><h2>Titularidades do veículo</h2><table><tr><th>Titular</th><th>Desde</th><th>Até</th><th>Registrado por</th></tr>
-@for(r of h.titulares;track r['id']){<tr><td>{{r['nomeCliente'] || 'Cliente #'+r['clienteId']}}</td><td>{{''+r['inicio']|date:'dd/MM/yyyy HH:mm'}}</td><td>{{r['fim']?(''+r['fim']|date:'dd/MM/yyyy HH:mm'):'Em aberto'}}</td><td>{{r['responsavel']}}</td></tr>}</table></section>
-<section class="cartao"><h2>Atendimentos deste veículo</h2>@for(r of h.ordens;track r['id']){<p>OS #{{r['numero']}} · {{r['nomeCliente']}} · {{r['situacao']}}</p>}@empty{<p>Nenhum atendimento registrado.</p>}</section>
-<section class="cartao"><h2>Registrar troca de proprietário</h2>
-<label>Pesquisar cliente<input [(ngModel)]="termo"></label><button (click)="buscarClientes()">Pesquisar</button>
-<label>Novo proprietário<select [(ngModel)]="titular"><option [ngValue]="null">Selecione</option>@for(c of clientes();track c.id){<option [ngValue]="c.id">{{c.nome || 'Cliente #'+c.id}}</option>}</select></label>
-<button class="primario" [disabled]="!titular || acao.ocupado()" (click)="transferir()">Confirmar troca</button></section>
-}@else{
 <header class="cabecalho"><h1>{{config.titulo}}</h1>@if(perfil!=='MECANICO' && secao!=='oficina'){<button class="primario" (click)="editar()">{{config.novo}}</button>}</header>
 <section class="cartao">@if(secao!=='oficina'){<label>Pesquisar no cadastro<input type="search" [(ngModel)]="busca"></label>}
 <div class="rolagem"><table><thead><tr>@for(c of config.campos;track c.chave){<th>{{c.titulo}}</th>}@if(perfil!=='MECANICO'){<th>Ações</th>}</tr></thead><tbody>
 @for(r of linhas;track r['id']){<tr>@for(c of config.campos;track c.chave){<td>{{c.tipo==='checkbox'?(r[c.chave]?'Sim':'Não'):r[c.chave]??'—'}}</td>}
-@if(perfil!=='MECANICO'){<td><button class="texto" (click)="editar(r)">Editar</button> @if(secao==='veiculos'){<button class="texto" (click)="abrirHistorico(r)">Histórico</button>}</td>}</tr>}
+@if(perfil!=='MECANICO'){<td><button class="texto" (click)="editar(r)">Editar</button></td>}</tr>}
 @empty{<tr><td [attr.colspan]="config.campos.length+1">Nenhum registro encontrado.</td></tr>}</tbody></table></div></section>
 @if(editando()){<form class="cartao" (ngSubmit)="salvar()"><h2>{{id?'Editar cadastro':config.novo}}</h2><div class="campos">
 @for(c of config.campos;track c.chave){<label>{{c.titulo}} @switch(c.tipo){
@@ -24,6 +14,5 @@
 @case('number'){<input type="number" step="0.01" min="0" [(ngModel)]="form[c.chave]" [name]="c.chave">}
 @default{<input [type]="c.tipo" [(ngModel)]="form[c.chave]" [name]="c.chave">}}</label>}
 @if(secao==='usuarios'){<label>{{id?'Nova senha (opcional)':'Senha'}}<input type="password" autocomplete="new-password" name="senha" [(ngModel)]="form['senha']"></label>}
-@if(secao==='veiculos'&&!id){<label>Pesquisar cliente<input [(ngModel)]="termo" name="termo"></label><button type="button" (click)="buscarClientes()">Pesquisar</button>
-<label>Proprietário<select [(ngModel)]="titular" name="cliente"><option [ngValue]="null">Selecione</option>@for(c of clientes();track c.id){<option [ngValue]="c.id">{{c.nome || 'Cliente #'+c.id}}</option>}</select></label>}</div>
-<div class="acoes"><button class="primario" [disabled]="acao.ocupado()">Salvar</button><button type="button" (click)="editando.set(false)">Cancelar</button></div></form>}}
+</div>
+<div class="acoes"><button class="primario" [disabled]="acao.ocupado()">Salvar</button><button type="button" (click)="editando.set(false)">Cancelar</button></div></form>}
