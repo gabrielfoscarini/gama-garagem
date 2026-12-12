@@ -1,5 +1,9 @@
 # Somente as mudanças
 
+### Veículos na ficha do cliente · 11/12/2026
+
+Em **Cadastros → Clientes**, abra a ficha e selecione a aba **Veículos**. Nela é possível cadastrar, editar, transferir para outro cliente e excluir um veículo do cadastro. A transferência mantém o histórico de titularidade. A exclusão retira o veículo das listas de seleção e preserva o histórico de atendimentos e ordens de serviço. [[08 - Protótipos#Navegação da oficina|Ver navegação]].
+
 ### Orçamento por abas · 05/12/2026
 
 A abertura começa em Dados do cliente. Produto e Serviço têm pesquisa e listas separadas. Cada inclusão atualiza o rascunho automaticamente. [[08 - Protótipos#Abertura de orçamento|Ver o fluxo]].
@@ -8,7 +12,7 @@ A abertura começa em Dados do cliente. Produto e Serviço têm pesquisa e lista
 
 Em **Estoque → Recebimento de mercadorias**, selecione uma compra pendente e informe a quantidade entregue de cada item. Cada confirmação registra a entrada efetiva e sua data. A compra passa a **Parcial** quando ainda falta mercadoria e a **Recebida** quando a entrega está completa. Esta evolução amplia o recebimento integral previsto na primeira edição. O relatório de compras considera cada entrega dentro do período consultado.
 
-Os dois relatórios oferecem **Exportar para Excel** após a consulta. A ficha do cliente lista os veículos atuais e permite cadastrar um veículo já vinculado ao titular. A transferência de um veículo existente continua no cadastro de veículos.
+Os dois relatórios oferecem **Exportar para Excel** após a consulta. A ficha do cliente permite cadastrar um veículo já vinculado ao titular.
 
 No orçamento, **Adicionar item ao orçamento** acrescenta uma peça ou serviço. Selecionar **Substituir** propõe a troca de uma linha aprovada e ainda não executada. A nova versão precisa de aprovação para efetivar a troca.
 
