@@ -5,7 +5,11 @@ import { firstValueFrom } from 'rxjs';
 export interface Sessao { nome: string; perfil: 'ADMINISTRADOR' | 'ATENDENTE' | 'MECANICO' | 'EXIBICAO'; }
 export interface DadosCliente { nome: string | null; cpf: string | null; telefone: string | null; }
 export interface Cliente extends DadosCliente { id: number; }
-export interface ListaClientes { clientes: Omit<Cliente, 'cpf'>[]; total: number; paginas: number; }
+export interface ResumoCliente {
+  id: number; nome: string | null; telefone: string | null;
+  veiculos: number; ordensAbertas: number; ultimaVisita: string | null;
+}
+export interface ListaClientes { clientes: ResumoCliente[]; total: number; paginas: number; }
 
 export function mensagemErro(erro: unknown): string {
   if (erro instanceof HttpErrorResponse && typeof erro.error?.mensagem === 'string') return erro.error.mensagem;

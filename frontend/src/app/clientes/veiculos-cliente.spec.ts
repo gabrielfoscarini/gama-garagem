@@ -11,7 +11,10 @@ it('abre o histórico e exibe titulares atual e anterior', async () => {
   const tela = TestBed.createComponent(VeiculosCliente);
   tela.componentRef.setInput('clienteId', 4);
   await tela.whenStable();
-  tela.nativeElement.querySelector('button').click();
+  const historico = [...tela.nativeElement.querySelectorAll('button')]
+    .find((b: HTMLButtonElement) => b.textContent?.trim() === 'Histórico') as HTMLButtonElement;
+  expect(historico, 'o botão Histórico precisa existir na linha do veículo').toBeDefined();
+  historico.click();
   await tela.whenStable();
   expect(get).toHaveBeenCalledWith('/veiculos/7/historico');
   for(const texto of ['Ana','Beto','Em aberto']) expect(tela.nativeElement.textContent).toContain(texto);

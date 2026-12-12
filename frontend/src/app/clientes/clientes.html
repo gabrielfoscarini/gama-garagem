@@ -5,26 +5,35 @@
   @case ('lista') {
     <header class="cabecalho"><h1>Clientes</h1><button class="primario" (click)="novo()" [disabled]="ocupado()">Novo cliente</button></header>
     <section class="cartao">
-      <form class="busca" (ngSubmit)="carregar(busca, 0)">
-        <div><label for="busca">Buscar por nome</label><input type="search" id="busca" name="busca" [(ngModel)]="busca" [disabled]="ocupado()"></div>
-        <button class="secundario" [disabled]="ocupado()">Buscar</button>
-      </form>
-      @if (ocupado()) { <p role="status">Consultando…</p> }
+      <div class="filtro">
+        <label class="rotulo" for="busca">Buscar</label>
+        <input type="search" id="busca" name="busca" placeholder="Nome do cliente"
+          [ngModel]="busca" (ngModelChange)="filtrar($event)">
+      </div>
       @if (lista(); as dadosLista) {
         @if (dadosLista.clientes.length) {
-          <table><caption>{{ dadosLista.total }} {{ dadosLista.total === 1 ? 'cliente encontrado' : 'clientes encontrados' }}</caption>
-            <thead><tr><th scope="col">Nome</th><th scope="col">Telefone</th><th scope="col">Cadastro</th></tr></thead>
-            <tbody>@for (c of dadosLista.clientes; track c.id) {
-              <tr><td>{{ c.nome || 'Nome não informado' }}</td><td>{{ c.telefone || '—' }}</td>
-                <td><button class="texto" (click)="consultar(c.id)" [disabled]="ocupado()" [attr.aria-label]="'Ver cadastro ' + c.id">Ver #{{ c.id }}</button></td></tr>
-            }</tbody>
-          </table>
+          <ul class="registros">
+            @for (c of dadosLista.clientes; track c.id) {
+              <li><button type="button" class="linha-registro" (click)="consultar(c.id)" [disabled]="ocupado()">
+                <span class="registro-nome">
+                  <strong>{{ c.nome || 'Nome não informado' }}</strong>
+                  <small>{{ contexto(c) }}</small>
+                </span>
+                <span class="mono registro-apoio">{{ c.telefone || '—' }}</span>
+              </button></li>
+            }
+          </ul>
+          <p class="rodape-lista" role="status">
+            {{ dadosLista.clientes.length }} de {{ dadosLista.total }} · Enter abre a ficha
+            @if (ocupado()) { · consultando… }
+          </p>
           @if (dadosLista.paginas > 1) {
             <div class="paginacao"><button class="secundario" [disabled]="ocupado() || pagina() === 0" (click)="paginar(-1)">Anterior</button>
-              <span>Página {{ pagina() + 1 }} de {{ dadosLista.paginas }}</span>
+              <span class="mono">Página {{ pagina() + 1 }} de {{ dadosLista.paginas }}</span>
               <button class="secundario" [disabled]="ocupado() || pagina() + 1 >= dadosLista.paginas" (click)="paginar(1)">Próxima</button></div>
           }
-        } @else { <p class="vazio">Nenhum cliente encontrado.</p> }
+        } @else if (ocupado()) { <p class="vazio" role="status">Consultando…</p> }
+        @else { <p class="vazio">Nenhum cliente encontrado.</p> }
       }
     </section>
   }
@@ -41,9 +50,9 @@
   @case ('detalhe') {
     @if (detalhe(); as c) {
       <header class="cabecalho"><h1>Ficha do cliente</h1></header>
-      <nav class="acoes" aria-label="Abas do cliente">
-        <button type="button" [class.primario]="abaDetalhe()==='dados'" (click)="abaDetalhe.set('dados')">Dados do cliente</button>
-        <button type="button" [class.primario]="abaDetalhe()==='veiculos'" (click)="abaDetalhe.set('veiculos')">Veículos</button>
+      <nav class="abas" aria-label="Abas do cliente">
+        <button type="button" [attr.aria-current]="abaDetalhe()==='dados' ? 'page' : null" (click)="abaDetalhe.set('dados')">Dados do cliente</button>
+        <button type="button" [attr.aria-current]="abaDetalhe()==='veiculos' ? 'page' : null" (click)="abaDetalhe.set('veiculos')">Veículos</button>
       </nav>
       @if(abaDetalhe()==='dados'){
       <section class="cartao ficha"><span class="rotulo">Cadastro #{{ c.id }}</span>

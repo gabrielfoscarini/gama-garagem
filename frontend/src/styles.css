@@ -102,6 +102,26 @@ caption { text-align: left; padding-bottom: .6rem; color: var(--tinta-fraca); fo
 .vazio { border-top: 1px solid var(--linha); padding: 2rem 0; text-align: center; color: var(--tinta-fraca); }
 .paginacao, .acoes { margin-top: 1rem; }
 .rodape-lista { padding: .45rem .1rem 0; border-top: 1px solid var(--linha); font-size: .8rem; color: var(--tinta-fraca); }
+.abas { display: flex; flex-wrap: wrap; gap: .2rem; margin: .8rem 0 1rem; border-bottom: 1px solid var(--linha-forte); }
+.abas button, .abas button:not(.primario,.texto,.sair,.secundario,.menu-botao) { color: var(--tinta-fraca); border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: .5rem .7rem; }
+.abas button[aria-current=page] { border-bottom-color: var(--grafite); color: var(--tinta); }
+.abas button:hover:enabled { color: var(--tinta); }
+.filtro { margin-bottom: .6rem; }
+.filtro .rotulo { margin: 0 0 .25rem; }
+.registros { list-style: none; margin: 0; padding: 0; }
+.linha-registro { display: flex; align-items: center; justify-content: space-between; gap: .8rem; width: 100%; text-align: left; padding: .55rem .4rem; border: 0; border-top: 1px solid var(--linha); border-radius: 0; background: transparent; font-weight: 400; }
+.registros li:first-child .linha-registro { border-top: 0; }
+.linha-registro:hover:enabled { background: var(--tinta-clara); }
+.registro-nome { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.registro-nome strong { font-size: .95rem; font-weight: 600; }
+.registro-nome small { font-size: .8rem; color: var(--tinta-fraca); }
+.registro-apoio { font-size: .85rem; color: var(--tinta-fraca); white-space: nowrap; }
+.veiculo-linha { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: .6rem .2rem; border-top: 1px solid var(--linha); }
+.veiculo-identidade { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.veiculo-modelo { display: flex; flex-direction: column; }
+.veiculo-modelo small { font-size: .78rem; color: var(--tinta-fraca); }
+.veiculo-acoes { margin-top: 0; }
+.veiculo-acoes button { padding: .35rem .6rem; font-size: .82rem; }
 .ficha { max-width: 42rem; }
 dl { margin: 1.1rem 0; }
 dt { font-size: .8rem; font-weight: 600; color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: .05em; }
