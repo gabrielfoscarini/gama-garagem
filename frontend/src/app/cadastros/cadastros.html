@@ -3,12 +3,12 @@
 @if(acao.aviso()){<p role="status" class="sucesso">{{acao.aviso()}}</p>}
 <header class="cabecalho"><h1>{{config.titulo}}</h1>@if(perfil!=='MECANICO' && secao!=='oficina'){<button class="primario" (click)="editar()">{{config.novo}}</button>}</header>
 <section class="cartao">@if(secao!=='oficina'){<label>Pesquisar no cadastro<input type="search" [(ngModel)]="busca"></label>}
-<div class="rolagem"><table><thead><tr>@for(c of config.campos;track c.chave){<th>{{c.titulo}}</th>}@if(perfil!=='MECANICO'){<th>Ações</th>}</tr></thead><tbody>
-@for(r of linhas;track r['id']){<tr>@for(c of config.campos;track c.chave){<td>{{c.tipo==='checkbox'?(r[c.chave]?'Sim':'Não'):r[c.chave]??'—'}}</td>}
+<div class="rolagem"><table><thead><tr>@for(c of camposVisiveis;track c.chave){<th>{{c.titulo}}</th>}@if(perfil!=='MECANICO'){<th>Ações</th>}</tr></thead><tbody>
+@for(r of linhas;track r['id']){<tr>@for(c of camposVisiveis;track c.chave){<td>{{c.tipo==='checkbox'?(r[c.chave]?'Sim':'Não'):r[c.chave]??'—'}}</td>}
 @if(perfil!=='MECANICO'){<td><button class="texto" (click)="editar(r)">Editar</button></td>}</tr>}
-@empty{<tr><td [attr.colspan]="config.campos.length+1">Nenhum registro encontrado.</td></tr>}</tbody></table></div></section>
+@empty{<tr><td [attr.colspan]="camposVisiveis.length+1">Nenhum registro encontrado.</td></tr>}</tbody></table></div></section>
 @if(editando()){<form class="cartao" (ngSubmit)="salvar()"><h2>{{id?'Editar cadastro':config.novo}}</h2><div class="campos">
-@for(c of config.campos;track c.chave){<label>{{c.titulo}} @switch(c.tipo){
+@for(c of camposVisiveis;track c.chave){<label>{{c.titulo}} @switch(c.tipo){
 @case('perfil'){<select [(ngModel)]="form[c.chave]" [name]="c.chave">@for(p of ['ADMINISTRADOR','ATENDENTE','MECANICO','EXIBICAO'];track p){<option>{{p}}</option>}</select>}
 @case('checkbox'){<input type="checkbox" [(ngModel)]="form[c.chave]" [name]="c.chave">}
 @case('number'){<input type="number" step="0.01" min="0" [(ngModel)]="form[c.chave]" [name]="c.chave">}

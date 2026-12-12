@@ -31,6 +31,8 @@ public class CatalogosController {
     @GetMapping("/pecas")
     public List<Map<String,Object>> pecas() {
         acesso.exigirEquipe();
+        if (acesso.perfil().equals("MECANICO"))
+            return sql.queryForList("select id,codigo,descricao,unidade from peca order by descricao,id");
         return sql.queryForList("""
             select id, codigo, descricao, unidade, custo_cadastro as "custoCadastro", preco_venda as "precoVenda"
             from peca order by descricao, codigo

@@ -489,4 +489,16 @@ class AceitacaoOficinaTest extends ApiTestBase {
         enviar(proposta+"/decisao",resposta,200);
     }
 
+
+    @Test void catalogoDePecasRespeitaPerfil() throws Exception {
+        login(ADMIN);
+        peca();
+        for(String email:List.of(ADMIN,"atendente@example.invalid","mecanico@example.invalid")){
+            login(email);
+            var campos=ler(API+"pecas").get(0).propertyNames();
+            if(email.startsWith("mecanico")) assertThat(campos).containsExactlyInAnyOrder("id","codigo","descricao","unidade");
+            else assertThat(campos).contains("custoCadastro","precoVenda");
+        }
+    }
+
 }

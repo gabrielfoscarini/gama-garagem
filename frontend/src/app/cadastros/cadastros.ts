@@ -21,7 +21,12 @@ export class Cadastros implements OnChanges {
   api=inject(OficinaApi); acao=new Operacao();
   lista=signal<Registro[]>([]); editando=signal(false); id:number|null=null; form:Registro={}; busca='';
   get config(){return catalogos[this.secao];}
-  get linhas(){return this.lista().filter(r=>this.config.campos.some(c=>String(r[c.chave]??'').toLocaleLowerCase().includes(this.busca.toLocaleLowerCase())));}
+  get camposVisiveis(){
+    return this.secao==='pecas' && this.perfil==='MECANICO'
+      ? this.config.campos.filter(c=>!['precoVenda','custoCadastro'].includes(c.chave))
+      : this.config.campos;
+  }
+  get linhas(){return this.lista().filter(r=>this.camposVisiveis.some(c=>String(r[c.chave]??'').toLocaleLowerCase().includes(this.busca.toLocaleLowerCase())));}
   ngOnChanges(){this.editando.set(false);this.lista.set([]);this.busca='';void this.acao.executar(()=>this.atualizar());}
   async atualizar(){const secao=this.secao;const data=await this.api.get<Registro|Registro[]>('/'+secao);if(this.secao===secao)this.lista.set(Array.isArray(data)?data:[data]);}
   editar(r?:Registro){this.acao.erro.set('');this.id=r?Number(r['id']):null;this.form={};
