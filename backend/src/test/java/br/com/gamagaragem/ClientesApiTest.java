@@ -211,4 +211,35 @@ class ClientesApiTest extends ApiTestBase {
         enviar("/api/v1/compras/"+compra+"/recebimento",java.util.Map.of("revisao",revisao),200);
         assertThat(json.readTree(get("/api/v1/estoque/"+p).body()).get(0).get("saldoPosterior").asInt()).isEqualTo(2);
     }
+
+    @Test
+    void listaDeClientesTrazContagens() throws Exception {
+        assertThat(entrar("atendente@example.invalid", SENHA)).isEqualTo(204);
+        int comMovimento = json.readTree(criar("{\"nome\":\"Contagem Alfa\"}").body()).get("id").asInt();
+        int semNada = json.readTree(criar("{\"nome\":\"Contagem Beta\"}").body()).get("id").asInt();
+        int primeiro = enviar("/api/v1/veiculos", java.util.Map.of("placa", "CTG-0001", "modelo", "MODELO CONTAGEM",
+            "tipo", "Carro", "clienteId", comMovimento), 201).get("id").asInt();
+        enviar("/api/v1/veiculos", java.util.Map.of("placa", "CTG-0002", "modelo", "MODELO CONTAGEM",
+            "tipo", "Moto", "clienteId", comMovimento), 201);
+        enviar("/api/v1/os", java.util.Map.of("veiculoId", primeiro, "quilometragem", 100, "queixa", "CONTAGEM"), 201);
+
+        var lista = json.readTree(get(CLIENTES + "?nome=Contagem").body()).get("clientes");
+        var alfa = acharCliente(lista, comMovimento);
+        var beta = acharCliente(lista, semNada);
+        assertThat(alfa.get("veiculos").asInt()).isEqualTo(2);
+        assertThat(alfa.get("ordensAbertas").asInt()).isEqualTo(1);
+        assertThat(alfa.get("ultimaVisita").isNull()).isFalse();
+        assertThat(beta.get("veiculos").asInt()).isZero();
+        assertThat(beta.get("ordensAbertas").asInt()).isZero();
+        assertThat(beta.get("ultimaVisita").isNull()).isTrue();
+
+        novaSessao();
+        assertThat(entrar("mecanico@example.invalid", SENHA)).isEqualTo(204);
+        assertThat(get(CLIENTES).statusCode()).isEqualTo(403);
+    }
+
+    private tools.jackson.databind.JsonNode acharCliente(tools.jackson.databind.JsonNode lista, int id) {
+        for (var cliente : lista) if (cliente.get("id").asInt() == id) return cliente;
+        throw new AssertionError("Cliente " + id + " ausente da listagem: " + lista);
+    }
 }
