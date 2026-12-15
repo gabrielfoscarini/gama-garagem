@@ -10,11 +10,12 @@
         <input type="search" id="busca" name="busca" placeholder="Nome do cliente"
           [ngModel]="busca" (ngModelChange)="filtrar($event)">
       </div>
+      @if (!lista() && buscando()) { <p class="vazio" role="status">Consultando…</p> }
       @if (lista(); as dadosLista) {
         @if (dadosLista.clientes.length) {
           <ul class="registros">
             @for (c of dadosLista.clientes; track c.id) {
-              <li><button type="button" class="linha-registro" (click)="consultar(c.id)" [disabled]="ocupado()">
+              <li><button type="button" class="linha-registro" (click)="consultar(c.id)">
                 <span class="registro-nome">
                   <strong>{{ c.nome || 'Nome não informado' }}</strong>
                   <small>{{ contexto(c) }}</small>
@@ -23,16 +24,16 @@
               </button></li>
             }
           </ul>
-          <p class="rodape-lista" role="status">
-            {{ dadosLista.clientes.length }} de {{ dadosLista.total }} · Enter abre a ficha
-            @if (ocupado()) { · consultando… }
+          <p class="rodape-lista">
+            {{ dadosLista.clientes.length }} de {{ dadosLista.total }} · Tab percorre a lista e Enter abre a ficha
+            @if (buscando()) { · consultando… }
           </p>
           @if (dadosLista.paginas > 1) {
-            <div class="paginacao"><button class="secundario" [disabled]="ocupado() || pagina() === 0" (click)="paginar(-1)">Anterior</button>
+            <div class="paginacao"><button class="secundario" [disabled]="buscando() || pagina() === 0" (click)="paginar(-1)">Anterior</button>
               <span class="mono">Página {{ pagina() + 1 }} de {{ dadosLista.paginas }}</span>
-              <button class="secundario" [disabled]="ocupado() || pagina() + 1 >= dadosLista.paginas" (click)="paginar(1)">Próxima</button></div>
+              <button class="secundario" [disabled]="buscando() || pagina() + 1 >= dadosLista.paginas" (click)="paginar(1)">Próxima</button></div>
           }
-        } @else if (ocupado()) { <p class="vazio" role="status">Consultando…</p> }
+        } @else if (buscando()) { <p class="vazio" role="status">Consultando…</p> }
         @else { <p class="vazio">Nenhum cliente encontrado.</p> }
       }
     </section>

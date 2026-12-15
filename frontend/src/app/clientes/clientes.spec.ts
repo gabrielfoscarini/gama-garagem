@@ -85,6 +85,45 @@ describe('Clientes', () => {
     expect(abas.some((b: HTMLElement) => b.getAttribute('aria-current') === 'page')).toBe(true);
   });
 
+  it('busca pendente não tira o usuário da ficha nem do formulário', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    const c = tela.componentInstance;
+    api.consultar.mockResolvedValue({ id: 5, nome: 'Ana', cpf: null, telefone: '1' });
+    vi.useFakeTimers();
+    try {
+      c.filtrar('ana');
+      await c.consultar(5);
+      await vi.advanceTimersByTimeAsync(400);
+      expect(c.tela()).toBe('detalhe');
+      c.voltar();
+      await vi.advanceTimersByTimeAsync(0);
+      c.filtrar('be');
+      c.novo();
+      await vi.advanceTimersByTimeAsync(400);
+      expect(c.tela()).toBe('novo');
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('mostra o ano quando a última visita é de outro ano', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    const ano = new Date().getFullYear();
+    expect(tela.componentInstance.contexto(resumo({ veiculos: 1, ultimaVisita: `${ano - 1}-03-07` })))
+      .toBe(`1 veículo · esteve aqui em 07/03/${ano - 1}`);
+    expect(tela.componentInstance.contexto(resumo({ veiculos: 1, ultimaVisita: `${ano}-03-07` })))
+      .toBe('1 veículo · esteve aqui em 07/03');
+  });
+
+  it('avisa que está consultando na primeira carga', async () => {
+    api.listar.mockReturnValue(new Promise(() => {}));
+    const tela = TestBed.createComponent(ClientesTela);
+    tela.detectChanges();
+    await Promise.resolve();
+    tela.detectChanges();
+    expect(tela.nativeElement.textContent).toContain('Consultando');
+  });
+
   it('exibe a lista vazia, cadastra e mostra o identificador devolvido pela API', async () => {
     const tela = TestBed.createComponent(ClientesTela);
     await tela.whenStable();

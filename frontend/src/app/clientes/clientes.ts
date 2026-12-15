@@ -16,6 +16,7 @@ export class ClientesTela implements OnInit, OnDestroy {
   readonly abaDetalhe = signal<'dados' | 'veiculos'>('dados');
   readonly pagina = signal(0);
   readonly ocupado = signal(false);
+  readonly buscando = signal(false);
   readonly erro = signal('');
   readonly aviso = signal('');
   busca = '';
@@ -36,8 +37,9 @@ export class ClientesTela implements OnInit, OnDestroy {
     if (abertas === 1) partes.push('1 atendimento em aberto');
     else if (abertas > 1) partes.push(`${abertas} atendimentos em aberto`);
     if (cliente.ultimaVisita) {
-      const [, mes, dia] = cliente.ultimaVisita.split('-');
-      if (dia && mes) partes.push(`esteve aqui em ${dia}/${mes}`);
+      const [ano, mes, dia] = cliente.ultimaVisita.split('-');
+      const outroAno = Number(ano) !== new Date().getFullYear();
+      if (dia && mes) partes.push(`esteve aqui em ${dia}/${mes}${outroAno ? '/' + ano : ''}`);
     }
     return partes.join(' · ');
   }
@@ -47,6 +49,13 @@ export class ClientesTela implements OnInit, OnDestroy {
     this.busca = texto;
     clearTimeout(this.temporizador);
     this.temporizador = setTimeout(() => void this.carregar(texto, 0), ATRASO_DA_BUSCA);
+  }
+
+  /** Ao sair da lista, a busca que ainda não respondeu deixa de valer. */
+  private cancelarBusca() {
+    clearTimeout(this.temporizador);
+    this.sequencia++;
+    this.buscando.set(false);
   }
 
   private async executar(operacao: () => Promise<void>) {
@@ -67,7 +76,7 @@ export class ClientesTela implements OnInit, OnDestroy {
    */
   async carregar(filtro: string, pagina: number) {
     const pedido = ++this.sequencia;
-    this.ocupado.set(true);
+    this.buscando.set(true);
     this.erro.set('');
     this.aviso.set('');
     try {
@@ -82,7 +91,7 @@ export class ClientesTela implements OnInit, OnDestroy {
       if (erro instanceof HttpErrorResponse && erro.status === 401) this.sessaoExpirada.emit();
       else this.erro.set(mensagemErro(erro));
     } finally {
-      if (pedido === this.sequencia) this.ocupado.set(false);
+      if (pedido === this.sequencia) this.buscando.set(false);
     }
   }
 
@@ -94,12 +103,14 @@ export class ClientesTela implements OnInit, OnDestroy {
     this.dados = { nome: c.nome ?? '', cpf: c.cpf ?? '', telefone: c.telefone ?? '' };
   }
   novo() {
+    this.cancelarBusca();
     this.editandoId = null;
     this.dados = { nome: '', cpf: '', telefone: '' };
     this.erro.set(''); this.aviso.set(''); this.tela.set('novo');
   }
 
   consultar(id: number) {
+    this.cancelarBusca();
     return this.executar(async () => {
       this.detalhe.set(await this.api.consultar(id)); this.abaDetalhe.set('dados'); this.tela.set('detalhe');
     });
