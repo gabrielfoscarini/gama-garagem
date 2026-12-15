@@ -17,6 +17,8 @@ it('separa comprado, já recebido, chegou agora e pendente na ficha da compra', 
   const cabecalhos = [...fixture.nativeElement.querySelectorAll('th')].map((t: HTMLElement) => t.textContent?.trim());
   for (const titulo of ['Comprado', 'Já recebido', 'Chegou agora', 'Pendente']) expect(cabecalhos).toContain(titulo);
   expect(fixture.nativeElement.querySelectorAll('td.numero').length).toBeGreaterThan(0);
+  const destacados = [...fixture.nativeElement.querySelectorAll('.primario')] as HTMLElement[];
+  expect(destacados.map(b => b.textContent?.trim())).toEqual(['Receber quantidades informadas']);
 });
 
 it.each([true,false])('recebe quantidades informadas ou todo o restante (parcial=%s)', async parcial=>{
