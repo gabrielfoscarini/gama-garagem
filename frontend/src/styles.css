@@ -16,8 +16,6 @@
   --linha-forte: #b9beb5;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --raio: 3px;
-  --borda: var(--linha-forte);
-  --fundo: var(--grafite);
   color: var(--tinta);
   background: var(--mesa);
 }
@@ -86,15 +84,12 @@ p { line-height: 1.5; }
 .menu-opcoes a { display: block; padding: .6rem .75rem; color: var(--tinta); text-decoration: none; border-radius: 2px; font-size: .88rem; }
 .menu-opcoes a:hover, .menu-opcoes a:focus-visible { background: var(--tinta-clara); outline-offset: -2px; }
 .menu-opcoes a[aria-current=page] { background: var(--tinta-clara); font-weight: 700; }
-.area { min-width: 0; width: 100%; max-width: 88rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 3rem); }
 .caminho { color: var(--tinta-fraca); font-size: .82rem; margin-bottom: 1.1rem; text-transform: uppercase; letter-spacing: .06em; }
 .caminho span { margin: 0 .4rem; }
-.cabecalho, .busca, .acoes, .paginacao { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.cabecalho, .acoes, .paginacao { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
 .cabecalho { justify-content: space-between; margin-bottom: 1.1rem; }
-.cartao { background: #fff; border: 1px solid var(--linha); padding: clamp(.9rem, 1.8vw, 1.4rem); border-radius: var(--raio); }
-.busca { align-items: end; margin-bottom: 1.1rem; }
-.busca div { width: min(100%, 24rem); }
-.busca label, .ficha label:first-child { margin-top: 0; }
+.cartao { margin: .8rem 0; overflow: auto; background: #fff; border: 1px solid var(--linha); padding: clamp(.9rem, 1.8vw, 1.4rem); border-radius: var(--raio); }
+.ficha label:first-child { margin-top: 0; }
 table { border-collapse: collapse; width: 100%; table-layout: fixed; }
 th, td { text-align: left; padding: .5rem .55rem; border-bottom: 1px solid var(--linha); overflow-wrap: anywhere; }
 th { background: var(--papel); font-size: .8rem; font-weight: 600; color: var(--tinta-fraca); text-transform: uppercase; letter-spacing: .05em; }
@@ -147,7 +142,6 @@ dd { margin: .25rem 0 1rem; font-size: 1rem; overflow-wrap: anywhere; }
   .menu-botao svg { width: 22px; height: 22px; }
   .menu-opcoes { right: .4rem; left: .4rem; min-width: 0; }
 }
-.cartao { margin: .8rem 0; overflow: auto; }
 h2 { font-size: 1.05rem; } h3 { font-size: .95rem; }
 select, textarea { background: #fff; color: inherit; border: 1px solid var(--linha-forte); border-radius: var(--raio); width: 100%; padding: .55rem .7rem; font: inherit; }
 textarea { min-height: 5rem; } input[type=checkbox] { min-height: 0; width: auto; }

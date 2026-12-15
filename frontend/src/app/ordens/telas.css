@@ -8,17 +8,13 @@ button { overflow-wrap: anywhere; }
 select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--grafite); outline-offset: 2px; }
 input[type=checkbox] { min-height: auto; width: 1.1rem; height: 1.1rem; }
 .check { display: flex; gap: .6rem; align-items: center; }
-.os-cartao, .indicador { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(.9rem, 1.8vw, 1.4rem); }
+.os-cartao { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(.9rem, 1.8vw, 1.4rem); }
 .os-cartao { margin: 0 0 .8rem; }
 .os-cartao p:last-child { margin-bottom: 0; }
-.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .6rem; margin: .8rem 0; }
-.indicador { padding: .8rem; color: var(--tinta-fraca); }
-.indicador strong { display: block; color: var(--tinta); font-size: 1.1rem; margin-top: .3rem; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .estado { display: inline-block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta); background: var(--tinta-clara); border-left: 3px solid var(--grafite); padding: .2rem .5rem; font-weight: 600; }
 .faixa-orcamento { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: 0 0 .8rem; padding: .5rem .6rem; background: var(--tinta-clara); border-left: 3px solid var(--grafite); font-size: .88rem; }
 .faixa-orcamento strong { margin-left: auto; font-size: 1.1rem; }
 .caixa-aviso { background: var(--papel); border-left: 3px solid var(--grafite); padding: .7rem .9rem; line-height: 1.5; }
-.alerta { background: #faf0dd; color: #6b4708; border-left: 3px solid var(--ambar); padding: .7rem .9rem; }
 .grupo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .7rem; align-items: end; }
 .grupo label { min-width: 0; }
 label input, label select, label textarea { display: block; margin-top: .3rem; }
@@ -27,9 +23,6 @@ label input, label select, label textarea { display: block; margin-top: .3rem; }
 .entre { justify-content: space-between; margin-bottom: .5rem; }
 .acoes { margin-top: .8rem; }
 .entre h2 { margin: 0; }
-.abas { display: flex; flex-wrap: wrap; gap: .2rem; margin: .8rem 0 1rem; border-bottom: 1px solid var(--linha-forte); }
-.abas button { color: var(--tinta-fraca); border-radius: 0; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: .55rem .7rem; }
-.abas button[aria-current=page] { border-bottom-color: var(--grafite); background: transparent; color: var(--tinta); }
 .rolagem { overflow-x: auto; }
 table { table-layout: auto; }
 td, th { font-size: .88rem; }
