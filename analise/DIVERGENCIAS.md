@@ -25,6 +25,6 @@ A coleta de campos obrigatórios e a projeção operacional do mecânico podem s
 
 ## Decisões levantadas no redesign de 14/12/2026
 
-- Atendimentos em aberto na lista de clientes — hoje contam todas as OS que não estão entregues nem recusadas, inclusive as concluídas que aguardam retirada. Confirmar se a oficina quer essa leitura — aguarda decisão do Gabriel.
-- Titular atual × cliente do atendimento — a contagem de veículos usa o titular atual; atendimentos e última visita usam o cliente que trouxe o veículo. Depois de uma transferência, os dois podem divergir. Confirmar o significado desejado — aguarda decisão do Gabriel.
+- Atendimentos em aberto na lista de clientes — **decidido por Gabriel em 14/12/2026: manter.** Contam todas as OS que não estão entregues nem recusadas, inclusive as concluídas que aguardam retirada, porque o cliente ainda tem algo pendente com a oficina: buscar o veículo e pagar.
+- Titular atual × cliente do atendimento — **decidido por Gabriel em 14/12/2026: manter.** A contagem de veículos usa o titular atual; atendimentos e última visita usam o cliente que trouxe o veículo, que é quem responde pelo serviço. Exemplo verificado: após transferir o Volvo da Transportes Kuhn para Neusa Bortolini, o veículo passou a contar para Neusa e a OS #3 continuou contando para a Kuhn.
 - A exportação para Excel foi acionada pelo navegador, mas o conteúdo do arquivo baixado não foi aberto nesta verificação; os totais exportados vêm da mesma lista exibida na tela.
