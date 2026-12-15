@@ -61,3 +61,7 @@ A aplicação oferece prévia, associação de peças, confirmação da compra e
 ### Rotas para aprovação e painel
 
 <span style="color:var(--gama-revisao, #ad283c)">O mesmo domínio serve Angular e API Spring Boot. POST /api/v1/os/{id}/propostas/{versao}/links exige perfil interno e gera token aleatório. A rota Angular /orcamento/:token consulta GET /api/v1/publico/orcamentos/{token}. POST no mesmo caminho acrescido de /decisao registra a identificação declarada e valida concordância para aprovação, validade do link e versão vigente, usando os valores armazenados. Vínculo expirado retorna 410 e decisão conflitante retorna 409. GET /api/v1/recepcao/painel usa acesso restrito de exibição. Usar HTTPS e ocultar tokens e dados pessoais nos logs. O envio manual pelo botão Copiar link dispensa integração com WhatsApp.</span>
+
+### Interface e lista de clientes · 14/12/2026
+
+<span style="color:var(--gama-revisao, #ad283c)">`GET /api/v1/clientes` devolve, além de nome, telefone e identificador, a quantidade de veículos com titularidade em aberto, a quantidade de OS fora de entregue ou recusada e a data da OS mais recente, em uma consulta por página. A rota continua restrita a administrador e atendente. Na interface, uma camada de variáveis CSS concentra cores, fontes e cantos, e os ícones do menu são SVG desenhados no próprio código.</span>

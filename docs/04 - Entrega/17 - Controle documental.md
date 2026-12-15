@@ -17,3 +17,7 @@
 ### Ajuste da edição de entrega
 
 <span style="color:var(--gama-revisao, #ad283c)">Inclusão da decisão do cliente pelo link e do acompanhamento na TV da recepção, com atualização de escopo, telas especificadas, DER e critérios de aceitação.</span>
+
+### Redesign da interface · 14/12/2026
+
+<span style="color:var(--gama-revisao, #ad283c)">Nova identidade visual aplicada às telas, com capturas reais em Anexos/Entrega/redesign. A imagem do menu superior foi recapturada sem a antiga opção Veículos. RF27, RNF08 e CT35–CT38 foram acrescentados. O PDF do caderno de 27/11/2026 permanece como registro histórico da edição de entrega.</span>

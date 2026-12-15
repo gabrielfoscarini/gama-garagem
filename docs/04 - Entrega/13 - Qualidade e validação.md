@@ -42,3 +42,4 @@
 
 <span style="color:var(--gama-revisao, #ad283c)">CT30 — Aprovar e recusar propostas iniciais em OS distintas e conferir estados e histórico. CT31 — Aprovar ou recusar adicional durante execução e conferir linhas e total. CT32 — Tentar usar link vencido, substituído ou já respondido e simular respostas simultâneas. CT33 — Conferir identificação e termos, inclusive recusa sem aceite. CT34 — Conferir campos públicos, atualização da TV, perda de conexão e remoção após entrega. Estes cenários descrevem a aceitação prevista.</span>
 
+<span style="color:var(--gama-revisao, #ad283c)">CT35 — Digitar na busca de clientes e abrir uma ficha antes da resposta: a ficha permanece aberta. CT36 — Cliente sem veículo e sem atendimento: a linha mostra "Sem veículo cadastrado", sem separador solto. CT37 — Cada tela mostra no máximo um botão âmbar, e as abas nunca usam âmbar. CT38 — Quantidades de compra e estoque aparecem no formato brasileiro, como 10 e 2,5.</span>

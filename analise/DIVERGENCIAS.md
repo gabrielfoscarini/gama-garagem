@@ -20,6 +20,11 @@ A coleta de campos obrigatórios e a projeção operacional do mecânico podem s
 
 ### Pendências operacionais
 
-- Gabriel deve recapturar o menu superior de Cadastros após a retirada de Veículos.
 - Homologar o painel em uma TV física na oficina.
 - Publicar a aplicação por HTTPS no domínio de operação.
+
+## Decisões levantadas no redesign de 14/12/2026
+
+- Atendimentos em aberto na lista de clientes — hoje contam todas as OS que não estão entregues nem recusadas, inclusive as concluídas que aguardam retirada. Confirmar se a oficina quer essa leitura — aguarda decisão do Gabriel.
+- Titular atual × cliente do atendimento — a contagem de veículos usa o titular atual; atendimentos e última visita usam o cliente que trouxe o veículo. Depois de uma transferência, os dois podem divergir. Confirmar o significado desejado — aguarda decisão do Gabriel.
+- A exportação para Excel foi acionada pelo navegador, mas o conteúdo do arquivo baixado não foi aberto nesta verificação; os totais exportados vêm da mesma lista exibida na tela.

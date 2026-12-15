@@ -60,8 +60,8 @@ com Gabriel em 12/12/2026.
 | Fundo de janela | `#fbfbf9` |
 | Fundo da mesa | `#eef1ee` |
 | Marca, login, menu superior | `#20583f` verde atual, preservado |
-| Ação principal (uma por tela) | `#b8731a` âmbar |
-| Texto principal / secundário | `#22261f` / `#6f756b` |
+| Ação principal (uma por tela) | `#a05f12` âmbar (o `#b8731a` original dava 3,81:1 com texto branco) |
+| Texto principal / secundário | `#22261f` / `#5f655b` (o `#6f756b` original ficava abaixo de 4,5:1 nos fundos claros) |
 | Divisórias | `#e3e3dc` |
 
 O âmbar aparece em um único botão por tela — o que conclui a tarefa. Nunca em
@@ -120,7 +120,6 @@ recurso, restrito a administrador e atendente.
 - Onde o atraso do filtro instantâneo fica melhor entre 200 e 400 ms.
 - Quais testes de interface acrescentar para proteger o que mudar.
 
-## Fora desta rodada
+## Segunda rodada · 14/12/2026
 
-Limpeza de código morto, atualização do caderno no Obsidian e recaptura do
-menu de Cadastros. São trabalhos reais, mas pertencem a uma rodada própria.
+A limpeza de código, a atualização do caderno no Obsidian, a recaptura do menu de Cadastros, o arquivo do Figma e a revisão independente foram feitos na segunda rodada. A V9 acrescentou o índice das contagens, autorizada por Gabriel.

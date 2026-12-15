@@ -56,7 +56,7 @@ Abra **[GaMa Garagem local](http://127.0.0.1:4200)** e entre com a conta criada.
 |---|---|
 | `backend/src/main/java/br/com/gamagaragem/cliente` | Controller REST, DTOs, serviço transacional, entidade e repositório JPA. |
 | `backend/src/main/java/br/com/gamagaragem/acesso` | Login, sessão, verificação do perfil atual e primeiro administrador. |
-| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. A V6 habilita recebimentos parciais e a V7, exclusão lógica de veículos. A V8 restringe a unicidade da placa aos veículos ativos. A próxima alteração de esquema deve usar V9. |
+| `backend/src/main/resources/db/migration` | Scripts SQL versionados. O Hibernate valida o esquema na inicialização. A V6 habilita recebimentos parciais e a V7, exclusão lógica de veículos. A V8 restringe a unicidade da placa aos veículos ativos. A V9 cria o índice das contagens da lista de clientes. A próxima alteração de esquema deve usar V10. |
 | `frontend/src/app/clientes` | Tela de cadastro, busca e ficha individual. As chamadas HTTP ficam em `frontend/src/app/oficina-api.ts`. |
 | `banco` | Preparação, parada e ensaio de restauração do PostgreSQL local. |
 | `docs` | Caderno original do projeto e seus anexos. |
@@ -74,7 +74,7 @@ Spring MVC fornece o servidor REST. O cadastro de clientes usa Spring Data JPA. 
 | `POST /sessao/entrar` | Recebe formulário com `email` e `senha`. Retorna 204 no acesso válido. |
 | `GET /sessao` · `POST /sessao/sair` | Consulta nome e perfil da conta ativa ou encerra a sessão. |
 | `POST /clientes` | Recebe JSON com `nome`, `cpf` e `telefone` como texto. Retorna 201, identificador e cabeçalho `Location`. |
-| `GET /clientes?nome=...&pagina=0` | Lista nome, telefone e ID. Busca por trecho do nome, com 20 registros por página, dos mais recentes aos mais antigos. A primeira página é 0. |
+| `GET /clientes?nome=...&pagina=0` | Lista nome, telefone, ID, `veiculos` (titularidades em aberto de veículos ativos), `ordensAbertas` (OS fora de entregue ou recusada) e `ultimaVisita` (data ISO da OS mais recente ou nulo). Busca por trecho do nome, com 20 registros por página, dos mais recentes aos mais antigos. A primeira página é 0. |
 | `GET /clientes/{id}` | Retorna a ficha com nome, CPF e telefone. |
 
 Administrador e atendente acessam o cadastro geral. Cada operação consulta o perfil ativo no servidor. A interface trata formulário vazio, dados incompatíveis, acesso vencido, falta de permissão e falhas de comunicação. A API usa 400 para formato inválido, 401 para autenticação, 403 para acesso negado, 404 para cliente inexistente, 409 para conflito de integridade, 422 para conteúdo inválido e 503 para falha de persistência. O código de conflito se aplica a restrições existentes no banco. A coluna CPF segue o DER sem índice de unicidade.
@@ -115,11 +115,11 @@ Na barra superior, clique no ícone ou no nome do grupo para abrir as opções d
 5. Em **Execução e entrega**, confirme peça por peça e serviço por serviço. A saída que gera saldo negativo exige confirmação explícita. Conclua o serviço e registre a entrega. A aba **Fotos e checklist** permite salvar JPEG ou PNG de até 5 MB e 20 megapixels, com momento, data e responsável. O banco armazena a imagem regravada sem os metadados originais.
 6. **Compras recebidas** usa a data do recebimento. **OS concluídas** usa a data de conclusão. A TV em `/recepcao` exige login com a conta de exibição e atualiza número da OS, modelo e etapa a cada 15 segundos.
 
-O esquema atual abrange as migrations V1 a V8. As migrations V2 a V5 criam os cadastros, o estoque, as OS e suas evidências. O perfil de exibição materializa o acesso restrito da TV previsto no caderno. Angular Router permite abrir as áreas internas, links e painel por endereço direto. Os dados nos testes são gravados em esquemas separados no banco de testes.
+O esquema atual abrange as migrations V1 a V9. As migrations V2 a V5 criam os cadastros, o estoque, as OS e suas evidências. O perfil de exibição materializa o acesso restrito da TV previsto no caderno. Angular Router permite abrir as áreas internas, links e painel por endereço direto. Os dados nos testes são gravados em esquemas separados no banco de testes.
 
 ## Validação e manutenção
 
-O Maven executou 29 testes de integração contra o PostgreSQL. O Angular executou 18 casos de interface em 17 blocos de teste (um bloco parametrizado tem duas variantes), incluindo a navegação pelos menus superiores, e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
+O Maven executou 30 testes de integração contra o PostgreSQL. O Angular executou 33 casos de interface em 8 arquivos (um bloco parametrizado tem duas variantes), incluindo a navegação pelos menus superiores, e gerou o build de produção. A matriz de aceitação relaciona os 34 critérios aos testes, incluindo os casos de concorrência, recuperação de falhas e TV sem conexão. [Resultados por critério](analise/ACEITACAO.md)
 
 Para repetir a restauração local, inicie o PostgreSQL e execute o comando a seguir durante uma pausa nas gravações. O script gera uma cópia em formato custom, restaura em um banco temporário, compara tabelas e sequências e remove os recursos do ensaio. Para manter um backup, guarde uma cópia independente fora do repositório.
 
@@ -132,3 +132,7 @@ O guia de implantação descreve como servir o Angular e a API por HTTPS na mesm
 Para as próximas mudanças, registre no mesmo commit o código, os testes e a documentação afetada. A matriz em `analise/` registra o estado da implementação. Uma decisão da oficina sobre uma divergência pode então orientar a revisão do caderno em `docs/`.
 
 O limite temporário de tentativas de login está pendente de decisão da oficina sobre bloqueio por e-mail e recuperação de acesso.
+
+## Interface
+
+A identidade visual está descrita em [Protótipos](docs/02%20-%20Especificação/08%20-%20Protótipos.md#identidade-visual--14122026), com as variáveis em `frontend/src/styles.css` (`:root`). O arquivo de referência no Figma é [GaMa Garagem — Interface da oficina](https://www.figma.com/design/TqEjUZAIy0RevPw71fKOMI). As decisões do redesign estão em [analise/REDESIGN.md](analise/REDESIGN.md).

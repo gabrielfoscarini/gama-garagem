@@ -6,10 +6,9 @@
 
 ### Navegação da oficina
 
-A interface em uso desde 04/12/2026 reúne as telas internas em cinco menus no topo. Clique no ícone ou no nome do grupo para abrir a lista e selecione a tela desejada. A faixa verde acima do ícone identifica o grupo da tela atual. Pelo teclado, use **Tab** para percorrer os controles, **Enter** para abrir ou selecionar e **Esc** para fechar a lista.
+A interface em uso desde 04/12/2026 reúne as telas internas em cinco menus no topo. Clique no ícone ou no nome do grupo para abrir a lista e selecione a tela desejada. <span style="color:var(--gama-revisao, #ad283c)">Um sublinhado verde abaixo do ícone identifica o grupo da tela atual. Os cinco ícones são desenhos vetoriais de traço fino, que acompanham a cor do menu.</span> Pelo teclado, use **Tab** para percorrer os controles, **Enter** para abrir ou selecionar e **Esc** para fechar a lista.
 
-Imagem anterior à remoção do menu Veículos (11/12); recapturar
-![[Anexos/Entrega/menu-superior.png|Barra superior da oficina com Cadastros aberto e Serviços selecionado]]
+![[Anexos/Entrega/menu-superior.png|Barra superior da oficina com o menu Cadastros aberto: Clientes, Fornecedores, Peças e produtos e Serviços]]
 
 | Menu | Telas | Quem vê as opções |
 |---|---|---|
@@ -23,19 +22,52 @@ Grupos sem opções para o perfil ficam ocultos. A conta de exibição abre dire
 
 Na ficha de **Clientes**, a aba **Veículos** reúne os veículos vinculados. Nela, o atendente pode cadastrar e editar placa, modelo e tipo; buscar outro cliente para transferir a titularidade; e excluir um veículo do cadastro. A exclusão preserva o histórico de titulares e ordens de serviço, mas retira o veículo das listas de seleção.
 
+<span style="color:var(--gama-revisao, #ad283c)">A lista de **Clientes** filtra enquanto se digita o nome, sem botão de busca. Cada cliente ocupa uma linha com o telefone e uma segunda linha de contexto: quantidade de veículos, atendimentos em aberto e data da última visita (com o ano, quando não for o ano corrente). A linha inteira abre a ficha, pelo clique ou pela tecla Enter.</span>
+
 ### Área de trabalho e janelas
 
 Após o login, a equipe vê o nome **GaMa Garagem** no centro da área de trabalho. Cada opção do menu abre uma janela interna. Arraste a barra de título para mover a janela ou o canto inferior direito para redimensioná-la. Os controles da barra permitem minimizar, maximizar, restaurar e fechar. Uma janela minimizada conserva o formulário e pode ser recuperada pelo botão na parte inferior.
 
-![[Anexos/Entrega/mesa-operacional.png|Janela de serviços e opções do menu Operacional]]
+![[Anexos/Entrega/mesa-operacional.png|Área de trabalho logo após o login, com a marca GaMa Garagem ao centro]]
 
 Em **Abertura de OS**, registre a entrada do veículo. **Consulta de OS** abre a ficha do atendimento escolhido. Em **Fechamento de OS**, selecione a ordem para conferir a execução e registrar a conclusão ou entrega. Em **Orçamentos**, selecione a OS para consultar versões, preparar a proposta e acompanhar a decisão.
+
+### Identidade visual · 14/12/2026
+
+<span style="color:var(--gama-revisao, #ad283c)">A revisão de 14/12/2026 substituiu a aparência genérica por uma identidade de oficina, sem alterar menus, janelas ou fluxos. O arquivo de referência visual está no Figma: [GaMa Garagem — Interface da oficina](https://www.figma.com/design/TqEjUZAIy0RevPw71fKOMI).</span>
+
+| Elemento | Padrão |
+|---|---|
+| Cromo das janelas e cabeçalhos | Grafite `#2b312c`, título em caixa alta |
+| Fundo das janelas · mesa | Papel `#fbfbf9` · `#eef1ee` |
+| Marca, login e faixa superior | Verde da marca `#20583f`, preservado |
+| Ação principal | Âmbar `#a05f12`, em um único botão por tela |
+| Texto principal · secundário | `#22261f` · `#5f655b` (contraste mínimo de 4,9:1) |
+| Números, placas, códigos e telefones | Fonte monoespaçada, alinhada à direita nas tabelas |
+| Cantos e sombras | Cantos de 3 px, sem sombra decorativa |
+| Abas | Sublinhado grafite na aba ativa, nunca âmbar |
+
+<span style="color:var(--gama-revisao, #ad283c)">As quantidades aparecem no formato brasileiro, sem casas decimais falsas: 10 e 2,5, nunca 10.000. No recebimento, as colunas **Comprado**, **Já recebido**, **Pendente** e **Chegou agora** separam as quantidades por rótulo e alinhamento; o campo de entrada fica destacado por uma divisória, não por cor. No painel da recepção, a etapa é lida pelo texto, com uma faixa de cor apenas como reforço.</span>
+
+![[Anexos/Entrega/redesign/02-clientes.png|Lista de clientes com busca instantânea e linha de contexto]]
+![[Anexos/Entrega/redesign/03-veiculos-do-cliente.png|Aba Veículos da ficha do cliente com histórico de titulares]]
+![[Anexos/Entrega/redesign/04-orcamento.png|Orçamento com versão, situação e total no topo]]
+![[Anexos/Entrega/redesign/05-ordem-de-servico.png|Ficha da ordem de serviço]]
+![[Anexos/Entrega/redesign/06-recebimento-parcial.png|Recebimento parcial com comprado, já recebido, pendente e chegou agora]]
+![[Anexos/Entrega/redesign/07-estoque.png|Saldos de estoque com códigos e quantidades em monoespaçado]]
+![[Anexos/Entrega/redesign/08-relatorio-compras.png|Relatório de compras recebidas com total do período]]
+![[Anexos/Entrega/redesign/09-relatorio-os.png|Relatório de OS concluídas]]
+![[Anexos/Entrega/redesign/10-proposta-publica-360.png|Proposta pública em tela de celular de 360 px]]
+![[Anexos/Entrega/redesign/11-painel-recepcao-1920.png|Painel da recepção em 1920 por 1080]]
+![[Anexos/Entrega/redesign/01-login.png|Tela de login]]
 
 ### Abertura de orçamento
 
 Em **Operacional → Orçamentos**, selecione a OS. A primeira seção, **Dados do cliente**, apresenta o titular do atendimento, a placa, o veículo e a queixa, conforme o perfil. Em **Produto**, pesquise pelo nome ou código, selecione a peça e informe quantidade e preço. Em **Serviço**, pesquise pela descrição e informe o valor do serviço.
 
 Cada inclusão ou remoção atualiza o rascunho da OS no banco. Ao trocar de aba ou reabrir a janela, os itens continuam separados por categoria. O botão **Enviar para decisão** encaminha a proposta completa, com produtos e serviços, para aprovação.
+
+<span style="color:var(--gama-revisao, #ad283c)">Uma faixa no topo do orçamento mantém a versão, a situação e o total proposto visíveis enquanto se trabalha nas abas **Produto** e **Serviço**.</span>
 
 ### Veículo e proprietários
 

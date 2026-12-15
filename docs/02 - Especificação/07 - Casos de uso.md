@@ -22,7 +22,7 @@
 |---|---|
 | Ator | Administrador; atendente nos cadastros permitidos |
 | Pré-condição | Usuário ativo e permissão |
-| Fluxo principal | Escolher cadastro; preencher dados; validar; salvar e consultar. Ao trocar proprietário, fechar período anterior e registrar novo titular sem alterar as OS passadas. |
+| Fluxo principal | Escolher cadastro; preencher dados; validar; salvar e consultar. <span style="color:var(--gama-revisao, #ad283c)">Na lista de clientes, filtrar pelo nome enquanto digita e abrir a ficha pela linha do cliente.</span> Ao trocar proprietário, fechar período anterior e registrar novo titular sem alterar as OS passadas. |
 | Alternativas e exceções | Recusar campos obrigatórios vazios, placa ou código duplicado na oficina. |
 | Pós-condição | Registro disponível na oficina. |
 | Rastreabilidade | <span style="color:var(--gama-revisao, #ad283c)">RF01–RF02, RF04–RF08 / RN01–RN04, RN18, RN33</span> |
