@@ -1,9 +1,9 @@
 <div class="caminho">Oficina / {{config.titulo}}</div>
 @if(acao.erro()){<p role="alert" class="erro">{{acao.erro()}}</p>}
 @if(acao.aviso()){<p role="status" class="sucesso">{{acao.aviso()}}</p>}
-<header class="cabecalho"><h1>{{config.titulo}}</h1>@if(perfil!=='MECANICO' && secao!=='oficina'){<button class="primario" (click)="editar()">{{config.novo}}</button>}</header>
-<section class="cartao">@if(secao!=='oficina'){<div class="filtro"><label class="rotulo" for="busca-cadastro">Buscar</label>
-<input type="search" id="busca-cadastro" [placeholder]="'Filtrar ' + config.titulo.toLocaleLowerCase()" [(ngModel)]="busca"></div>}
+<header class="cabecalho"><h1>{{config.titulo}}</h1>@if(perfil!=='MECANICO' && secao!=='oficina'){<button [class.primario]="!editando()" [class.secundario]="editando()" (click)="editar()">{{config.novo}}</button>}</header>
+<section class="cartao">@if(secao!=='oficina'){<div class="filtro"><label class="rotulo" [for]="idBusca">Buscar</label>
+<input type="search" [id]="idBusca" [placeholder]="'Filtrar ' + config.titulo.toLocaleLowerCase()" [(ngModel)]="busca"></div>}
 <div class="rolagem"><table><thead><tr>@for(c of camposVisiveis;track c.chave){<th [class.numero]="c.tipo==='number'">{{c.titulo}}</th>}@if(perfil!=='MECANICO'){<th>Ações</th>}</tr></thead><tbody>
 @for(r of linhas;track r['id']){<tr>@for(c of camposVisiveis;track c.chave){<td [class.mono]="c.chave==='codigo'" [class.numero]="c.tipo==='number'">{{c.tipo==='checkbox'?(r[c.chave]?'Sim':'Não'):r[c.chave]??'—'}}</td>}
 @if(perfil!=='MECANICO'){<td><button class="texto" (click)="editar(r)">Editar</button></td>}</tr>}

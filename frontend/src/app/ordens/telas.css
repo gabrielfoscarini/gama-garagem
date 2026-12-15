@@ -1,7 +1,7 @@
 :host { display: block; }
 h2 { font-size: 1.05rem; margin: 0 0 .8rem; }
 h3 { font-size: .95rem; margin: 0 0 .6rem; }
-select, textarea { width: 100%; min-height: 2.5rem; border: 1px solid var(--linha-forte); border-radius: var(--raio); background: #fff; padding: .55rem .7rem; font: inherit; color: inherit; }
+select, textarea { width: 100%; min-height: 2.5rem; border: 1px solid var(--borda-campo); border-radius: var(--raio); background: #fff; padding: .55rem .7rem; font: inherit; color: inherit; }
 textarea { min-height: 5rem; resize: vertical; }
 button, input, select, textarea { max-width: 100%; }
 button { overflow-wrap: anywhere; }

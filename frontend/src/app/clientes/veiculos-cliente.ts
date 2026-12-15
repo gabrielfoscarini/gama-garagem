@@ -24,7 +24,7 @@ interface ClienteBusca { id: number; nome: string | null; }
 <section class="cartao"><h2>Atendimentos deste veículo</h2>@for(r of h.ordens;track r['id']){<p>OS #{{r['numero']}} · {{r['nomeCliente']}} · {{r['situacao']}}</p>}@empty{<p>Nenhum atendimento registrado.</p>}</section>
 <button (click)="historico.set(null)">Fechar histórico</button>}
     @if(exclusao; as v){<div class="cartao ficha"><p>Excluir {{v.placa}} do cadastro? O histórico de atendimentos será preservado.</p>
-      <div class="acoes"><button type="button" class="primario" (click)="excluir(v)">Confirmar exclusão</button><button type="button" (click)="exclusao=null">Cancelar</button></div></div>}
+      <div class="acoes"><button type="button" class="secundario" (click)="excluir(v)">Confirmar exclusão</button><button type="button" (click)="exclusao=null">Cancelar</button></div></div>}
     @if(transferencia; as v){<form class="cartao ficha" (ngSubmit)="transferir(v)">
       <h3>Transferir {{v.placa}}</h3><label>Buscar novo titular<input name="buscaCliente" [(ngModel)]="buscaCliente"></label>
       <button type="button" (click)="buscarClientes()">Buscar clientes</button>

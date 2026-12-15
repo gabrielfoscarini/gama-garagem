@@ -61,3 +61,23 @@ it('adiciona ao rascunho, substitui linha e envia para decisão',async()=>{
   await tela.enviarOrcamento();
   expect(api.post).toHaveBeenLastCalledWith('/os/5/propostas',expect.objectContaining({enviar:true,linhas:[expect.objectContaining({catalogoId:3})]}));
 });
+
+it('usa um único destaque âmbar no orçamento editável', async () => {
+  const linha = {id:12,tipo:'PECA',catalogoId:3,quantidade:1,precoUnitario:4,subtotal:4,substituiId:null,
+    vigente:false,bloqueada:false,executadoEm:null,versaoId:1,descricao:'Filtro',saldo:0};
+  const os = {id:5,numero:'5',situacao:'ABERTA',modelo:'Gol',placa:'ABC1234',cliente:'Ana',queixa:'x',quilometragem:1,
+    diagnostico:null,totalAprovado:0,linhas:[linha],eventos:[],
+    propostas:[{id:1,numero:1,tipo:'INICIAL',situacao:'RASCUNHO',totalAnterior:0,totalProposto:4,criacao:'',envio:null,decisao:null,linhas:[linha]}]};
+  const api = {get: vi.fn(async (p: string) => p === '/os/5' ? os : []), post: vi.fn()};
+  TestBed.configureTestingModule({providers:[{provide:OficinaApi,useValue:api}]});
+  const fixture = TestBed.createComponent(OrdensTela);
+  fixture.componentInstance.perfil = 'ATENDENTE';
+  await fixture.componentInstance.carregar(5);
+  fixture.componentInstance.aba.set('proposta');
+  fixture.componentInstance.trocarPainel('PECA');
+  await fixture.whenStable();
+  const ambar = [...fixture.nativeElement.querySelectorAll('.primario')].map((b: HTMLElement) => b.textContent?.trim());
+  expect(ambar).toEqual(['Enviar para decisão']);
+  expect(fixture.nativeElement.textContent.match(/R\$\s?4,00/g)?.length ?? 0).toBeGreaterThan(0);
+  expect(fixture.nativeElement.textContent).not.toContain('Total proposto');
+});

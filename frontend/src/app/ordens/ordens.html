@@ -1,14 +1,14 @@
 <div class="caminho">Oficina / Ordens de serviço</div>
 @if(acao.erro()){<p class="erro" role="alert">{{acao.erro()}}</p>}@if(acao.aviso()){<p class="sucesso">{{acao.aviso()}}</p>}
 @if(!os()){
-<header class="cabecalho"><h1>{{novo?'Entrada do veículo':tituloConsulta}}</h1>@if(atendimento && (modo==='ordens' || modo==='abrir-os')){<button class="primario" (click)="novo=!novo">{{novo?'Voltar':'Abrir OS'}}</button>}</header>
+<header class="cabecalho"><h1>{{novo?'Entrada do veículo':tituloConsulta}}</h1>@if(atendimento && (modo==='ordens' || modo==='abrir-os')){<button [class.primario]="!novo" [class.secundario]="novo" (click)="novo=!novo">{{novo?'Voltar':'Abrir OS'}}</button>}</header>
 @if(novo){<section class="cartao"><label>Veículo e cliente do atendimento<select [(ngModel)]="veiculoId"><option [ngValue]="null">Selecione um veículo</option>@for(v of veiculos();track v.id){<option [ngValue]="v.id">{{v.modelo}} · {{v.placa}} · {{v.nomeCliente}}</option>}</select></label><label>Quilometragem<input type="number" min="0" [(ngModel)]="quilometragem"></label><label>Queixa do cliente<textarea [(ngModel)]="queixa"></textarea></label><button class="primario" [disabled]="!veiculoId||!queixa.trim()||acao.ocupado()" (click)="criar()">Registrar entrada</button></section>}
-@else{<section class="cartao">@if(modo==='orcamentos'){<p>Selecione uma OS para preparar ou consultar seu orçamento.</p>}@if(modo==='fechar-os'){<p>Selecione a OS para conferir a execução, concluir o serviço ou registrar a entrega.</p>}<div class="filtro"><label class="rotulo" for="busca-os">Buscar</label>
-<input type="search" id="busca-os" placeholder="Número, veículo, placa ou cliente" [(ngModel)]="busca"></div>
+@else{<section class="cartao">@if(modo==='orcamentos'){<p>Selecione uma OS para preparar ou consultar seu orçamento.</p>}@if(modo==='fechar-os'){<p>Selecione a OS para conferir a execução, concluir o serviço ou registrar a entrega.</p>}<div class="filtro"><label class="rotulo" [for]="idBusca">Buscar</label>
+<input type="search" [id]="idBusca" placeholder="Número, veículo, placa ou cliente" [(ngModel)]="busca"></div>
 <table><tr><th>OS</th><th>Veículo</th><th>Etapa</th><th>Abertura</th></tr>
 @for(r of lista();track r.id){@if((r.numero+' '+r.modelo+' '+(r.placa??'')+' '+(r.cliente??'')).toLowerCase().includes(busca.toLowerCase())){<tr><td><button class="texto mono" (click)="abrir(r.id)">#{{r.numero}}</button></td><td>{{r.modelo}} @if(r.placa){<span class="placa">{{r.placa}}</span>}</td><td>{{situacao(r.situacao)}}</td><td class="mono">{{instante(r.abertura)}}</td></tr>}}@empty{<tr><td colspan="4">Nenhuma OS aberta.</td></tr>}</table></section>}
 }@else if(os();as o){<header class="cabecalho"><div><h1>OS #{{o.numero}}</h1><p>{{o.cliente}} {{o.modelo}} · {{situacao(o.situacao)}}</p></div><div class="acoes"><button (click)="acao.executar(atualizarAtendimento)">Atualizar atendimento</button>@if(documento){<a routerLink="/oficina/ordens">Voltar à consulta</a>}@else{<button (click)="voltar()">Voltar à consulta</button>}</div></header>
-<div class="abas" aria-label="Seções do atendimento">@for(a of [['resumo','Atendimento'],['proposta','Orçamento e decisão'],['execucao','Execução e entrega'],['fotos','Fotos e checklist'],['historico','Histórico']];track a[0]){<button [attr.aria-current]="aba()===a[0] ? 'page' : null" (click)="aba.set(a[0])">{{a[1]}}</button>}</div>
+<nav class="abas" aria-label="Seções do atendimento">@for(a of [['resumo','Atendimento'],['proposta','Orçamento e decisão'],['execucao','Execução e entrega'],['fotos','Fotos e checklist'],['historico','Histórico']];track a[0]){<button [attr.aria-current]="aba()===a[0] ? 'page' : null" (click)="aba.set(a[0])">{{a[1]}}</button>}</nav>
 @switch(aba()){
 @case('resumo'){<section class="cartao"><h2>Entrada do veículo</h2><p>{{o.quilometragem}} km · {{o.queixa}}</p><h2>Diagnóstico</h2>@if(tecnico&&o.situacao==='ABERTA'){<textarea aria-label="Diagnóstico" [(ngModel)]="diagnostico"></textarea><button (click)="gravar('/diagnostico',{diagnostico},true)">Salvar diagnóstico</button>}@else{<p>{{o.diagnostico || 'Aguardando diagnóstico.'}}</p>}</section>}
 @case('proposta'){
@@ -16,12 +16,12 @@
 @if(rascunho;as r){<p class="faixa-orcamento"><span>Versão {{r.numero}}</span>
 <span class="estado">{{situacao(r.situacao)}}</span>
 <strong class="mono">{{reais(r.totalProposto)}}</strong></p>}
-<div class="abas" aria-label="Seções do orçamento">
+<nav class="abas" aria-label="Seções do orçamento">
 <button [attr.aria-current]="painel==='DADOS' ? 'page' : null" (click)="trocarPainel('DADOS')">Dados do cliente</button>
 <button [attr.aria-current]="painel==='PECA' ? 'page' : null" (click)="trocarPainel('PECA')">Produto</button>
-<button [attr.aria-current]="painel==='SERVICO' ? 'page' : null" (click)="trocarPainel('SERVICO')">Serviço</button></div>
+<button [attr.aria-current]="painel==='SERVICO' ? 'page' : null" (click)="trocarPainel('SERVICO')">Serviço</button></nav>
 @if(painel==='DADOS'){
-<dl>@if(atendimento){<dt>Cliente do atendimento</dt><dd>{{o.cliente || 'Nome não informado'}}</dd><dt>Placa</dt><dd>{{o.placa}}</dd>}
+<dl>@if(atendimento){<dt>Cliente do atendimento</dt><dd>{{o.cliente || 'Nome não informado'}}</dd><dt>Placa</dt><dd>@if(o.placa){<span class="placa">{{o.placa}}</span>}</dd>}
 <dt>Veículo</dt><dd>{{o.modelo}}</dd><dt>Queixa</dt><dd>{{o.queixa}}</dd></dl>
 }@else{
 @if(editavel){<label>Pesquisar {{tipo==='PECA'?'produto':'serviço'}}<input type="search" [(ngModel)]="filtroItem" (ngModelChange)="catalogoId=null" placeholder="Digite para filtrar"></label>
@@ -30,13 +30,13 @@
 <div class="campos">@if(tipo==='PECA'){<label>Quantidade<input type="number" min="0.001" step="0.001" [(ngModel)]="quantidade"></label>}
 <label>Preço unitário (R$)<input type="number" min="0" step="0.01" [(ngModel)]="preco"></label></div>
 @if(o.situacao!=='ABERTA'){<label>Aplicar item como<select [(ngModel)]="substituiId"><option [ngValue]="null">Adicionar item ao orçamento</option>@for(l of o.linhas;track $index){@if(l.tipo===tipo&&l.vigente&&!l.executadoEm){<option [ngValue]="l.id">Substituir {{l.descricao}}</option>}}</select></label>}
-<button class="primario" [disabled]="acao.ocupado() || !catalogoId || preco==null || preco<0 || (tipo==='PECA' && !(quantidade>0))" (click)="adicionar()">Adicionar {{tipo==='PECA'?'produto':'serviço'}}</button>}
+<button class="secundario" [disabled]="acao.ocupado() || !catalogoId || preco==null || preco<0 || (tipo==='PECA' && !(quantidade>0))" (click)="adicionar()">Adicionar {{tipo==='PECA'?'produto':'serviço'}}</button>}
 <h3>{{tipo==='PECA'?'Produtos':'Serviços'}} {{editavel?'do rascunho':'da proposta'}}</h3>
-@for(l of itensDoPainel;track l.id){<p>{{l.descricao}} · {{l.quantidade}} × {{reais(l.precoUnitario)}} · {{reais(l.subtotal)}} @if(editavel){<button class="texto" [disabled]="acao.ocupado()" (click)="remover(l)">Remover</button>}</p>}@empty{<p>Nenhum item nesta aba.</p>}
+@for(l of itensDoPainel;track l.id){<p>{{l.descricao}} · <span class="mono">{{l.quantidade}} × {{reais(l.precoUnitario)}} · {{reais(l.subtotal)}}</span> @if(editavel){<button class="texto" [disabled]="acao.ocupado()" (click)="remover(l)">Remover</button>}</p>}@empty{<p>Nenhum item nesta aba.</p>}
 }
-@if(rascunho;as r){<p>Total proposto <strong>{{reais(r.totalProposto)}}</strong></p>
+@if(rascunho){
 @if(editavel){<button class="primario" [disabled]="acao.ocupado()" (click)="enviarOrcamento()">Enviar para decisão</button>}}</section>
-@if(painel==='DADOS'){<section class="cartao"><h2>Histórico e decisões</h2><p>Total aprovado vigente <strong>{{reais(o.totalAprovado)}}</strong></p>@for(p of versoesDecididasOuEnviadas;track p.id){<article><h3>Versão {{p.numero}} · {{situacao(p.situacao)}}</h3><p>Anterior {{reais(p.totalAnterior)}} · Proposto {{reais(p.totalProposto)}}</p>@for(l of p.linhas;track $index){<p>{{l.descricao}} · {{l.quantidade}} × {{reais(l.precoUnitario)}} · {{reais(l.subtotal)}}</p>}
+@if(painel==='DADOS'){<section class="cartao"><h2>Histórico e decisões</h2><p>Total aprovado vigente <strong class="mono">{{reais(o.totalAprovado)}}</strong></p>@for(p of versoesDecididasOuEnviadas;track p.id){<article><h3>Versão {{p.numero}} · {{situacao(p.situacao)}}</h3><p>Anterior <span class="mono">{{reais(p.totalAnterior)}}</span> · Proposto <span class="mono">{{reais(p.totalProposto)}}</span></p>@for(l of p.linhas;track $index){<p>{{l.descricao}} · <span class="mono">{{l.quantidade}} × {{reais(l.precoUnitario)}} · {{reais(l.subtotal)}}</span></p>}
 @if(p.decisao;as d){<p>{{situacao(d.resposta)}} · {{d.meio}} · {{instante(d.respondidaEm)}} · {{d.respondente}}</p>}
 @if(p.situacao==='ENVIADA'&&atendimento){<label>Validade do link em horas<input type="number" min="1" [(ngModel)]="validade"></label><button (click)="gerar(p)">Gerar link individual</button>@if(link()&&versaoLink===p.id){<label>Link da proposta<input readonly [value]="link()"></label><button (click)="copiar()">Copiar link</button>}
 <h3>Registrar resposta recebida</h3><div class="campos"><label>Respondente<input [(ngModel)]="respondente"></label><label>Meio<input [(ngModel)]="meio"></label><label>Data e hora<input type="datetime-local" [(ngModel)]="hora"></label></div><button (click)="decidir(p,'APROVADA')" [disabled]="!respondente.trim()||!hora">Registrar aprovação</button> <button (click)="decidir(p,'RECUSADA')" [disabled]="!respondente.trim()||!hora">Registrar recusa</button>}</article>}@empty{<p>Nenhuma proposta enviada.</p>}</section>}}
