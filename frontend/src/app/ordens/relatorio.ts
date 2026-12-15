@@ -18,12 +18,16 @@ interface Relatorio { registros: { numero: string; cliente: string | null; model
     </form>
     @if (acao.erro()) { <p class="erro" role="alert">{{ acao.erro() }}</p> }
     @if (resultado(); as r) {
-      <section class="os-cartao"><div class="entre"><h2>Resultados · {{ periodo() }}</h2><strong>Total {{ reais(r.total) }}</strong><button (click)="exportar(r)">Exportar para Excel</button></div>
+      <section class="os-cartao"><div class="entre"><h2>Resultados · {{ periodo() }}</h2>
+        <button class="secundario" (click)="exportar(r)">Exportar para Excel</button></div>
+        <p class="total-relatorio">Total do período <strong class="mono">{{ reais(r.total) }}</strong></p>
         @if (r.registros.length) {
-          <div class="rolagem"><table><thead><tr><th>OS</th><th>Conclusão</th><th>Cliente</th><th>Veículo</th><th>Peças</th><th>Serviços</th><th>Total</th></tr></thead>
+          <div class="rolagem"><table><thead><tr><th>OS</th><th>Conclusão</th><th>Cliente</th><th>Veículo</th>
+            <th class="numero">Peças</th><th class="numero">Serviços</th><th class="numero">Total</th></tr></thead>
             <tbody>@for (linha of r.registros; track linha.numero) {
-              <tr><td>{{ numeroOS(linha.numero) }}</td><td>{{ instante(linha.conclusao) }}</td><td>{{ linha.cliente || '—' }}</td>
-                <td>{{ linha.modelo }}</td><td>{{ reais(linha.pecas) }}</td><td>{{ reais(linha.servicos) }}</td><td>{{ reais(linha.total) }}</td></tr>
+              <tr><td class="mono">{{ numeroOS(linha.numero) }}</td><td class="mono">{{ instante(linha.conclusao) }}</td><td>{{ linha.cliente || '—' }}</td>
+                <td>{{ linha.modelo }}</td><td class="numero">{{ reais(linha.pecas) }}</td><td class="numero">{{ reais(linha.servicos) }}</td>
+                <td class="numero">{{ reais(linha.total) }}</td></tr>
             }</tbody></table></div>
         } @else { <p>Nenhuma OS concluída no período.</p> }
       </section>

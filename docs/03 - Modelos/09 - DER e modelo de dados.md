@@ -209,3 +209,5 @@ O modelo integral está no **Anexo A — DER completo**. Os três recortes acima
 ### Vínculos da decisão
 
 <span style="color:var(--gama-revisao, #ad283c)">Guardar somente o hash do token. Uma versão admite reemissão com revogação do link anterior e no máximo uma decisão. Na origem LINK, registrar link, nome informado em respondente, CPF, e-mail e versão das condições. O usuário interno da decisão e do evento é opcional para resposta externa e obrigatório para registro manual. A TV consulta OS e veículo.</span>
+
+<span style="color:var(--gama-revisao, #ad283c)">A migration V9 cria o índice `ordem_por_cliente` em `ordem_servico(cliente_atendimento_id, abertura)`. Ele atende às contagens de atendimentos e à última visita mostradas na lista de clientes. As migrations V1 a V8 não foram alteradas.</span>

@@ -2,6 +2,7 @@ import { Component, Input, OnInit, computed, inject, signal } from '@angular/cor
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { menuOficina } from './menu-oficina';
+import { icones } from './icones';
 import { NavigationStart, Router, RouterLink } from '@angular/router';
 import { Cadastros } from './cadastros/cadastros';
 import { OrdensTela } from './ordens/ordens';
@@ -27,6 +28,7 @@ export class App implements OnInit {
   @Input() documento?: string;
   @Input() secao = '';
   readonly menuAberto = signal<string | null>(null);
+  readonly icones = icones;
   readonly grupos = computed(() => {
     const perfil = this.sessao()?.perfil;
     if (!perfil) return [];

@@ -15,7 +15,10 @@
           <button #botao type="button" class="menu-botao" [class.grupo-atual]="grupoAtual === grupo.id"
             [attr.aria-expanded]="menuAberto() === grupo.id" [attr.aria-controls]="'menu-' + grupo.id"
             (click)="alternarMenu(grupo.id)">
-            <img [src]="'/icones-menu/' + grupo.id + '.png'" alt="" width="31" height="31">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              @for(traco of icones[grupo.id]; track traco){<path [attr.d]="traco"/>}
+            </svg>
             <span>{{grupo.nome}}</span><i class="seta-menu" aria-hidden="true"></i>
           </button>
           <ul class="menu-opcoes" [id]="'menu-' + grupo.id" [hidden]="menuAberto() !== grupo.id">

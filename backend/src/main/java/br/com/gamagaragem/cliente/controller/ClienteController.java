@@ -19,9 +19,10 @@ public class ClienteController {
         this.service = service;
     }
 
-    public record Resumo(int id, String nome, String telefone) {
-        static Resumo de(ClienteResposta cliente) {
-            return new Resumo(cliente.id(), cliente.nome(), cliente.telefone());
+    public record Resumo(int id, String nome, String telefone, int veiculos, int ordensAbertas, String ultimaVisita) {
+        static Resumo de(ClienteResposta cliente, ContagemCliente contagem) {
+            return new Resumo(cliente.id(), cliente.nome(), cliente.telefone(),
+                contagem.veiculos(), contagem.ordensAbertas(), contagem.ultimaVisita());
         }
     }
 
@@ -30,7 +31,11 @@ public class ClienteController {
     @GetMapping
     public Lista listar(@RequestParam(defaultValue = "") String nome, @RequestParam(defaultValue = "0") int pagina) {
         var resultado = service.listar(nome, pagina);
-        return new Lista(resultado.map(Resumo::de).getContent(), resultado.getTotalElements(), resultado.getTotalPages());
+        var contagens = service.contagens(resultado.getContent().stream().map(ClienteResposta::id).toList());
+        var clientes = resultado.getContent().stream()
+            .map(cliente -> Resumo.de(cliente, contagens.getOrDefault(cliente.id(), ContagemCliente.VAZIA)))
+            .toList();
+        return new Lista(clientes, resultado.getTotalElements(), resultado.getTotalPages());
     }
 
     @GetMapping("/{id}")

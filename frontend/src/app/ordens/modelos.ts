@@ -44,6 +44,9 @@ export interface OrcamentoPublico {
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const horario = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 export const reais = (valor: number) => moeda.format(valor);
+const numero = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 });
+/** Quantidade em português, sem casas decimais falsas: 10 e não 10.000, que se leria dez mil. */
+export const quantidade = (valor: number | null | undefined) => valor == null ? '—' : numero.format(Number(valor));
 export const instante = (valor: string | null) => valor ? horario.format(new Date(valor)) : '—';
 export function dataLocal(data: Date): string {
   return [data.getFullYear(), String(data.getMonth() + 1).padStart(2, '0'), String(data.getDate()).padStart(2, '0')].join('-');

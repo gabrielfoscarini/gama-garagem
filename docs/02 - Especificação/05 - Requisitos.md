@@ -40,9 +40,12 @@
 | RNF05 | Armazenar credenciais com hash de senha apropriado, sem texto puro | Revisão da implementação de autenticação |
 | RNF06 | Permitir manter modelos e documentos em formato editável | Abrir o caderno e os diagramas no Obsidian |
 | RNF07 | Proteger dados pessoais e anexos | Verificar HTTPS, perfis, minimização, controle de acesso, cópia de segurança e política de retenção |
+| <span style="color:var(--gama-revisao, #ad283c)">RNF08</span> | <span style="color:var(--gama-revisao, #ad283c)">Manter a interface legível e operável pelo teclado: contraste de 4,5:1 no texto e 3:1 nas bordas de campo, foco visível e informação que não dependa só de cor</span> | <span style="color:var(--gama-revisao, #ad283c)">Medir o contraste da paleta e percorrer as telas com Tab e Enter</span> |
 
 ### Requisitos acrescentados ao escopo projetado
 
 <span style="color:var(--gama-revisao, #ad283c)">RF24 — Emitir e copiar link individual para proposta enviada. RF25 — Consultar a versão e registrar a decisão do cliente com identificação, valor e data. RF26 — Exibir o andamento dos atendimentos na TV da recepção.</span>
 
 <span style="color:var(--gama-revisao, #ad283c)">RF16 e RF19 permitem saída com saldo negativo após aviso e confirmação do responsável. RF09–RF11 distinguem registro da compra e recebimentos parciais ou integrais.</span>
+
+<span style="color:var(--gama-revisao, #ad283c)">RF27 — Listar clientes com quantidade de veículos ativos, atendimentos em aberto e data da última visita, filtrando enquanto se digita o nome.</span>

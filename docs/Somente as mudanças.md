@@ -1,5 +1,16 @@
 # Somente as mudanças
 
+### Redesign da interface · 14/12/2026
+
+- Identidade visual — grafite, papel e âmbar sobre o verde da marca; ícones vetoriais; cantos retos; números em monoespaçado. [[08 - Protótipos#Identidade visual · 14/12/2026|Ver padrões e telas]].
+- Clientes — busca enquanto se digita; cada linha mostra veículos, atendimentos em aberto e última visita; a linha abre a ficha.
+- API — `GET /api/v1/clientes` devolve `veiculos`, `ordensAbertas` e `ultimaVisita`. A V9 cria o índice `ordem_por_cliente` para essas contagens.
+- Orçamento — versão, situação e total ficam fixos no topo; um único botão âmbar por tela.
+- Recebimento — colunas Comprado, Já recebido, Pendente e Chegou agora; quantidades no formato brasileiro.
+- Painel da recepção — etapa identificada por texto, com faixa de cor como reforço; título maior para leitura a distância.
+- Acessibilidade — contraste de texto e bordas revisado, foco visível nas áreas escuras, rótulos sem identificadores repetidos.
+- Testes — 30 testes de backend e 33 casos de frontend.
+
 ### Revisão de 12/12/2026
 
 - Histórico do veículo — na ficha do cliente, o botão Histórico mostra titulares, períodos, responsável e OS.

@@ -5,8 +5,10 @@ import { OficinaApi } from '../oficina-api';
 import { Operacao, Ordem, ResumoOS, Veiculo, Peca, Servico, LinhaEntrada, Linha, Proposta, reais, instante, situacao, agoraLocal } from './modelos';
 
 interface Evidencias { fotos:{id:number;legenda:string;momento:string;data:string;autor:string}[]; itens:{id:number;momento:string;item:string;resposta:string;autor:string}[]; }
+let campos = 0;
 @Component({selector:'app-ordens',imports:[FormsModule,RouterLink],templateUrl:'./ordens.html',styleUrl:'./telas.css'})
 export class OrdensTela implements OnInit {
+  readonly idBusca = 'busca-' + (++campos);
   @Input() modo='ordens';
   get tituloConsulta(){return this.modo==='orcamentos'?'Orçamentos':this.modo==='fechar-os'?'Fechamento de OS':'Ordens de serviço';}
   @Input() documento?: string;

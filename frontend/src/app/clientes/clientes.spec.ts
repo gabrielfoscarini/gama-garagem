@@ -12,6 +12,118 @@ describe('Clientes', () => {
     TestBed.configureTestingModule({ imports: [ClientesTela], providers: [{ provide: OficinaApi, useValue: api }] });
   });
 
+  const resumo = (dados: Partial<Record<string, unknown>>) =>
+    ({ id: 1, nome: 'Cliente', telefone: null, veiculos: 0, ordensAbertas: 0, ultimaVisita: null, ...dados });
+
+  it('resume a frota, os atendimentos em aberto e a última visita em uma linha', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    expect(tela.componentInstance.contexto(resumo({ veiculos: 2, ordensAbertas: 1, ultimaVisita: '2026-11-28' })))
+      .toBe('2 veículos · 1 atendimento em aberto · esteve aqui em 28/11');
+    expect(tela.componentInstance.contexto(resumo({ veiculos: 1, ordensAbertas: 2, ultimaVisita: '2026-12-04' })))
+      .toBe('1 veículo · 2 atendimentos em aberto · esteve aqui em 04/12');
+  });
+
+  it('não deixa separador solto no cliente sem veículo e sem atendimento', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    const linha = tela.componentInstance.contexto(resumo({}));
+    expect(linha).toBe('Sem veículo cadastrado');
+    expect(linha).not.toContain(' ·  · ');
+    expect(linha.trim().endsWith('·')).toBe(false);
+  });
+
+  it('não escreve "undefined" quando a API não traz as contagens', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    const antigo = { id: 9, nome: 'Cliente de API antiga', telefone: '45 3277-1180' } as never;
+    const linha = tela.componentInstance.contexto(antigo);
+    expect(linha).toBe('Sem veículo cadastrado');
+    expect(linha).not.toContain('undefined');
+    expect(linha).not.toContain('NaN');
+  });
+
+  it('consulta ao digitar, sem botão, e sempre a partir da primeira página', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    api.listar.mockClear();
+    tela.componentInstance.pagina.set(3);
+    vi.useFakeTimers();
+    try {
+      tela.componentInstance.filtrar('ana');
+      expect(api.listar).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(400);
+      expect(api.listar).toHaveBeenCalledWith('ana', 0);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('descarta a resposta antiga que chega depois da mais recente', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    let liberarAntiga!: (v: unknown) => void;
+    let liberarNova!: (v: unknown) => void;
+    api.listar
+      .mockImplementationOnce(() => new Promise(resolve => { liberarAntiga = resolve; }))
+      .mockImplementationOnce(() => new Promise(resolve => { liberarNova = resolve; }));
+    const antiga = tela.componentInstance.carregar('a', 0);
+    const nova = tela.componentInstance.carregar('ab', 0);
+    liberarNova({ clientes: [resumo({ id: 2, nome: 'Resultado novo' })], total: 1, paginas: 1 });
+    await nova;
+    liberarAntiga({ clientes: [resumo({ id: 1, nome: 'Resultado antigo' })], total: 1, paginas: 1 });
+    await antiga;
+    expect(tela.componentInstance.lista()?.clientes[0].nome).toBe('Resultado novo');
+  });
+
+  it('reserva o destaque de ação principal para um único botão da ficha', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    api.consultar.mockResolvedValue({ id: 5, nome: 'Ana', cpf: null, telefone: '123' });
+    await tela.componentInstance.consultar(5);
+    await tela.whenStable();
+    expect(tela.nativeElement.querySelectorAll('.primario').length).toBe(1);
+    const abas = [...tela.nativeElement.querySelectorAll('[role="tab"], nav button')];
+    expect(abas.some((b: HTMLElement) => b.getAttribute('aria-current') === 'page')).toBe(true);
+  });
+
+  it('busca pendente não tira o usuário da ficha nem do formulário', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    const c = tela.componentInstance;
+    api.consultar.mockResolvedValue({ id: 5, nome: 'Ana', cpf: null, telefone: '1' });
+    vi.useFakeTimers();
+    try {
+      c.filtrar('ana');
+      await c.consultar(5);
+      await vi.advanceTimersByTimeAsync(400);
+      expect(c.tela()).toBe('detalhe');
+      c.voltar();
+      await vi.advanceTimersByTimeAsync(0);
+      c.filtrar('be');
+      c.novo();
+      await vi.advanceTimersByTimeAsync(400);
+      expect(c.tela()).toBe('novo');
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('mostra o ano quando a última visita é de outro ano', async () => {
+    const tela = TestBed.createComponent(ClientesTela);
+    await tela.whenStable();
+    const ano = new Date().getFullYear();
+    expect(tela.componentInstance.contexto(resumo({ veiculos: 1, ultimaVisita: `${ano - 1}-03-07` })))
+      .toBe(`1 veículo · esteve aqui em 07/03/${ano - 1}`);
+    expect(tela.componentInstance.contexto(resumo({ veiculos: 1, ultimaVisita: `${ano}-03-07` })))
+      .toBe('1 veículo · esteve aqui em 07/03');
+  });
+
+  it('avisa que está consultando na primeira carga', async () => {
+    api.listar.mockReturnValue(new Promise(() => {}));
+    const tela = TestBed.createComponent(ClientesTela);
+    tela.detectChanges();
+    await Promise.resolve();
+    tela.detectChanges();
+    expect(tela.nativeElement.textContent).toContain('Consultando');
+  });
+
   it('exibe a lista vazia, cadastra e mostra o identificador devolvido pela API', async () => {
     const tela = TestBed.createComponent(ClientesTela);
     await tela.whenStable();

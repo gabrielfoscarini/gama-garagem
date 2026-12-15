@@ -57,10 +57,23 @@ Em 12 de dezembro de 2026, os testes percorreram os 34 critérios da seção 13 
 | Orçamento | “adiciona ao rascunho, substitui linha e envia para decisão” |
 | Proposta pública | “exige aceite para aprovar”, “mostra link vencido ao receber 410”, “recarrega a decisão já registrada ao receber 409” |
 
+## Cenários do redesign verificados em 14/12/2026
+
+| Fluxo | Teste de integração ou cenário Vitest |
+|---|---|
+| Contagens da lista de clientes e 403 para o mecânico | `listaDeClientesTrazContagens` |
+| Linha de contexto, ano da última visita e campos ausentes | “resume a frota…”, “não deixa separador solto…”, “mostra o ano…”, “não escreve undefined…” |
+| Busca instantânea, página 0, resposta fora de ordem e busca pendente | “consulta ao digitar…”, “descarta a resposta antiga…”, “busca pendente não tira o usuário da ficha…” |
+| Um único destaque âmbar | ficha do cliente, orçamento editável e recebimento |
+| Colunas e formato das quantidades no recebimento | “separa comprado, já recebido…”, “mostra quantidades sem casas decimais falsas…” |
+| Faixa do orçamento e etapa do painel por texto | “mantém versão, situação e total…”, “distingue a etapa por texto…” |
+
+Pelo navegador, com dados fictícios: orçamento com produto e serviço persistiu após fechar e reabrir a janela (R$ 119,90); recebimento parcial de 4 de 10 filtros deixou 6 pendentes e o relatório de compras somou R$ 74,00; a transferência de um veículo encerrou o titular anterior, abriu o novo e manteve o cliente da OS histórica; o relatório de OS somou R$ 390,00; a proposta pública foi conferida em 360 px e o painel em 1920×1080 e 1024×768.
+
 ## Reproduzir a verificação
 
-- Na pasta `backend`, com o PostgreSQL local iniciado, execute `.\mvnw.cmd verify`. Os 29 testes passaram e o Maven gerou o JAR. [Cenários da oficina](../backend/src/test/java/br/com/gamagaragem/AceitacaoOficinaTest.java) e [testes de acesso e fluxos integrados](../backend/src/test/java/br/com/gamagaragem/ClientesApiTest.java).
-- Na pasta `frontend`, execute `npm.cmd test` e `npm.cmd run build`. Os 17 blocos de teste cobrem 18 casos, incluindo as duas variantes de recebimento. Todos passaram e a compilação de produção terminou. Dois cenários verificam a navegação do histórico para compra e OS e a restrição do mecânico. [Testes do histórico](../frontend/src/app/compras/historico.spec.ts) e [teste da TV](../frontend/src/app/ordens/painel-recepcao.spec.ts).
+- Na pasta `backend`, com o PostgreSQL local iniciado, execute `.\mvnw.cmd verify`. Os 30 testes passaram e o Maven gerou o JAR (verificação de 14/12/2026). [Cenários da oficina](../backend/src/test/java/br/com/gamagaragem/AceitacaoOficinaTest.java) e [testes de acesso e fluxos integrados](../backend/src/test/java/br/com/gamagaragem/ClientesApiTest.java).
+- Na pasta `frontend`, execute `npm.cmd test` e `npm.cmd run build`. Os 33 casos passaram em 8 arquivos, incluindo as duas variantes de recebimento (verificação de 14/12/2026). Todos passaram e a compilação de produção terminou. Dois cenários verificam a navegação do histórico para compra e OS e a restrição do mecânico. [Testes do histórico](../frontend/src/app/compras/historico.spec.ts) e [teste da TV](../frontend/src/app/ordens/painel-recepcao.spec.ts).
 - Na raiz, execute `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\banco\verificar-restauracao.ps1`. O ensaio com PostgreSQL 18 restaurou a cópia em um banco novo. Os 42 resumos de tabelas e sequências coincidiram.
 - O ensaio HTTPS local usou o Caddyfile de implantação, o JAR e os arquivos compilados. Foram verificadas a cadeia do certificado local, a entrega de quatro rotas Angular, a integridade do JavaScript, o token CSRF, o atributo `Secure` do cookie e a resposta 401 a uma consulta de clientes sem sessão. A publicação em domínio público depende de hospedagem e DNS.
 

@@ -11,8 +11,10 @@ interface ClienteBusca { id: number; nome: string | null; }
   <section class="cartao ficha"><h2>Veículos do cliente</h2>
     @if(acao.erro()){<p role="alert" class="erro">{{acao.erro()}}</p>}
     @if(acao.aviso()){<p role="status" class="sucesso">{{acao.aviso()}}</p>}
-    @for(v of veiculos();track v.id){<div class="cartao ficha"><strong>{{v.placa}} · {{v.modelo}}</strong><span>{{v.tipo}}</span>
-      <div class="acoes"><button type="button" (click)="abrirHistorico(v)" [disabled]="acao.ocupado()">Histórico</button>
+    @for(v of veiculos();track v.id){<div class="veiculo-linha">
+      <div class="veiculo-identidade"><span class="placa">{{v.placa}}</span>
+        <span class="veiculo-modelo"><strong>{{v.modelo}}</strong><small>{{v.tipo}}</small></span></div>
+      <div class="acoes veiculo-acoes"><button type="button" (click)="abrirHistorico(v)" [disabled]="acao.ocupado()">Histórico</button>
       <button type="button" (click)="editar(v)">Editar</button>
       <button type="button" (click)="iniciarTransferencia(v)">Transferir</button>
       <button type="button" (click)="exclusao=v">Excluir</button></div></div>}
@@ -22,7 +24,7 @@ interface ClienteBusca { id: number; nome: string | null; }
 <section class="cartao"><h2>Atendimentos deste veículo</h2>@for(r of h.ordens;track r['id']){<p>OS #{{r['numero']}} · {{r['nomeCliente']}} · {{r['situacao']}}</p>}@empty{<p>Nenhum atendimento registrado.</p>}</section>
 <button (click)="historico.set(null)">Fechar histórico</button>}
     @if(exclusao; as v){<div class="cartao ficha"><p>Excluir {{v.placa}} do cadastro? O histórico de atendimentos será preservado.</p>
-      <div class="acoes"><button type="button" class="primario" (click)="excluir(v)">Confirmar exclusão</button><button type="button" (click)="exclusao=null">Cancelar</button></div></div>}
+      <div class="acoes"><button type="button" class="secundario" (click)="excluir(v)">Confirmar exclusão</button><button type="button" (click)="exclusao=null">Cancelar</button></div></div>}
     @if(transferencia; as v){<form class="cartao ficha" (ngSubmit)="transferir(v)">
       <h3>Transferir {{v.placa}}</h3><label>Buscar novo titular<input name="buscaCliente" [(ngModel)]="buscaCliente"></label>
       <button type="button" (click)="buscarClientes()">Buscar clientes</button>

@@ -28,4 +28,6 @@
 
 <span style="color:var(--gama-revisao, #ad283c)">RF24–RF25 · RN35–RN37 · UC12 · página do cliente e orçamento interno · LinkOrcamento e DecisaoOrcamento · CT30–CT33. RF26 · RN38 · UC13 · TV da recepção · OrdemServico e Veiculo · CT34.</span>
 
-<span style="color:var(--gama-revisao, #ad283c)">Inventário conferido: RF01–RF26, RNF01–RNF07, RN01–RN38, UC01–UC13 e CT01–CT34. RF24–RF26 e RN35–RN38 estão vinculados a UC12–UC13 e aos critérios futuros CT30–CT34.</span>
+<span style="color:var(--gama-revisao, #ad283c)">Inventário conferido: RF01–RF27, RNF01–RNF08, RN01–RN38, UC01–UC13 e CT01–CT38. RF24–RF26 e RN35–RN38 estão vinculados a UC12–UC13 e aos critérios futuros CT30–CT34.</span>
+
+<span style="color:var(--gama-revisao, #ad283c)">RF27 · UC02 · lista de clientes · Cliente, titularidade e OS · CT35–CT36. RNF08 · todas as telas · padrões visuais em 08 - Protótipos · CT37–CT38.</span>

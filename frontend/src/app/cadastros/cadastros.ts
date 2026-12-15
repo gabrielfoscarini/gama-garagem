@@ -15,8 +15,10 @@ const catalogos:Record<string,Catalogo>={
   usuarios:{titulo:'Usuários e perfis',novo:'Novo usuário',campos:[campo('nome','Nome'),campo('email','E-mail','email'),campo('perfil','Perfil','perfil'),campo('ativo','Ativo','checkbox')]},
   oficina:{titulo:'Dados da oficina',novo:'Editar oficina',campos:[campo('nome','Nome da oficina'),campo('cnpj','CNPJ')]}
 };
+let campos = 0;
 @Component({selector:'app-cadastros',imports:[FormsModule],templateUrl:'./cadastros.html'})
 export class Cadastros implements OnChanges {
+  readonly idBusca = 'busca-' + (++campos);
   @Input() secao='pecas'; @Input() perfil='';
   api=inject(OficinaApi); acao=new Operacao();
   lista=signal<Registro[]>([]); editando=signal(false); id:number|null=null; form:Registro={}; busca='';
