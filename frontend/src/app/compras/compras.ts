@@ -3,7 +3,7 @@ import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { OficinaApi } from '../oficina-api';
-import { Operacao, reais, instante, dataLocal } from '../ordens/modelos';
+import { Operacao, reais, instante, dataLocal, quantidade } from '../ordens/modelos';
 
 interface Peca {id:number;descricao:string;codigo:string;unidade:string;custoCadastro:number;saldo:number}
 interface Compra {id:number;fornecedor:string;data:string;total:number;situacao:string;revisao:number;fornecedorId:number}
@@ -15,7 +15,7 @@ interface Relatorio {itens:{compraId:number;fornecedor:string;descricao:string;q
 @Component({selector:'app-compras',imports:[FormsModule,RouterLink],templateUrl:'./compras.html'})
 export class ComprasTela implements OnInit {
   @Input() documento?: string;
-  @Input() secao='compras'; @Input() perfil=''; api=inject(OficinaApi);acao=new Operacao();reais=reais;instante=instante;
+  @Input() secao='compras'; @Input() perfil=''; api=inject(OficinaApi);acao=new Operacao();reais=reais;instante=instante;quantidade=quantidade;
   compras=signal<Compra[]>([]);pecas=signal<Peca[]>([]);fornecedores=signal<{id:number;nome:string}[]>([]);
   detalhe=signal<{compra:Compra;itens:ItemRecebimento[]}|null>(null);vista=signal('lista');selecionada=signal<Peca|null>(null);
   movimentos=signal<Movimento[]>([]);relatorio=signal<Relatorio|null>(null);previa=signal<Previa|null>(null);
